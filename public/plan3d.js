@@ -768,7 +768,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
   }
   box(scene, m(lw[2] - lw[1]) + 0.8, 0.03, 0.18, m((lw[1] + lw[2]) / 2), ceil - 0.06, y + 0.03, mat('#e9e4da'));
  }
- // Coveless cove: an LED profile recessed in the ceiling right at the wall line, round every wall of the room.
+ // Coveless cove: a stick-on aluminium LED profile along the top of each wall (no recess), round every wall of the room.
  // Drawn as a thin glowing line plus a soft wash fading down the walls (glow, not real lights, so it stays fast).
  const coves = [], COVE_ROOMS = [['living', 'dining'], ['ky'], ['ks'], ['kx']], WASH_H = 0.8;
  const washTex = canvasTex((g, w, h) => {const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.05, 'rgba(255,255,255,0.8)'); gr.addColorStop(0.22, 'rgba(255,255,255,0.38)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);}, 4, 256);

@@ -35,7 +35,7 @@ export const SCH_SEED = [
  {id: 'a4b', who: 'iniche', kind: 'work', date: '2026-12-07', end: '2026-12-08', t: 'Hacking (days 2 and 3)', note: 'The half wall and false ceiling on John’s schedule (7–9 Dec) may move a little later.'},
  {id: 'a5', who: 'iniche', kind: 'measure', date: '2026-12-04', end: '', t: 'Measure carpentry (TV feature wall)', note: ''},
  {id: 'a6', who: 'iniche', kind: 'measure', date: '2026-12-04', end: '', t: 'Measure ventilation fan', note: ''},
- {id: 'a7', who: 'iniche', kind: 'work', date: '2026-12-07', end: '2026-12-09', t: 'Build half-height wall + regrout', note: 'Common bathroom. Ask for waterproofing + a 24 h ponding test.'},
+ {id: 'a7', who: 'iniche', kind: 'work', date: '2026-12-07', end: '2026-12-09', t: 'Build half-height wall + regrout', note: 'Common bathroom. Built on top of the existing tiled floor (floor not touched, no waterproofing needed).'},
  {id: 'a8', who: 'iniche', kind: 'work', date: '2026-12-07', end: '2026-12-08', t: 'False ceiling / partition wall', note: ''},
  {id: 'a9', who: 'iniche', kind: 'measure', date: '2026-12-07', end: '', t: 'Measure veneer door', note: 'Our amendment list asks to remove E1: check with John.'},
  {id: 'a10', who: 'iniche', kind: 'work', date: '2026-12-08', end: '2026-12-09', t: 'Replace window film', note: ''},

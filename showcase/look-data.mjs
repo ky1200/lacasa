@@ -100,7 +100,7 @@ export const LOOK = {
     {name: 'Champagne frame + frosted glass', note: 'Softer, warmer; full privacy.', sw: ['#c9a96e', 'frosted']},
    ]},
   {id: 'bath-tiles', title: 'Common bathroom half-wall tiles (and niche)', room: 'Bathrooms', rec: 0, why: 'A matt light grey sits well with gunmetal fittings, hides water marks and soap film better than gloss, and is easy to wipe. Large tiles mean fewer grout lines to scrub.',
-   note: 'I-Niche F4 (quote allows tiles up to S$3.50/sq ft). Match or tone with the existing bathroom wall tiles: photo them on 3 Dec. Ask for waterproofing + a 24-hour ponding test before tiling. Pick by 4 Dec.',
+   note: 'I-Niche F4 (quote allows tiles up to S$3.50/sq ft). Match or tone with the existing bathroom wall tiles: photo them on 3 Dec. The wall is built on top of the existing tiled floor (no waterproofing needed). Pick by 4 Dec.',
    options: [
     {name: 'Matt light grey, large (30 × 60 cm)', short: 'Light grey', note: 'Calm, hides marks, few grout lines; goes with gunmetal.', sw: ['#c9c8c3', '#4a4846']},
     {name: 'Matt warm beige, large (30 × 60 cm)', short: 'Warm beige', note: 'Ties in with the cream floor tiles; warmer feel.', sw: ['#d8cbb6', '#4a4846']},

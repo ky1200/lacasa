@@ -84,7 +84,7 @@ export function bathroomsPage(v = {}, ro = false) {
 <details><summary>Bidet: hand spray in both bathrooms</summary>
 <ul><li><b>Hand spray</b> (pick): RIGEL SA8200 gunmetal S$195 with the valve. Heritage quoted a non-RIGEL spray (PBS-414P-GM, rubber hose) at S$56 + S$34 angle valve: cheaper, but a rubber hose wears faster than steel and the shade may not match.</li>
 <li><b>Manual bidet seat</b> for the 9030 (FT-SCBD0104PS, S$170): optional, can be added later. No power needed.</li>
-<li><b>Electric washlet</b>: family says maybe; a manual bidet seat is also still being considered. Ask John to price a waterproof socket behind each toilet now: cheap during the renovation, messy to add later.</li></ul></details>
+<li><b>Electric washlet</b>: not now (K, 2 Dec): no socket behind the toilets. A manual (non-electric) bidet seat can still be added any time.</li></ul></details>
 <details><summary>Finish: gunmetal, all from RIGEL</summary>${svgFinish}
 <ul><li>Chosen 25 Nov. Keep every visible metal piece in a bathroom from <b>one brand and series</b>: shades differ between brands.</li>
 <li>Ask RIGEL: is the gunmetal <b>PVD</b> (hard, does not peel)? How many years on the finish? Painted dark taps chip in wet areas.</li>
@@ -96,7 +96,7 @@ export function bathroomsPage(v = {}, ro = false) {
 <details><summary>Budget</summary>
 <p>Gunmetal at RIGEL eStore prices: <b>${sgd(cmpTarget())}</b> for both bathrooms, plus mirror cabinets about S$800, so S$5,100–5,900 if all bought in Singapore (chrome would be about S$1,000 less). The split plan keeps about ${sgd(bathSum(BATH_SG))} in Singapore. Heritage's 25 Nov quote: S$3,651 for its lines (fan not included); install fees on the note: toilet S$130, shower S$80, cabinet S$120 each (check what the I-Niche plumbing line C1 already covers).</p></details>
 <details><summary>What Singapore owners regret</summary>
-<ul><li><b>Waterproofing skipped</b>: the I-Niche quote has none for the new half-height wall (F4). Ask for it and a 24-hour ponding test before tiling.</li>
+<ul><li><b>No waterproofing needed</b>: the half-height wall (F4) is built on top of the existing tiled floor, which is not touched (K, 2 Dec). Ask for silicone where the wall meets the floor and in the niche corners.</li>
 <li><b>Glass screens</b> need wiping after every shower: squeegee in each bathroom; ask about a nano coating.</li>
 <li><b>Dark basin tops</b> show white water marks: check the R-BC1260 top in person.</li>
 <li><b>Too little storage</b>: count hooks for 3 adults; vanity drawers, a niche.</li>
