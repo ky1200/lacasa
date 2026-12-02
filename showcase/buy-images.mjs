@@ -130,6 +130,22 @@ export const IMG = {
  "entrance-aqara-u400-smart-lock#4": {
   "src": "/images/buy/aqara-u200-retrofit-euro-cylinder-installed.webp"
  },
+ "entrance-aqara-g410-doorbell#0": {
+  "src": "/images/buy/video-doorbell-battery-example.webp",
+  "ex": true
+ },
+ "entrance-aqara-g410-doorbell#1": {
+  "src": "/images/buy/video-doorbell-battery-example.webp",
+  "ex": true
+ },
+ "entrance-aqara-g410-doorbell#2": {
+  "src": "/images/buy/video-doorbell-battery-example.webp",
+  "ex": true
+ },
+ "entrance-aqara-g410-doorbell#3": {
+  "src": "/images/buy/video-doorbell-battery-example.webp",
+  "ex": true
+ },
  "entrance-retractable-insect-mesh-door#0": {
   "ex": true,
   "src": "/images/buy/retractable-insect-mesh-door-5ec5dd.webp"
