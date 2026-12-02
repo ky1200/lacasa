@@ -146,6 +146,12 @@ export const IMG = {
  "fridge#3": {
   "src": "/images/buy/mitsubishi-423-l-freezer-at-bottom-69-9-cm-wide-no-gap-231015.webp"
  },
+ "storeroom-racks#0": {
+  "src": "/images/buy/qh-ml-boltless-l-shape-rack.webp"
+ },
+ "storeroom-racks#1": {
+  "src": "/images/buy/qh-ml-boltless-l-shape-rack.webp"
+ },
  "fridge#4": {
   "src": "/images/buy/panasonic-nr-bx471hwks-416l-black.webp"
  },
