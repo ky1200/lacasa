@@ -6,7 +6,7 @@ import {sgToday, dayLabel} from './buy.mjs';
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 export const PAY_KEY = 'pay:log';
 export const PAY_WHO = ['KY', 'KX', 'KS', 'Family'];
-export const PAY_HOW = ['Cash', 'Card', 'Bank transfer', 'PayNow', 'Other'];
+export const PAY_HOW = ['Cash', 'Card', 'Bank transfer', 'PayNow', 'GrabPayLater', 'SPayLater', 'Other'];
 
 // Starting list (24 Nov), used until the family saves their own list.
 export const PAY_SEED = [
@@ -16,8 +16,15 @@ export const PAY_SEED = [
  {id: 's4', date: '', status: 'due', to: 'V Haus Living (JB), order 03460', what: 'Balance before delivery (ask if per delivery)', amt: 10388.62, cur: 'MYR', by: '', how: '', back: false, note: 'Order updated 27 Nov to RM14,843.62 (extra armrest).'},
  {id: 's7', date: '2026-11-27', status: 'paid', to: 'V Haus Living (JB), order 03460', what: 'Deposit for the extra free-standing armrest (RM300 + GST added; order now RM14,843.62)', amt: 100, cur: 'MYR', by: '', how: 'Bank transfer', back: false, note: 'Public Bank transfer 27 Nov 11:17am, ref 335558. Receipt in Drive (3 Furniture orders).'},
  {id: 's5', date: '2026-11-25', status: 'paid', to: 'La Casa management (MCST)', what: 'Renovation deposit, cash at the office', amt: 1000, cur: 'SGD', by: '', how: 'Cash', back: true, note: 'Official receipt S/N 9071. Covers works 3 to 31 Dec 2026. Refunded after the works pass inspection.'},
- {id: 's6', date: '2026-11-28', status: 'due', to: 'I-Niche Design', what: '10% on signing (estimate on the S$19,035 quote)', amt: 1903.5, cur: 'SGD', by: '', how: '', back: false, note: 'Update the amount once the corrected quote is signed.'},
+ {id: 's6', date: '2026-12-03', status: 'due', to: 'I-Niche Design', what: '10% on signing the final quote (estimate on S$19,035)', amt: 1903.5, cur: 'SGD', by: '', how: '', back: false, note: 'Final quote and prices confirmed at the 3 Dec evening site meeting. Update the amount when signed.'},
+ {id: 'd1', date: '2026-12-02', status: 'paid', to: 'Dreame Singapore (X50 Ultra robot)', what: 'Dreame X50 Ultra + water kit with installation, paid in full', amt: 1224, cur: 'SGD', by: '', how: '', back: false, note: 'S$1,289 less Black Friday code S$65. Dock installed in the yard after the final clean.'},
+ {id: 'st1', date: '2026-12-02', status: 'paid', part: '1/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 1 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: 'Total S$1,084 in 4 monthly payments. Install after painting.'},
+ {id: 'st2', date: '2027-01-02', status: 'due', part: '2/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 2 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: 'Date to check in the Grab app.'},
+ {id: 'st3', date: '2027-02-02', status: 'due', part: '3/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 3 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: ''},
+ {id: 'st4', date: '2027-03-02', status: 'due', part: '4/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 4 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: ''},
 ];
+// Known order totals, where the list only holds part of the money (e.g. the contractor's 10% before signing).
+export const ORDER_TOTALS = [{to: 'I-Niche Design', total: 19035, cur: 'SGD', note: 'Quote S$19,035, not signed yet (final prices 3 Dec)'}];
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const str = (x, n) => typeof x === 'string' && x.length <= n;
@@ -38,6 +45,7 @@ export function validPayLog(value) {
   if (typeof e.amt !== 'number' || !Number.isFinite(e.amt) || e.amt < 0 || e.amt > 10000000) return false;
   if (!['SGD', 'MYR'].includes(e.cur) || !['', ...PAY_WHO].includes(e.by ?? '') || !['', ...PAY_HOW].includes(e.how ?? '')) return false;
   if (typeof (e.back ?? false) !== 'boolean') return false;
+  if (!((e.part ?? '') === '' || (str(e.part, 8) && /^\d{1,2}\/\d{1,2}$/.test(e.part)))) return false;
  }
  return true;
 }
@@ -53,36 +61,61 @@ export function payTotals(list, rate = BUY.rate) {
  return {paid: sum(e => e.status === 'paid'), due: sum(e => e.status === 'due'), back: sum(e => e.back && e.status === 'paid')};
 }
 
+// One card per shop or contractor: total, paid, left, next payment.
+export function payOrders(list, rate = BUY.rate) {
+ const g = new Map();
+ for (const e of list) {if (!g.has(e.to)) g.set(e.to, []); g.get(e.to).push(e);}
+ return [...g].map(([to, rows]) => {
+  const cur = rows[0].cur, inCur = e => e.cur === cur ? e.amt : cur === 'MYR' ? e.amt * rate : e.amt / rate;
+  const paid = rows.filter(e => e.status === 'paid').reduce((a, e) => a + inCur(e), 0), due = rows.filter(e => e.status === 'due').reduce((a, e) => a + inCur(e), 0);
+  const known = ORDER_TOTALS.find(o => o.to === to), total = known ? known.total : paid + due;
+  const next = rows.filter(e => e.status === 'due').sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1)[0];
+  const parts = rows.filter(e => e.part), inst = parts.length ? {n: Number(parts[0].part.split('/')[1]), paid: parts.filter(e => e.status === 'paid').length, each: parts[0].amt} : null;
+  return {to, cur, rows, paid, due, total, left: Math.max(0, total - paid), note: known?.note ?? '', next, inst, back: rows.some(e => e.back)};
+ }).sort((a, b) => (a.left > 0 ? 0 : 1) - (b.left > 0 ? 0 : 1) || (a.next?.date || '9') .localeCompare(b.next?.date || '9'));
+}
+
+// Everything still to pay in S$, using known order totals (e.g. the full contractor quote).
+export function payLeft(orders, rate = BUY.rate) {return orders.reduce((a, o) => a + (o.cur === 'MYR' ? o.left / rate : o.left), 0);}
+
 export function payPage(v = {}, ro = false, today = sgToday()) {
- const list = payList(v), t = payTotals(list), saved = !!v[PAY_KEY];
+ const list = payList(v), t = payTotals(list), saved = !!v[PAY_KEY], orders = payOrders(list);
  const due = list.filter(e => e.status === 'due').sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1);
  const paid = list.filter(e => e.status === 'paid').sort((a, b) => (a.date || '') > (b.date || '') ? -1 : 1);
- const row = e => {
+ const nx = due.find(e => e.date);
+ const firstDue = due.filter((e, k) => !e.part || due.findIndex(x => x.to === e.to && x.part) === k), later = due.length - firstDue.length;
+ const left = payLeft(orders);
+ const row = (e, withTo = true) => {
   const late = e.status === 'due' && e.date && e.date < today;
-  return `<li class="pay-row${late ? ' is-late' : ''}" data-id="${h(e.id)}"><div class="pay-main"><b>${h(e.to)}</b><span>${h(e.what)}</span><small>${e.date ? h(dayLabel(e.date)) : 'Date to confirm'}${late ? ' · overdue' : ''}${e.by ? ` · paid by ${h(e.by)}` : ''}${e.how ? ` · ${h(e.how)}` : ''}${e.back ? ' · refundable' : ''}</small>${e.note ? `<small class="pay-note">${h(e.note)}</small>` : ''}</div><div class="pay-amt"><b>${h(money(e.amt, e.cur))}</b>${e.cur === 'MYR' ? `<small>≈ ${h(money(Math.round(toSGDp(e)), 'SGD'))}</small>` : ''}${ro ? '' : `<span class="pay-acts">${e.status === 'due' ? `<button type="button" data-act="paid">Mark paid</button>` : ''}<button type="button" data-act="edit">Edit</button></span>`}</div></li>`;
+  return `<li class="pay-row${late ? ' is-late' : ''}${e.status === 'paid' ? ' is-paid' : ''}" data-id="${h(e.id)}"><div class="pay-when">${e.date ? `<b>${+e.date.slice(8)}</b><small>${h(dayLabel(e.date).split(' ').slice(-1)[0] ?? '')}</small>` : '<b>?</b><small>date</small>'}</div><div class="pay-main">${withTo ? `<b>${h(e.to)}</b><span>${h(e.what)}</span>` : `<b>${h(e.what || e.to)}</b>`}<small>${e.date ? h(dayLabel(e.date)) : 'Date to confirm'}${late ? ' · overdue' : ''}${e.how ? ` · ${h(e.how)}` : ''}${e.by ? ` · ${h(e.by)}` : ''}${e.back ? ' · refundable' : ''}</small>${e.note ? `<small class="pay-note">${h(e.note)}</small>` : ''}</div><div class="pay-amt"><b>${h(money(e.amt, e.cur))}</b>${e.cur === 'MYR' ? `<small>≈ ${h(money(Math.round(toSGDp(e)), 'SGD'))}</small>` : ''}${ro ? '' : `<span class="pay-acts">${e.status === 'due' ? `<button type="button" data-act="paid">Mark paid</button>` : ''}<button type="button" data-act="edit">Edit</button></span>`}</div></li>`;
  };
- const byTo = Object.entries(list.reduce((a, e) => {const k = e.to; a[k] ??= {paid: 0, due: 0}; a[k][e.status] += toSGDp(e); return a;}, {})).sort((a, b) => (b[1].paid + b[1].due) - (a[1].paid + a[1].due));
+ const r0 = n => Math.round(n * 100) / 100;
+ const card = o => {const pct = o.total ? Math.min(100, Math.round(o.paid / o.total * 100)) : 0, done = o.left < 0.5;
+  return `<li><details class="po-card${done ? ' is-done' : ''}"><summary><span class="po-top"><b>${h(o.to)}</b><span class="po-left">${done ? 'Fully paid' : `${h(money(r0(o.left), o.cur))} left`}</span></span><span class="po-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="po-sub">${h(money(r0(o.paid), o.cur))} paid of ${h(money(r0(o.total), o.cur))}${o.inst ? ` · ${o.inst.paid} of ${o.inst.n} instalments` : ''}${!done && o.next ? ` · next ${o.next.date ? h(dayLabel(o.next.date)) : 'date to confirm'}` : ''}</span>${o.note ? `<span class="po-sub">${h(o.note)}</span>` : ''}</summary><ul class="pay-list">${o.rows.slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1).map(e => row(e, false)).join('')}</ul></details></li>`;};
+ const insts = orders.filter(o => o.inst);
  return `<section class="pay-page" data-pay-page${ro ? ' data-ro' : ''}>
-<header class="pay-head"><h1>Payments</h1><p class="muted">Every deposit, payment and balance. Anyone in the family can add or change an entry; it saves for everyone. RM is converted at ${BUY.rate} RM per S$.</p></header>
-<div class="pay-sum"><div><small>Paid so far</small><b data-sum="paid">${h(money(Math.round(t.paid), 'SGD'))}</b></div><div><small>Still to pay</small><b data-sum="due">${h(money(Math.round(t.due), 'SGD'))}</b></div><div><small>Refundable deposits</small><b data-sum="back">${h(money(Math.round(t.back), 'SGD'))}</b></div></div>
-${ro ? '' : `<div class="pay-tools"><button type="button" class="pay-add" data-add>+ Add a payment</button><span class="pay-status" data-pay-status>${saved ? 'Saved' : 'Starting list: edits save for everyone'}</span></div>`}
+<header class="pay-head"><h1>Payments</h1></header>
+<div class="pay-sum"><div><small>Paid so far</small><b data-sum="paid">${h(money(Math.round(t.paid), 'SGD'))}</b></div><div><small>Still to pay</small><b data-sum="due">${h(money(Math.round(left), 'SGD'))}</b></div><div class="pay-sum-next"><small>Next payment</small>${nx ? `<b>${h(money(nx.amt, nx.cur))}</b><span>${h(dayLabel(nx.date))} · ${h(nx.to.split(' (')[0])}</span>` : '<b>None dated</b>'}</div></div>
+<p class="pay-fx muted">S$ totals convert RM at ${BUY.rate} RM per S$.</p>
+<section class="pay-block"><h2>Next to pay</h2>${firstDue.length ? `<ul class="pay-list" data-list="due">${firstDue.map(e => row(e)).join('')}</ul>${later ? `<p class="muted pay-tip">${later} later instalment${later === 1 ? '' : 's'} under Instalments and Orders.</p>` : ''}` : '<p class="muted">Nothing left to pay.</p>'}</section>
+${insts.length ? `<section class="pay-block"><h2>Instalments</h2><ul class="pay-inst">${insts.map(o => `<li><b>${h(o.to)}</b><span class="pi-dots" aria-label="${o.inst.paid} of ${o.inst.n} paid">${Array.from({length: o.inst.n}, (_, k) => `<i class="${k < o.inst.paid ? 'is-paid' : ''}"></i>`).join('')}</span><small>${o.inst.paid} of ${o.inst.n} paid · ${h(money(o.inst.each, o.cur))} a month${o.next?.date ? ` · next ${h(dayLabel(o.next.date))}` : ''}${o.rows[0].how ? ` · ${h(o.rows[0].how)}` : ''}</small></li>`).join('')}</ul></section>` : ''}
+<section class="pay-block"><h2>Orders <small>${orders.length}</small></h2><p class="muted pay-tip">Tap an order to see each payment.</p><ul class="pay-orders">${orders.map(card).join('')}</ul></section>
+<details class="pay-block sec-fold"><summary><h2>Payment history <small>${paid.length}</small></h2></summary>${paid.length ? `<ul class="pay-list" data-list="paid">${paid.map(e => row(e)).join('')}</ul>` : '<p class="muted">No payments yet.</p>'}</details>
+${ro ? '' : `<div class="pay-tools"><button type="button" class="pay-add" data-add>+ Add a payment</button><span class="pay-status" data-pay-status>${saved ? 'Saved for everyone' : 'Edits save for everyone'}</span></div>`}
 ${ro ? '' : `<form class="pay-form" data-pay-form hidden>
  <h2 data-form-title>Add a payment</h2>
  <fieldset class="pay-status-pick"><legend>Status</legend><label><input type="radio" name="status" value="paid" checked><span>Paid</span></label><label><input type="radio" name="status" value="due"><span>To pay</span></label></fieldset>
- <label>Paid to <input name="to" required maxlength="120" autocomplete="off" list="pay-to"></label>
+ <label>Paid to (shop or contractor) <input name="to" required maxlength="120" autocomplete="off" list="pay-to"></label>
  <datalist id="pay-to">${[...new Set(list.map(e => e.to))].map(x => `<option value="${h(x)}">`).join('')}</datalist>
  <label>What for <input name="what" maxlength="200" autocomplete="off"></label>
  <div class="pay-2"><label>Amount <input name="amt" required inputmode="decimal" pattern="\\d{1,7}(\\.\\d{1,2})?"></label><label>Currency <select name="cur"><option>SGD</option><option>MYR</option></select></label></div>
- <div class="pay-2"><label>Date <input type="date" name="date"></label><label>Paid by <select name="by"><option value="">Not set</option>${PAY_WHO.map(w => `<option>${w}</option>`).join('')}</select></label></div>
- <label>How <select name="how"><option value="">Not set</option>${PAY_HOW.map(w => `<option>${w}</option>`).join('')}</select></label>
+ <div class="pay-2"><label>Date <input type="date" name="date"></label><label>Instalment <input name="part" maxlength="5" placeholder="e.g. 2/4" autocomplete="off"></label></div>
+ <div class="pay-2"><label>How <select name="how"><option value="">Not set</option>${PAY_HOW.map(w => `<option>${w}</option>`).join('')}</select></label><label>Paid by <select name="by"><option value="">Not set</option>${PAY_WHO.map(w => `<option>${w}</option>`).join('')}</select></label></div>
  <label class="pay-check"><input type="checkbox" name="back"><span>Refundable deposit</span></label>
  <label>Note <textarea name="note" maxlength="400" rows="2"></textarea></label>
  <p class="pay-err" data-pay-err hidden></p>
  <div class="pay-form-acts"><button type="submit" class="button primary">Save</button><button type="button" class="button secondary" data-cancel>Cancel</button><button type="button" class="pay-del" data-del hidden>Delete</button></div>
 </form>`}
-<section class="pay-block"><h2>To pay <small>${due.length}</small></h2>${due.length ? `<ul class="pay-list" data-list="due">${due.map(row).join('')}</ul>` : '<p class="muted">Nothing left to pay.</p>'}</section>
-<section class="pay-block"><h2>Paid <small>${paid.length}</small></h2>${paid.length ? `<ul class="pay-list" data-list="paid">${paid.map(row).join('')}</ul>` : '<p class="muted">No payments yet.</p>'}</section>
-<section class="pay-block"><h2>By shop or contractor</h2><table class="pay-table"><thead><tr><th>Who</th><th>Paid</th><th>To pay</th></tr></thead><tbody>${byTo.map(([k, x]) => `<tr><td>${h(k)}</td><td>${h(money(Math.round(x.paid), 'SGD'))}</td><td>${h(money(Math.round(x.due), 'SGD'))}</td></tr>`).join('')}</tbody></table></section>
 <script id="pay-data" type="application/json">${JSON.stringify({list, rate: BUY.rate, seeded: !saved}).replace(/</g, '\\u003c')}</script>
 </section>`;
 }

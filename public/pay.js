@@ -20,9 +20,9 @@ const open = e => {
  form.hidden = false;
  form.querySelector('[data-form-title]').textContent = e ? 'Change this payment' : 'Add a payment';
  form.querySelector('[data-del]').hidden = !e;
- const v = e ?? {status: 'paid', to: '', what: '', amt: '', cur: 'SGD', date: today, by: '', how: '', back: false, note: ''};
+ const v = e ?? {status: 'paid', to: '', what: '', amt: '', cur: 'SGD', date: today, by: '', how: '', back: false, note: '', part: ''};
  form.querySelector(`[name=status][value=${v.status}]`).checked = true;
- for (const k of ['to', 'what', 'cur', 'date', 'by', 'how', 'note']) form.elements[k].value = v[k] ?? '';
+ for (const k of ['to', 'what', 'cur', 'date', 'by', 'how', 'note', 'part']) form.elements[k].value = v[k] ?? '';
  form.elements.amt.value = v.amt === '' ? '' : String(v.amt);
  form.elements.back.checked = !!v.back;
  err.hidden = true;
@@ -38,7 +38,9 @@ form.onsubmit = async ev => {
  const f = form.elements, amt = f.amt.value.trim();
  if (!f.to.value.trim()) {err.textContent = 'Type who the payment is to.'; err.hidden = false; return;}
  if (!/^\d{1,7}(\.\d{1,2})?$/.test(amt)) {err.textContent = 'Type the amount as a number, like 1000 or 4355.50.'; err.hidden = false; return;}
- const e = {id: editing?.id ?? 'p' + Date.now().toString(36), date: f.date.value, status: form.querySelector('[name=status]:checked').value, to: f.to.value.trim(), what: f.what.value.trim(), amt: Number(amt), cur: f.cur.value, by: f.by.value, how: f.how.value, back: f.back.checked, note: f.note.value.trim()};
+ const part = f.part.value.trim();
+ if (part && !/^\d{1,2}\/\d{1,2}$/.test(part)) {err.textContent = 'Type the instalment like 2/4, or leave it empty.'; err.hidden = false; return;}
+ const e = {id: editing?.id ?? 'p' + Date.now().toString(36), date: f.date.value, status: form.querySelector('[name=status]:checked').value, to: f.to.value.trim(), what: f.what.value.trim(), amt: Number(amt), cur: f.cur.value, by: f.by.value, how: f.how.value, back: f.back.checked, note: f.note.value.trim(), ...(part ? {part} : {})};
  const next = editing ? list.map(x => x.id === editing.id ? e : x) : [...list, e];
  form.querySelector('[type=submit]').disabled = true;
  if (!(await save(next))) form.querySelector('[type=submit]').disabled = false;

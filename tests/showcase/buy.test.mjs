@@ -22,7 +22,7 @@ test('to-buy plan: every item has price, currency, shop and a valid buy date; li
 });
 test('to-buy totals add up and RM converts at the stated rate',()=>{
  const t=buyTotals();
- const sum=BUY.rooms.flatMap(r=>r.items).filter(i=>i.tag!=='maybe').reduce((s,i)=>s+(i.cur==='MYR'?i.price/BUY.rate:i.price)*(i.qty??1),0);
+ const sum=BUY.rooms.flatMap(r=>r.items).filter(i=>i.tag!=='maybe').map(i=>({...[i,...(i.alts??[])][i.pick0??0],qty:i.qty})).reduce((s,i)=>s+(i.cur==='MYR'?i.price/BUY.rate:i.price)*(i.qty??1),0);
  assert.ok(Math.abs(t.total-sum)<0.01);assert.ok(Math.abs(t.before+t.after-t.total)<0.01);assert.equal(t.after,0);
  assert.ok(t.removed>=1&&t.offTotal>0,'on-hold reno items start as Maybe');
  assert.equal(Math.round(lineSGD({price:317,cur:'MYR',qty:1},3.17)),100);

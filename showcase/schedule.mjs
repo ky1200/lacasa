@@ -17,7 +17,7 @@ export const PARTIES = [
  {id: 'lawyer', n: 'Lawyer', full: 'Pertinent Law LLP', who: 'Keys handover', c: '#8a5a6a', does: 'Keys released Thu 3 Dec, 4–6pm.'},
  {id: 'sp', n: 'SP', full: 'SP Group (utilities)', who: 'SP Services account', c: '#9a8a2a', does: 'Electricity and water on from Sat 5 Dec.'},
  {id: 'starhub', n: 'StarHub', full: 'StarHub fibre (sign up at COURTS)', who: 'COURTS store staff', c: '#b2457a', does: 'Fibre installed about a week before move-in.'},
- {id: 'shops', n: 'Deliveries', full: 'Appliance deliveries', who: 'COURTS · Electromart · Dreame', c: '#5a6b7a', does: 'Washer, fridge, TV (keep boxed until the TV wall is done), robot vacuum (after the final clean).'},
+ {id: 'shops', n: 'Appliances', full: 'Appliance deliveries and installs', who: 'COURTS · Audio House · Dreame · Steigen', c: '#5a6b7a', does: 'Washer, fridge, TV (keep boxed until the TV wall is done), Dreame robot (after the final clean), Steigen drying rack (after painting).'},
  {id: 'ikea', n: 'IKEA', full: 'IKEA (KS wardrobe)', who: 'IKEA Singapore', c: '#b08a00', does: 'KS picks his PAX after the wall is measured.'},
  {id: 'family', n: 'Family', full: 'Family (our own jobs)', who: 'KY · KX · KS', c: '#24211d', does: 'Things we must buy, bring or decide by a date.'},
 ];
@@ -26,8 +26,10 @@ const PID = new Set(PARTIES.map(p => p.id)), KID = new Set(KINDS.map(k => k[0]))
 
 // Starting list: John's schedule (I-Niche, received 26 Nov) + what we know of the others.
 export const SCH_SEED = [
- {id: 'a1', who: 'lawyer', kind: 'meet', date: '2026-12-03', end: '', t: 'Keys from the lawyers, 4–6pm', note: 'Earliest through the legal process; the owners may hand over keys earlier (asking).'},
- {id: 'a2', who: 'iniche', kind: 'meet', date: '2026-12-03', end: '', t: 'Site meeting with the contractors', note: 'Asked John for the evening, after the keys. Bring the 3 Dec checklist (To-buy page).'},
+ {id: 'a0', who: 'iniche', kind: 'meet', date: '2026-12-03', end: '', time: '2pm', t: 'Choose tiles with John at Hafary', note: 'Common bathroom half-wall + niche tiles, grout colour. Matt or lightly textured is easiest to clean; light grey grout hides stains.'},
+ {id: 'a1', who: 'lawyer', kind: 'meet', date: '2026-12-03', end: '', time: '4–6pm', t: 'Get the keys, enter La Casa', note: 'Keys released by the lawyers.'},
+ {id: 'a2', who: 'iniche', kind: 'meet', date: '2026-12-03', end: '', time: 'Evening', t: 'Site meeting at La Casa: John + electrician', note: 'Confirm the final quotation and prices, sockets, switches, lights, fan points, Cat6. Bring the 3 Dec checklist (To-buy page). Sign and pay the 10% only when the quote is final.'},
+ {id: 'a2b', who: 'family', kind: 'due', date: '2026-12-04', end: '2026-12-05', time: '', t: 'Buy electricals + toilet fittings', note: 'After the final quote: lights, fans, switches (JB, Tampoi), toilets, showers, taps, bidets (Heritage). Fans on site by 9 Dec, lights + sanitary by 11–12 Dec.'},
  {id: 'a3', who: 'iniche', kind: 'work', date: '2026-12-04', end: '', t: 'Clear debris, protect the flat', note: ''},
  {id: 'a4', who: 'iniche', kind: 'work', date: '2026-12-04', end: '', t: 'Hacking (day 1 of 3)', note: 'Hacking is on 4, 7 and 8 Dec (confirmed). John’s schedule still says 4 + 5 Dec: ask him for a revised schedule. Ask him to hack the KX room by 7 Dec so the wall is bare for V Haus on 8 Dec.'},
  {id: 'a4b', who: 'iniche', kind: 'work', date: '2026-12-07', end: '2026-12-08', t: 'Hacking (days 2 and 3)', note: 'The half wall and false ceiling on John’s schedule (7–9 Dec) may move a little later.'},
@@ -61,7 +63,9 @@ export const SCH_SEED = [
  {id: 'c2', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Sofa delivery (Dec, date to confirm)', note: ''},
  {id: 'c3', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Dining set delivery (mid–end Jan)', note: ''},
  {id: 'c4', who: 'starhub', kind: 'work', date: '', end: '', t: 'Fibre install (about a week before move-in)', note: ''},
- {id: 'c5', who: 'shops', kind: 'delivery', date: '', end: '', t: 'Washer, fridge, TV, robot vacuum', note: 'After the cleaning on 18 Dec.'},
+ {id: 'c5', who: 'shops', kind: 'delivery', date: '', end: '', t: 'Washer, fridge, TV deliveries', note: 'After the cleaning on 18 Dec.'},
+ {id: 'c6', who: 'shops', kind: 'work', date: '', end: '', t: 'Dreame X50 Ultra robot: install the dock in the yard (bought 2 Dec)', note: 'After the final clean (from 18 Dec). Needs the yard water inlet + drain.'},
+ {id: 'c7', who: 'shops', kind: 'work', date: '', end: '', t: 'Steigen Halo Mini: install the drying rack (bought 2 Dec)', note: 'After painting (from about 13 Dec). Book with Steigen.'},
 ];
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -80,7 +84,7 @@ export function validSchLog(value) {
   if (!PID.has(e.who) || !KID.has(e.kind)) return false;
   if (!(e.date === '' || (str(e.date, 10) && DATE.test(e.date)))) return false;
   if (!((e.end ?? '') === '' || (str(e.end, 10) && DATE.test(e.end) && e.date && e.end >= e.date))) return false;
-  if (!str(e.t, 120) || !e.t.trim() || !str(e.note ?? '', 400)) return false;
+  if (!str(e.t, 120) || !e.t.trim() || !str(e.note ?? '', 400) || !str(e.time ?? '', 20)) return false;
  }
  return true;
 }
@@ -113,41 +117,76 @@ export function weeksFor(list, today = sgToday()) {
  return weeks;
 }
 
+// Sort key for a time like "2pm", "4–6pm", "9:30am", "Evening". No time = all day (first).
+export function timeKey(t = '') {
+ const x = String(t).toLowerCase().trim();
+ if (!x) return -1;
+ const words = {morning: 9, noon: 12, afternoon: 14, evening: 18.5, night: 20};
+ for (const [w, n] of Object.entries(words)) if (x.startsWith(w)) return n;
+ const m = x.match(/(\d{1,2})(?::(\d{2}))?/);
+ if (!m) return 23;
+ let hr = +m[1] + (m[2] ? +m[2] / 60 : 0);
+ if (/pm/.test(x) && hr < 12) hr += 12;
+ return hr;
+}
+const LONGDAY = d => `${DAY[dow(d)]} ${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]}`;
+export const dayName = LONGDAY;
+// Entries on one day, all-day first, then by time.
+export function entriesOn(list, d) {
+ const out = [];
+ for (const e of list) {const all = daysOf(e), i = all.indexOf(d); if (i >= 0) out.push({e, i, n: all.length});}
+ return out.sort((a, b) => timeKey(a.e.time) - timeKey(b.e.time) || a.e.who.localeCompare(b.e.who));
+}
+// The day the calendar opens on: today if something is on, else the next day with entries.
+export function firstDay(list, today = sgToday()) {
+ const days = [...new Set(list.flatMap(daysOf))].filter(d => d >= today).sort();
+ return days.includes(today) || !days.length ? today : days[0];
+}
+
 export function schedulePage(v = {}, ro = false, today = sgToday()) {
  const list = schList(v), saved = !!v[SCH_KEY], party = Object.fromEntries(PARTIES.map(p => [p.id, p]));
- const byDay = new Map();
- for (const e of list) daysOf(e).forEach((d, i, all) => {if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push({e, i, n: all.length});});
- const chip = ({e, i, n}) => `<li class="sch-chip k-${h(e.kind)}" data-id="${h(e.id)}" data-who="${h(e.who)}"><span class="sch-who" style="--pc:${party[e.who].c}">${h(party[e.who].n)}</span><span class="sch-t">${h(e.t)}${n > 1 ? ` <small>(day ${i + 1} of ${n})</small>` : ''}</span>${e.note && i === 0 ? `<small class="sch-note">${h(e.note)}</small>` : ''}${ro ? '' : `<button type="button" class="sch-edit" data-act="edit" aria-label="Change: ${h(e.t)}">Edit</button>`}</li>`;
- const weeks = weeksFor(list, today);
- const week = w => {
-  const days = Array.from({length: 7}, (_, k) => addDays(w, k));
-  const busy = days.some(d => byDay.has(d));
-  const n = days.reduce((c, d) => c + (byDay.get(d)?.length ?? 0), 0), open = weeks.indexOf(w) < 1;
-  return `<details class="sch-week sec-fold"${open ? ' open' : ''}><summary><h2>${h(short(days[0]))} – ${h(short(days[6]))}</h2><small>${n} ${n === 1 ? 'entry' : 'entries'}</small></summary><ol class="sch-days">${days.map((d, k) => {
-   const items = (byDay.get(d) ?? []).sort((a, b) => a.e.who.localeCompare(b.e.who));
-   return `<li class="sch-day${k === 6 ? ' is-sun' : ''}${d === today ? ' is-today' : ''}${items.length ? '' : ' is-empty'}"><div class="sch-dh"><b>${DAY[k]}</b> ${+d.slice(8)}${d === today ? ' <em>today</em>' : ''}</div>${items.length ? `<ul>${items.map(chip).join('')}</ul>` : `<p class="sch-none">${k === 6 ? 'Off day' : busy ? '–' : ''}</p>`}</li>`;
-  }).join('')}</ol></details>`;
+ const sel = firstDay(list, today);
+ const row = ({e, i, n}) => `<li class="cal-ev k-${h(e.kind)}" data-id="${h(e.id)}" data-who="${h(e.who)}" style="--pc:${party[e.who].c}"><span class="cal-time">${e.time ? h(e.time) : n > 1 ? `Day ${i + 1}/${n}` : 'All day'}</span><span class="cal-body"><b>${h(e.t)}</b><small>${h(party[e.who].n)}${e.time && n > 1 ? ` · day ${i + 1} of ${n}` : ''}</small>${e.note && i === 0 ? `<small class="cal-note">${h(e.note)}</small>` : ''}</span>${ro ? '' : `<button type="button" class="cal-edit" data-act="edit" aria-label="Edit: ${h(e.t)}">Edit</button>`}</li>`;
+ const agenda = (d, extra = '') => {const items = entriesOn(list, d); return `<div class="cal-agenda${extra}" data-agenda="${d}"${d === sel ? '' : ' hidden'}><h2>${d === today ? 'Today · ' : d === addDays(today, 1) ? 'Tomorrow · ' : ''}${h(LONGDAY(d))}</h2>${items.length ? `<ol class="cal-evs">${items.map(row).join('')}</ol>` : `<p class="cal-none">${dow(d) === 6 ? 'Sunday: no works.' : 'Nothing planned.'}</p>`}</div>`;};
+ // Months from this month to the last dated entry.
+ const dated = list.flatMap(daysOf).sort();
+ const firstM = today.slice(0, 7), lastM = (dated.at(-1) ?? today).slice(0, 7) < firstM ? firstM : (dated.at(-1) ?? today).slice(0, 7);
+ const months = [];
+ for (let m = firstM; m <= lastM && months.length < 12; m = (([y, mo]) => mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`)(m.split('-').map(Number))) months.push(m);
+ const selM = sel.slice(0, 7);
+ const month = (m, k) => {
+  const first = m + '-01', start = addDays(first, -dow(first)), cells = [];
+  for (let d = start; cells.length < 42; d = addDays(d, 1)) {if (cells.length >= 35 && d.slice(0, 7) !== m && dow(d) === 0) break; cells.push(d);}
+  return `<section class="cal-month" data-month="${m}"${m === selM ? '' : ' hidden'}><div class="cal-mhead"><button type="button" class="cal-nav" data-go="-1" aria-label="Previous month"${k ? '' : ' disabled'}>‹</button><h2>${MON[+m.slice(5) - 1]} ${m.slice(0, 4)}</h2><button type="button" class="cal-nav" data-go="1" aria-label="Next month"${k < months.length - 1 ? '' : ' disabled'}>›</button></div>
+<div class="cal-grid" role="grid"><span class="cal-dow">M</span><span class="cal-dow">T</span><span class="cal-dow">W</span><span class="cal-dow">T</span><span class="cal-dow">F</span><span class="cal-dow">S</span><span class="cal-dow is-sun">S</span>${cells.map(d => {
+   if (d.slice(0, 7) !== m) return '<span class="cal-day is-out" aria-hidden="true"></span>';
+   const items = entriesOn(list, d), whos = [...new Set(items.map(x => x.e.who))];
+   return `<button type="button" class="cal-day${d === today ? ' is-today' : ''}${d === sel ? ' is-sel' : ''}${d < today ? ' is-past' : ''}${dow(d) === 6 ? ' is-sun' : ''}" data-cal-day="${d}" aria-label="${h(LONGDAY(d))}: ${items.length ? items.length + (items.length === 1 ? ' entry' : ' entries') : 'nothing'}"${d === sel ? ' aria-pressed="true"' : ' aria-pressed="false"'}><span class="cal-n">${+d.slice(8)}</span><span class="cal-dots">${whos.slice(0, 4).map(w => `<i data-who="${h(w)}" style="--pc:${party[w].c}"></i>`).join('')}</span></button>`;
+  }).join('')}</div></section>`;
  };
+ const allDays = [...new Set(dated)].filter(d => d >= today);
+ const agDays = [...new Set([sel, ...allDays])];
  const undated = list.filter(e => !e.date);
+ const listView = `<div class="cal-list" data-view="list" hidden>${allDays.map(d => `<section class="cal-lday"><h3>${d === today ? 'Today · ' : d === addDays(today, 1) ? 'Tomorrow · ' : ''}${h(LONGDAY(d))}</h3><ol class="cal-evs">${entriesOn(list, d).map(row).join('')}</ol></section>`).join('')}${undated.length ? `<section class="cal-lday"><h3>Date to confirm</h3><ol class="cal-evs">${undated.map(e => row({e, i: 0, n: 1})).join('')}</ol></section>` : ''}</div>`;
  const nextFor = id => list.filter(e => e.who === id && e.date && (e.end || e.date) >= today).sort((a, b) => a.date < b.date ? -1 : 1)[0];
- return `<section class="sch-page" data-sch-page${ro ? ' data-ro' : ''}>
-<header class="sch-head"><h1>Schedule</h1><p class="muted">Who comes to the flat and when. Tap a week to open it. Edits save for everyone.</p></header>
-<details class="sch-filters"><summary>Filter by who · colour key</summary><div class="sch-legend" aria-label="Colour key">${KINDS.map(([k, n]) => `<span class="sch-key k-${k}">${n}</span>`).join('')}</div>
-<div class="sch-filter" role="group" aria-label="Show">${['all', ...PARTIES.map(p => p.id)].filter(id => id === 'all' || list.some(e => e.who === id)).map(id => `<button type="button" data-show="${id}" aria-pressed="${id === 'all'}"${id === 'all' ? '' : ` style="--pc:${party[id].c}"`}>${id === 'all' ? 'Everyone' : h(party[id].n)}</button>`).join('')}</div></details>
-${ro ? '' : `<div class="sch-tools"><button type="button" class="pay-add" data-add>+ Add to the schedule</button><span class="pay-status" data-sch-status>${saved ? 'Saved' : 'Starting list: edits save for everyone'}</span></div>`}
+ return `<section class="sch-page cal-page" data-sch-page${ro ? ' data-ro' : ''}>
+<header class="sch-head cal-head"><h1>Calendar</h1><div class="cal-views" role="group" aria-label="View"><button type="button" data-view-btn="month" aria-pressed="true">Month</button><button type="button" data-view-btn="list" aria-pressed="false">List</button></div></header>
+<div data-view="month">${months.map(month).join('')}<p class="cal-hint">Tap a day to see what is on. Dots = who comes.</p>${agDays.map(d => agenda(d)).join('')}<div class="cal-agenda" data-agenda="empty" hidden><h2 data-empty-title></h2><p class="cal-none">Nothing planned.</p></div></div>
+${listView}
+${ro ? '' : `<div class="sch-tools"><button type="button" class="pay-add" data-add>+ Add to the calendar</button><span class="pay-status" data-sch-status>${saved ? 'Saved' : 'Edits save for everyone'}</span></div>`}
 ${ro ? '' : `<form class="pay-form sch-form" data-sch-form hidden>
- <h2 data-form-title>Add to the schedule</h2>
- <label>Who <select name="who">${PARTIES.map(p => `<option value="${p.id}">${h(p.full)}</option>`).join('')}</select></label>
+ <h2 data-form-title>Add to the calendar</h2>
  <label>What <input name="t" required maxlength="120" autocomplete="off"></label>
- <label>Type <select name="kind">${KINDS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
  <div class="pay-2"><label>From <input type="date" name="date"></label><label>To (if more than 1 day) <input type="date" name="end"></label></div>
+ <label>Time <input name="time" maxlength="20" autocomplete="off" placeholder="e.g. 2pm, 4–6pm, Evening"></label>
+ <label>Who <select name="who">${PARTIES.map(p => `<option value="${p.id}">${h(p.full)}</option>`).join('')}</select></label>
+ <label>Type <select name="kind">${KINDS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
  <label>Note <textarea name="note" maxlength="400" rows="2"></textarea></label>
  <p class="pay-err" data-sch-err hidden></p>
  <div class="pay-form-acts"><button type="submit" class="button primary">Save</button><button type="button" class="button secondary" data-cancel>Cancel</button><button type="button" class="pay-del" data-del hidden>Delete</button></div>
 </form>`}
-${weeks.map(week).join('')}
-${undated.length ? `<section class="sch-week"><h2>Date to confirm</h2><ul class="sch-undated">${undated.map(e => chip({e, i: 0, n: 1})).join('')}</ul></section>` : ''}
-<details class="sch-people sec-fold"><summary><h2>Who we work with</h2><small>${PARTIES.length} contacts</small></summary><ul>${PARTIES.map(p => {const nx = nextFor(p.id); return `<li style="--pc:${p.c}"><b>${h(p.full)}</b><small>${h(p.who)}</small><span>${h(p.does)}</span>${nx ? `<small class="sch-next">Next: ${h(short(nx.date))} · ${h(nx.t)}</small>` : ''}</li>`;}).join('')}</ul></details>
-<script id="sch-data" type="application/json">${JSON.stringify({list}).replace(/</g, '\\u003c')}</script>
+<details class="sch-filters sec-fold"><summary><h2>Show one person or shop</h2></summary><div class="sch-filter" role="group" aria-label="Show">${['all', ...PARTIES.map(p => p.id)].filter(id => id === 'all' || list.some(e => e.who === id)).map(id => `<button type="button" data-show="${id}" aria-pressed="${id === 'all'}"${id === 'all' ? '' : ` style="--pc:${party[id].c}"`}>${id === 'all' ? 'Everyone' : h(party[id].n)}</button>`).join('')}</div></details>
+<details class="sch-people sec-fold"><summary><h2>Who we work with</h2><small>${PARTIES.length} contacts</small></summary><ul>${PARTIES.map(p => {const nx = nextFor(p.id); return `<li style="--pc:${p.c}"><b>${h(p.full)}</b><small>${h(p.who)}</small><span>${h(p.does)}</span>${nx ? `<small class="sch-next">Next: ${h(short(nx.date))}${nx.time ? ' ' + h(nx.time) : ''} · ${h(nx.t)}</small>` : ''}</li>`;}).join('')}</ul></details>
+<script id="sch-data" type="application/json">${JSON.stringify({list, today}).replace(/</g, '\\u003c')}</script>
 </section>`;
 }

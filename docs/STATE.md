@@ -2,6 +2,14 @@
 
 Current state (26 Nov 2026): site on Cloudflare Workers + D1 at https://lacasa.kayikkwong.workers.dev (moved from ChatGPT Sites on 30 Oct). The full working notes are the project handover doc `claude/lacasa-handover.md` in the claude.ai project; this file is a short change log only. The table and notes from October below are history.
 
+## 2 December 2026 — clear home, calendar, payments (K: "site is getting confusing")
+- Home: Today / next busy day box with times (from the calendar), "Next steps" (dated to-dos from today, John's choices grouped into one line, family calendar jobs), big Floor plan + 3D card, Calendar / Payments / To-buy / Mood board cards, small links for the rest.
+- /schedule is now a Calendar: month grid (dots = who), tap a day for its agenda sorted by time, Month/List views, optional `time` field (≤20 chars) in `sch:log`. Seed: 3 Dec 2pm Hafary tiles with John, 4–6pm keys, evening site meeting with John + electrician (final quote), 4–5 Dec buy electricals + toilet fittings, Dreame and Steigen installs.
+- /pay: Next to pay (one instalment per order), Instalments, Orders (total / paid / left / bar; `ORDER_TOTALS` for the I-Niche quote), History folded. Optional `part` ("1/4"); how adds GrabPayLater / SPayLater. Still to pay = sum of order balances.
+- Tab bar: Home, Calendar, Plan, To-buy, Pay, More.
+- Bought 2 Dec: Dreame X50 Ultra S$1,224 paid in full; Steigen Halo Mini S$1,084 on GrabPayLater 4 × S$271 (1st paid). /buy items `ordered` (+ `pick0`, `bought`, `payNote`), BUY.orders dreame + steigen. I-Niche 10% moved to 3 Dec.
+- Plan: docs/superpowers/plans/2026-12-02-clear-home-calendar-payments.md. 161 tests.
+
 ## 27 November 2026 (5–6am) — full price check of the to-buy list
 - 28 Nov: /plan speakers (HomePod L/R on the TV console, HomePod mini RL/RR behind the sofa; kind `speaker`, angles drawn in the TV layer), sofa back table idea (kind `console`, add chip, "Make room" pulls the sofa off the wall), phone tool row (Layers and Add as drop-downs), pick-then-drag (no Move switch needed), nudge arrows (5 cm, hold to repeat), Undo (sheet + on the plan). 3D: HomePod/mini models, wall shelves for rears, sofa back table.
 - COURTS Black Friday: up to 22% off in the cart (no code) till 30 Nov. Updated: KDK F40GP S$326.04 (3 fan items, main option), E48GP S$357.24 (alt), Aqara U400 S$365.82 supply / S$506.22 installed, Shark S$310.78, Mitsubishi fridge S$1,600; Hitachi fridge main option S$979 at COURTS; Toshiba S$919 online.

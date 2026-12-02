@@ -23,12 +23,22 @@ test('schedule: multi-day entries and weeks', () => {
  assert.equal(w[0], '2026-11-30');
  assert.ok(w.every(d => new Date(d + 'T00:00:00Z').getUTCDay() === 1), 'weeks start on Monday');
 });
-test('schedule page: weeks, parties, form and no address', () => {
+test('calendar: 3 Dec plan with times, opens on the next busy day', () => {
+ const html = schedulePage({}, false, '2026-12-02');
+ assert.match(html, /data-cal-day="2026-12-03"/);
+ assert.match(html, /data-agenda="2026-12-03"><h2>Tomorrow · Thu 3 Dec/);
+ const ag = html.slice(html.indexOf('data-agenda="2026-12-03"'));
+ assert.ok(ag.indexOf('Hafary') < ag.indexOf('Get the keys') && ag.indexOf('Get the keys') < ag.indexOf('electrician'), 'sorted by time');
+ assert.match(ag, /cal-time">2pm</);
+ assert.ok(validSchLog(JSON.stringify([{id: 'x', who: 'family', kind: 'due', date: '', end: '', t: 'X', time: '2pm', note: ''}])));
+ assert.equal(validSchLog(JSON.stringify([{id: 'x', who: 'family', kind: 'due', date: '', end: '', t: 'X', time: 'x'.repeat(21), note: ''}])), false);
+});
+test('schedule page: calendar, parties, form and no address', () => {
  const html = schedulePage({}, false, '2026-11-26');
- assert.match(html, /30 Nov – 6 Dec/);
- assert.match(html, /\+ Add to the schedule/);
+ assert.match(html, /data-month="2026-11"/);
+ assert.match(html, /\+ Add to the calendar/);
  assert.match(html, /Date to confirm/);
  for (const p of PARTIES) assert.ok(html.includes(p.full.replace(/&/g, '&amp;')), p.id);
  assert.doesNotMatch(html, /woodlands|#07-31/i);
- assert.doesNotMatch(schedulePage({}, true, '2026-11-26'), /Add to the schedule/);
+ assert.doesNotMatch(schedulePage({}, true, '2026-11-26'), /Add to the calendar/);
 });
