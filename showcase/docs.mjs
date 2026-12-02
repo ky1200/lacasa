@@ -1,3 +1,4 @@
+import {pageHead} from './ui.mjs';
 // /docs: one list of every La Casa document. The originals (receipts, sales orders, emails) live in K's private
 // Google Drive folder "LACASA DOCUMENTS (family)"; links only open for people the folder is shared with.
 // Summaries here never carry IC numbers, the unit address, phone numbers or bank account numbers.
@@ -50,11 +51,10 @@ export function docsPage() {
  const n = DOCS.reduce((a, g) => a + g.items.length, 0);
  const row = d => `<li><a class="doc-row" href="${h(d.href)}" target="_blank" rel="noopener"><span class="doc-kind">${h(d.kind)}</span><span class="doc-text"><b>${h(d.t)}</b><small>${h(dayLabel(d.date))} · ${h(d.s)}</small></span><span class="doc-open" aria-hidden="true">↗</span></a></li>`;
  return `<section class="doc-page">
-<header class="doc-head"><p class="eyebrow">${n} documents</p><h1>Documents and rules</h1>
-<p class="muted">Receipts, orders, quotes and photos in one place. Photos and receipts open from the family Google Drive folder (only for people it is shared with); quotes and plans open here.</p>
+${pageHead('docs',{title:'Documents',sub:`${n} receipts, orders, quotes and photos, plus the renovation rules.`,help:['Photos and receipts open from the family Google Drive folder (only for people it is shared with); quotes and plans open here.','To add one: name it "date + who + what + amount", put it in the matching Drive folder (1 Management, 2 Contractor, 3 Furniture orders, 4 The flat), then post it on Progress.']})}<header class="doc-head">
 <div class="doc-btns"><a class="button primary doc-folder" href="${DOCS_FOLDER}" target="_blank" rel="noopener">Open the Drive folder ↗</a><a class="button secondary doc-folder" href="${DOCS_INDEX}" target="_blank" rel="noopener">Start-here index ↗</a></div>
-<p class="doc-add muted">The Drive folder has 4 numbered folders: 1 Management, 2 Contractor, 3 Furniture orders, 4 The flat. To add a document: name it "date + who + what + amount", put it in the matching folder, then post it on Progress so everyone knows.</p></header>
-<section class="doc-rules" id="rules" aria-labelledby="rules-h"><h2 id="rules-h">Renovation rules</h2><dl>${RULES.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('')}</dl></section>
+</header>
+<section class="doc-rules" id="rules" aria-labelledby="rules-h"><h2 id="rules-h">Renovation rules</h2><dl>${RULES.slice(0, 3).map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('')}</dl><details class="doc-rules-more"><summary>${RULES.length - 3} more rules: deposit, main door, office hours</summary><dl>${RULES.slice(3).map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('')}</dl></details></section>
 ${DOCS.map(g => `<section class="doc-group"><h2>${h(g.g)}</h2><ol class="doc-list">${g.items.map(row).join('')}</ol></section>`).join('')}
 </section>`;
 }

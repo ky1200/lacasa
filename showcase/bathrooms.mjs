@@ -1,3 +1,4 @@
+import {pageHead} from './ui.mjs';
 // /bathrooms: everything for the two bathrooms in one place (26 Nov 2026).
 // Where to buy (Singapore vs Malaysia), the shop price check (compare.mjs), and the guide (moved from /day).
 import {comparePage, cmpTarget} from './compare.mjs';
@@ -40,14 +41,18 @@ export const BATH_JB = [
 export function bathroomsPage(v = {}, ro = false) {
  const row = ([what, pick, p]) => `<tr><td><b>${what}</b><small>${pick}</small></td><td>${sgd(p)}</td></tr>`;
  return `<section class="bath-page">
-<header class="page-head"><p class="eyebrow">Both bathrooms · finish chosen 25 Nov: gunmetal</p><h1>Bathrooms</h1>
-<p class="lead">Tap a section to open it.</p></header>
+${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmetal: what to buy, and where.'})}
 
-<div class="bath-status">
-<div><small>All in Singapore (eStore)</small><b>${sgd(cmpTarget())}</b><span>+ mirror cabinets ≈ S$800</span></div>
-<div><small>Malaysia part (K, 26 Nov)</small><b>Saves ≈ S$600</b><span>accessories + mirror cabinets</span></div>
-<div><small>Next step</small><b>Measure 3 Dec</b><span>toilet setting-out, basin walls</span></div>
-</div>
+<section class="bath-plan" aria-labelledby="bath-plan-h"><h2 id="bath-plan-h">The plan (2 Dec)</h2>
+<ol class="bath-steps">
+<li><b>Toilets</b><span>RIGEL one-piece (Gallant) from the RIGEL Shopee or eStore, after measuring the setting-out on 3 Dec.</span></li>
+<li><b>Showers + basin taps</b><span>Gunmetal shower sets and basin mixers from Heritage Bathroom Gallery, in one written quote.</span></li>
+<li><b>Bidet sprays</b><span>Bought in Singapore: they need PUB WELS and a check valve.</span></li>
+<li><b>Small fittings</b><span>Towel bars, roll holders and hooks from JB (Sorento): compare the gunmetal shade first.</span></li>
+<li><b>Vanities + mirror cabinets</b><span>After measuring the basin walls on 3 Dec. On site by 11–12 Dec for installation.</span></li>
+</ol>
+<p class="bath-total-line">All in Singapore would be about <b>${sgd(cmpTarget())}</b> + mirror cabinets ≈ S$800; buying the small fittings in JB saves about S$600.</p>
+</section>
 
 <details class="bath-card sec-fold" id="split"><summary><h2>Buy where: Singapore or JB</h2><small>checked 26 Nov</small></summary>
 <p class="muted"><b>K's plan (26 Nov):</b> buy the toilets, shower sets, bidet sprays and basin mixers in Singapore (all need PUB WELS), and the vanity/basin, mirror cabinets, towel bars, roll holders and hooks from a real brand in Johor Bahru. Checked 26 Nov: the same RIGEL items are <b>not</b> cheaper in Malaysia, but a Malaysian brand (Sorento) and IKEA Malaysia are.</p>

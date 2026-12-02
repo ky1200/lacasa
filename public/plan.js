@@ -210,6 +210,15 @@ const shape = (it, g) => {
   mk('line', {x1: x, y1: y + 70, x2: x + w, y2: y + 70, class: 'fold', ...ns}, g);
   const doors = w > 900 ? 3 : w > 600 ? 2 : 1, dw = w / doors;
   for (let k = 0; k < doors; k++) mk('path', {d: `M${x + k * dw},${y + d}L${x + k * dw},${y + d + dw}A${dw},${dw} 0 0 0 ${x + (k + 1) * dw},${y + d}`, class: 'swing', ...ns}, g);
+ } else if (it.kind === 'racks') {
+  // Storeroom racks (QH L-shape): same L as the wardrobe, drawn as open shelving (two tiers lines).
+  const t = s.t ?? 500;
+  mk('path', {d: `M${x},${y}H${x + w}V${y + t}H${x + t}V${y + d}H${x}Z`, class: 'body racks', ...ns}, g);
+  mk('path', {d: `M${x + t / 2},${y + d}V${y + t / 2}H${x + w}`, class: 'fold', fill: 'none', ...ns}, g);
+ } else if (it.kind === 'dryrack') {
+  // Ceiling drying rack: dashed outline (it hangs above), two rods.
+  mk('rect', {x, y, width: w, height: d, rx: 30, class: 'ceilingitem', ...ns}, g);
+  for (const f of [0.3, 0.7]) mk('line', {x1: x + 60, y1: y + d * f, x2: x + w - 60, y2: y + d * f, class: 'fold', ...ns}, g);
  } else if (it.kind === 'lwardrobe') {
   // L shape: leg along the top (w long) and down the left side (d long), t deep.
   const t = s.t ?? 600;
@@ -248,7 +257,7 @@ const shape = (it, g) => {
 };
 const layerOfItem = it => it.on === false ? 'none' : it.wifi ? 'net' : 'furniture';
 // Does an item run into another one or through a wall? (chairs and stools may tuck under desks; fans hang high)
-const SOFT = new Set(['chair', 'stool', 'cfan', 'wifi', 'speaker']);
+const SOFT = new Set(['chair', 'stool', 'cfan', 'wifi', 'speaker', 'dryrack']);
 const clashes = it => {
  if (SOFT.has(it.kind)) return [];
  const pad = 15, out = [], hit = (a, b) => a.x1 + pad < b.x2 && a.x2 - pad > b.x1 && a.y1 + pad < b.y2 && a.y2 - pad > b.y1;
@@ -455,7 +464,7 @@ const setView = v => {
 const zoomAt = (f, px, py) => {const v = {...view}; const nw = Math.min(Math.max(v.w * f, 1200), D.W * 1.6), r = nw / v.w; setView({x: px - (px - v.x) * r, y: py - (py - v.y) * r, w: nw});};
 const zoomRoom = id => {
  root.querySelectorAll('[data-zoom]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zoom === id)));
- if (id === 'all') return fitTo(300, 700, D.W - 600, D.H - 1100, 100);
+ if (id === 'all') {const bx = D.rooms.flatMap(r => r.boxes), x0 = Math.min(...bx.map(b => b[0])), y0 = Math.min(...bx.map(b => b[1])); return fitTo(x0, y0, Math.max(...bx.map(b => b[0] + b[2])) - x0, Math.max(...bx.map(b => b[1] + b[3])) - y0, 250);}
  const ids = id === 'kitchen' ? ['kitchen', 'yard'] : [id], boxes = ids.flatMap(i => roomById[i]?.boxes ?? []);
  if (!boxes.length) return;
  const x1 = Math.min(...boxes.map(b => b[0])), y1 = Math.min(...boxes.map(b => b[1])), x2 = Math.max(...boxes.map(b => b[0] + b[2])), y2 = Math.max(...boxes.map(b => b[1] + b[3]));

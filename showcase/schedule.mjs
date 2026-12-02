@@ -1,3 +1,4 @@
+import {pageHead} from './ui.mjs';
 // /schedule: one week-by-week calendar of the renovation for everyone we work with (I-Niche, aircon, V Haus, ANZ…).
 // Starts from John's "LaCasa Schedule" (I-Niche, 26 Nov 2026). Saved as one JSON list under the visit_notes key
 // "sch:log" (PUT /api/schedule/log); the family adds and changes entries in public/schedule.js.
@@ -172,7 +173,7 @@ export function schedulePage(v = {}, ro = false, today = sgToday()) {
  const listView = `<div class="cal-list" data-view="list" hidden>${allDays.map(d => `<section class="cal-lday"><h3>${d === today ? 'Today · ' : d === addDays(today, 1) ? 'Tomorrow · ' : ''}${h(LONGDAY(d))}</h3><ol class="cal-evs">${entriesOn(list, d).map(row).join('')}</ol></section>`).join('')}${undated.length ? `<section class="cal-lday"><h3>Date to confirm</h3><ol class="cal-evs">${undated.map(e => row({e, i: 0, n: 1})).join('')}</ol></section>` : ''}</div>`;
  const nextFor = id => list.filter(e => e.who === id && e.date && (e.end || e.date) >= today).sort((a, b) => a.date < b.date ? -1 : 1)[0];
  return `<section class="sch-page cal-page" data-sch-page${ro ? ' data-ro' : ''}>
-<header class="sch-head cal-head"><h1>Calendar</h1><div class="cal-views" role="group" aria-label="View"><button type="button" data-view-btn="month" aria-pressed="true">Month</button><button type="button" data-view-btn="list" aria-pressed="false">List</button></div></header>
+${pageHead('schedule',{title:'Calendar',sub:'Who comes when: contractor, deliveries and family jobs.',action:'<div class="cal-views" role="group" aria-label="View"><button type="button" data-view-btn="month" aria-pressed="true">Month</button><button type="button" data-view-btn="list" aria-pressed="false">List</button></div>'})}
 <div data-view="month">${months.map(month).join('')}<p class="cal-hint">Tap a day to see what is on. Dots = who comes.</p>${agDays.map(d => agenda(d)).join('')}<div class="cal-agenda" data-agenda="empty" hidden><h2 data-empty-title></h2><p class="cal-none">Nothing planned.</p></div></div>
 ${listView}
 ${ro ? '' : `<div class="sch-tools"><button type="button" class="pay-add" data-add>+ Add to the calendar</button><span class="pay-status" data-sch-status>${saved ? 'Saved' : 'Edits save for everyone'}</span></div>`}

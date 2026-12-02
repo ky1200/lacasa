@@ -39,7 +39,9 @@ const COUNTERS = [[7650, 10160, 9660, 10780, 900], [8890, 8310, 10960, 9047, 900
 // Where to stand when walking into each room: [x, y, look at x, look at y]
 const SPAWN = {all: [11700, 10300, 10500, 4000], living: [10500, 5900, 10600, 2000], dining: [11300, 6350, 9800, 9300], kitchen: [10700, 9500, 8300, 10300], ky: [5100, 4250, 3400, 2300], ks: [7000, 4700, 7000, 1200], kx: [3600, 4500, 2300, 6900], 'common-bath': [6550, 6500, 5100, 7900], yard: [7250, 9350, 6250, 10700]};
 const FLOOR = {ky: 'vinyl', ks: 'vinyl', kx: 'vinyl', 'master-bath': 'bath', 'common-bath': 'bath', yard: 'bath', hs: 'plain'};
-const ROOMS = [['all', 'Whole home'], ['living', 'Living'], ['dining', 'Dining'], ['kitchen', 'Kitchen'], ['ky', 'KY'], ['ks', 'KS'], ['kx', 'KX']];
+const ROOMS = [['all', 'Whole home'], ['living', 'Living'], ['dining', 'Dining'], ['kitchen', 'Kitchen'], ['yard', 'Yard'], ['ky', 'KY'], ['ks', 'KS'], ['kx', 'KX'], ['common-bath', 'Bath'], ['master-bath', 'Master bath'], ['hs', 'Storeroom']];
+// Floating room names (Names button). Hallway left out: it is only a passage.
+const ROOM_LABEL = {living: 'Living', dining: 'Dining', kitchen: 'Kitchen', yard: 'Yard', ky: 'KY', ks: 'KS', kx: 'KX', 'common-bath': 'Bath', 'master-bath': 'Master bath', hs: 'Storeroom', entrance: 'Entrance'};
 const C = {door: '#6a2a20', main: '#4a2a1c', steel: '#9aa0a3', fabric: '#cdbca5', bed: '#bdb4a8', linen: '#f4f1ea', oak: '#d6b98f', walnut: '#5b3a29', black: '#1e1e1e', white: '#f6f6f3', stone: '#d8d2c6', steelApp: '#c9ccce', vanity: '#4b3426', glass: '#cfe3ea', curtain: '#d9ccb6', sheer: '#f7f5f0', counter: '#e4e0d8', cabinet: '#ece7dd', skirting: '#3a2620', ledge: '#e4ddd2'};
 
 // ---- XingFloors vinyl (colours sampled from XingFloors' own swatch photos, Nov 2026: [mid, dark, light]) ----
@@ -322,11 +324,11 @@ function build(it, s, colour) {
    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, 0.038, 0.42, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.14), ash, 20);
   }
  } else if (k === 'tv') {
-  // LG OLED B5 (photo): very thin dark panel, slim bezel, deeper box low on the back.
-  const hgt = w * 0.5625;
-  soft(g, w, hgt, 0.012, 0, 0.75, 0.01, mat('#1a1a1c', {rough: 0.3, metal: 0.4}), 0.003);
-  box(g, w * 0.55, hgt * 0.4, 0.035, 0, 0.78, -0.012, mat('#202022', {rough: 0.5}), false);
-  box(g, w - 0.01, hgt - 0.012, 0.002, 0, 0.756, 0.017, mat('#06070a', {rough: 0.05, metal: 0.2}), false);
+  // LG 75" QNED86 (bought 2 Dec): 167.7 × 96.5 × 3.1 cm, slim dark-grey bezel, wall-mounted by LG on the bare wall (no feature wall).
+  const hgt = m(s.h ?? w * 575), y0 = 0.78;
+  soft(g, w, hgt, 0.031, 0, y0, 0.01, mat('#2b2c2f', {rough: 0.35, metal: 0.45}), 0.004);
+  box(g, w * 0.5, hgt * 0.45, 0.03, 0, y0 + hgt * 0.25, -0.02, mat('#202022', {rough: 0.5}), false);
+  box(g, w - 0.012, hgt - 0.012, 0.002, 0, y0 + 0.006, 0.027, mat('#06070a', {rough: 0.05, metal: 0.2}), false);
   // TV console as drawn on the I-Niche plan: about 210 × 42 cm, against the TV wall; 35 cm high, floating 20 cm up (assumed)
   soft(g, 2.1, 0.35, 0.42, 0, 0.2, -m(s.d) / 2 - 0.025 + 0.21, mat('#c9a77d', {rough: 0.55}), 0.01);
   for (let i = 1; i < 4; i++) box(g, 0.004, 0.33, 0.004, -1.05 + 2.1 * i / 4, 0.21, -m(s.d) / 2 - 0.025 + 0.422, mat('#a88760'), false);
@@ -417,37 +419,49 @@ function build(it, s, colour) {
   const strip = box(g, w - t, 0.02, 0.01, t / 2, 2.62, -d / 2 + t + 0.006, mat('#fff6dc', {glow: '#ffd9a8', glowI: 1}), false);
   strip.userData.cove = true;
  } else if (k === 'fridge') {
-  // Hitachi 2-door (photo): glossy white, freezer door on top, recessed side grips.
-  const fh = m(s.h ?? 1770), wht = mat('#f3f3f1', {rough: 0.15, metal: 0.05});
-  soft(g, w, fh, d - 0.04, 0, 0, -0.02, mat('#e2e2df', {rough: 0.3}), 0.01);
-  soft(g, w - 0.004, fh * 0.29 - 0.006, 0.05, 0, fh * 0.71, d / 2 - 0.03, wht, 0.012);
-  soft(g, w - 0.004, fh * 0.71 - 0.016, 0.05, 0, 0.01, d / 2 - 0.03, wht, 0.012);
-  for (const [y0, hh] of [[fh * 0.73, 0.2], [fh * 0.45, 0.3]]) box(g, 0.012, hh, 0.012, w / 2 - 0.012, y0, d / 2 - 0.004, mat('#c9c9c6'), false);
+  // Panasonic NR-BX471HWKS (bought 2 Dec): matte black steel, fridge door on top, freezer drawer at the bottom, handles in the door edge.
+  const fh = m(s.h ?? 1790), blk = mat('#2a2b2d', {rough: 0.55, metal: 0.35}), split = fh * 0.36;
+  soft(g, w, fh, d - 0.04, 0, 0, -0.02, mat('#1f2022', {rough: 0.6}), 0.01);
+  soft(g, w - 0.004, fh - split - 0.012, 0.05, 0, split + 0.006, d / 2 - 0.03, blk, 0.01);
+  soft(g, w - 0.004, split - 0.02, 0.05, 0, 0.01, d / 2 - 0.03, blk, 0.01);
+  box(g, w - 0.03, 0.012, 0.006, 0, split - 0.016, d / 2 + 0.0, mat('#151617', {rough: 0.4}), false);
+  box(g, w - 0.03, 0.012, 0.006, 0, fh - 0.02, d / 2 + 0.0, mat('#151617', {rough: 0.4}), false);
+  box(g, 0.05, 0.012, 0.004, w / 2 - 0.09, fh - 0.06, d / 2 + 0.002, mat('#8f8f8c', {metal: 0.8, rough: 0.3}), false);
  } else if (k === 'washer') {
-  // LG FX1412S2KA (picked on /buy): 60 × 56.5 × 85 cm, dark body, big round door with a chrome ring, panel along the top.
-  const h = m(s.h ?? 850), body = mat('#2c2e31', {rough: 0.35, metal: 0.25}), fz = d / 2;
+  // Panasonic NA-24VDW1 12 kg (bought 2 Dec): 59.6 × 58.5 × 84.5 cm, matte black, big dark round door, display panel along the top.
+  const h = m(s.h ?? 845), body = mat('#232427', {rough: 0.45, metal: 0.2}), fz = d / 2;
   soft(g, w, h - 0.02, d, 0, 0.02, 0, body, 0.012);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, 0.02, 0.02, sx * (w / 2 - 0.05), 0, sz * (d / 2 - 0.05), mat('#111111'), 10);
-  box(g, w - 0.02, 0.1, 0.006, 0, h - 0.13, fz + 0.002, mat('#1b1c1e', {rough: 0.2}), false);
-  box(g, 0.2, 0.06, 0.006, -w / 2 + 0.13, h - 0.11, fz + 0.005, mat('#3a3c40', {rough: 0.3}), false);
-  box(g, 0.09, 0.03, 0.004, 0.06, h - 0.1, fz + 0.006, mat('#0a0a0a', {glow: '#ff6a3d', glowI: 0.6}), false);
-  cyl(g, 0.025, 0.012, w / 2 - 0.12, h - 0.11, fz + 0.004, mat('#bfc3c7', {metal: 0.9, rough: 0.25}), 20).rotation.x = Math.PI / 2;
-  const ring = new T.Mesh(new T.TorusGeometry(0.215, 0.022, 14, 48), mat('#b9bdc2', {metal: 0.9, rough: 0.22}));
+  box(g, w - 0.02, 0.1, 0.006, 0, h - 0.13, fz + 0.002, mat('#141517', {rough: 0.2}), false);
+  box(g, 0.14, 0.03, 0.004, 0, h - 0.1, fz + 0.006, mat('#0a0a0a', {glow: '#d8ecff', glowI: 0.5}), false);
+  const ring = new T.Mesh(new T.TorusGeometry(0.215, 0.024, 14, 48), mat('#3a3c40', {metal: 0.6, rough: 0.3}));
   ring.position.set(0, h * 0.47, fz + 0.012); ring.castShadow = true; g.add(ring);
-  const door = new T.Mesh(new T.CircleGeometry(0.2, 48), mat('#1d2a33', {opacity: 0.85, rough: 0.05, metal: 0.3}));
+  const door = new T.Mesh(new T.CircleGeometry(0.2, 48), mat('#111418', {opacity: 0.9, rough: 0.05, metal: 0.3}));
   door.position.set(0, h * 0.47, fz + 0.014); g.add(door);
-  box(g, 0.12, 0.08, 0.004, w / 2 - 0.11, 0.05, fz + 0.002, mat('#25272a', {rough: 0.4}), false);
+  box(g, 0.12, 0.08, 0.004, w / 2 - 0.11, 0.05, fz + 0.002, mat('#1b1c1e', {rough: 0.4}), false);
  } else if (k === 'dock') {
-  // Dreame X50 Ultra (picked on /buy): tall black base station with a dark bronze band, ramp in front, robot parked on it.
-  const black = mat('#141516', {rough: 0.35, metal: 0.2}), tw = Math.min(w, 0.34), td = 0.32, th = 0.59;
+  // Dreame X50 Ultra (bought 2 Dec): 34 W × 45.7 D × 59 H cm, black tower with a bronze band, ramp in front, robot parked on it.
+  const black = mat('#141516', {rough: 0.35, metal: 0.2}), tw = w, td = Math.min(0.3, d * 0.66), th = m(s.h ?? 590);
   box(g, tw + 0.02, 0.012, d, 0, 0, 0, mat('#1c1d1f', {rough: 0.5}));
-  soft(g, tw, th, td, 0, 0.012, -d / 2 + td / 2, black, 0.02);
-  box(g, tw + 0.002, 0.12, td + 0.002, 0, 0.27, -d / 2 + td / 2, mat('#6d6458', {metal: 0.7, rough: 0.35}), false);
-  box(g, tw - 0.04, 0.02, 0.004, 0, 0.32, -d / 2 + td + 0.002, mat('#a89a85', {metal: 0.8, rough: 0.3}), false);
-  const bot = cyl(g, 0.175, 0.1, 0, 0.014, d / 2 - 0.19, mat('#1e1f21', {rough: 0.3, metal: 0.2}), 40);
-  cyl(g, 0.165, 0.004, 0, 0.114, d / 2 - 0.19, mat('#2a2b2d', {rough: 0.15, metal: 0.3}), 40);
-  cyl(g, 0.012, 0.004, 0.06, 0.118, d / 2 - 0.19, mat('#c9b68f', {metal: 0.8, rough: 0.3}), 16);
-  void bot;
+  soft(g, tw, th - 0.012, td, 0, 0.012, -d / 2 + td / 2, black, 0.02);
+  box(g, tw + 0.002, 0.13, td + 0.002, 0, 0.25, -d / 2 + td / 2, mat('#6d6458', {metal: 0.7, rough: 0.35}), false);
+  cyl(g, 0.175, 0.1, 0, 0.014, d / 2 - 0.17, mat('#1e1f21', {rough: 0.3, metal: 0.2}), 40);
+  cyl(g, 0.165, 0.004, 0, 0.114, d / 2 - 0.17, mat('#2a2b2d', {rough: 0.15, metal: 0.3}), 40);
+  cyl(g, 0.012, 0.004, 0.06, 0.118, d / 2 - 0.17, mat('#c9b68f', {metal: 0.8, rough: 0.3}), 16);
+ } else if (k === 'dryrack') {
+  // Steigen Halo Mini (bought 2 Dec, photo): white ceiling unit with a light panel, two aluminium rods lowered on cables. Size approx.
+  const top = 2.6, wht = mat('#f2f2f0', {rough: 0.35}), alu = mat('#c9ccce', {metal: 0.8, rough: 0.3});
+  soft(g, w, 0.09, d, 0, top - 0.09, 0, wht, 0.02);
+  box(g, w * 0.5, 0.004, d * 0.4, 0, top - 0.092, 0, mat('#ffffff', {glow: '#fff4dd', glowI: 0.6}), false);
+  const low = 1.95;
+  for (const sz of [-1, 1]) {const r = cyl(g, 0.012, w - 0.06, 0, low, sz * d * 0.3, alu, 12); r.rotation.z = Math.PI / 2; r.position.set(0, low, sz * d * 0.3);}
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.004, top - 0.09 - low, 0.004, sx * (w / 2 - 0.08), low, sz * d * 0.3, mat('#9a9c9e'), false);
+ } else if (k === 'racks') {
+  // QH Racking boltless L-shape (quote 2 Dec, photo): black powder-coated steel, 4 shelves, 183 cm high, corner without a centre pole.
+  const t = m(s.t ?? 500), hgt = m(s.h ?? 1830), steel = mat('#1d1e20', {rough: 0.55, metal: 0.4}), shelf = mat('#3b3d41', {rough: 0.7, metal: 0.2});
+  const posts = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, -d / 2 + t], [-w / 2 + t, -d / 2 + t], [-w / 2 + t, d / 2], [-w / 2, d / 2]];
+  for (const [x, z] of posts) box(g, 0.035, hgt, 0.035, x + (x < 0 ? 0.018 : -0.018), 0, z + (z < 0 ? 0.018 : -0.018), steel);
+  for (const y of [0.1, 0.65, 1.2, hgt - 0.03]) {box(g, w, 0.025, t, 0, y, -d / 2 + t / 2, shelf); box(g, t, 0.025, d - t, -w / 2 + t / 2, y, t / 2, shelf);}
  } else if (k === 'dispenser') {
   // LG PuriCare WD518AN (photo): slim silver-white tower on the counter, dark touch panel, swivel nozzle.
   const sil = mat('#dcdcda', {rough: 0.3, metal: 0.4}), top = 0.9;
@@ -524,7 +538,7 @@ export function open(D, items) {
  const sw = (v, i, on) => `<button type="button" class="p3d-sw" data-vinyl="${i}" aria-pressed="${on}" title="${v.n}"><i style="background:linear-gradient(90deg,${v.c[1]},${v.c[0]} 45%,${v.c[2]})"></i><span>${v.n}</span></button>`;
  const groups = ['Floorlux', 'Ultraclick', 'Waterproof'];
  box3.innerHTML = `<div class="p3d-bar"><b>3D view</b><span class="p3d-bar-r"><button type="button" class="p3d-close" data-photo aria-label="Save a photo of this view">Photo</button><button type="button" class="p3d-close" data-x aria-label="Close the 3D view">Close</button></span></div>
-<div class="p3d-stage"><canvas class="p3d-canvas"></canvas><div class="p3d-card" data-card hidden></div><p class="p3d-tag" data-tag></p>
+<div class="p3d-stage"><canvas class="p3d-canvas"></canvas><div class="p3d-labels" data-labels aria-hidden="true">${Object.entries(ROOM_LABEL).map(([id, n]) => `<span data-lab="${id}">${n}</span>`).join('')}</div><div class="p3d-card" data-card hidden></div><p class="p3d-tag" data-tag></p>
 <div class="p3d-move" data-move hidden><button type="button" data-step="1" aria-label="Walk forward">▲</button><button type="button" data-step="-1" aria-label="Walk back">▼</button></div>
 <div class="p3d-sheet" data-sheet hidden>
 <section><h3>Lights</h3><div class="p3d-row p3d-wrap">${SCENES.map((s, i) => `<button type="button" data-scene="${i}">${s.n}</button>`).join('')}</div><p class="p3d-note" data-scene-tip></p>
@@ -535,8 +549,8 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
 <section><h3>Window seats (KY and KS)</h3><div class="p3d-row"><button type="button" data-cushion aria-pressed="true">Custom cushions on the ledge</button></div><p class="p3d-note">The bay ledge is about 56 cm deep and 50 cm high: a seat. A 6 to 8 cm cushion made to measure, with a removable, washable cover, plus 2 or 3 back pillows against the side walls.</p></section>
 </div></div>
 <div class="p3d-ctrl"><div class="p3d-row">${ROOMS.map(([id, n], k) => `<button type="button" data-room="${id}"${k ? '' : ' aria-pressed="true"'}>${n}</button>`).join('')}</div>
-<div class="p3d-row"><button type="button" data-finish aria-pressed="false">Floor, paint, lights</button><button type="button" data-walk aria-pressed="false">Walk inside</button><button type="button" data-sofa>Sit on the sofa</button><button type="button" data-nook>Window seat</button><button type="button" data-top>Top view</button><button type="button" data-low aria-pressed="false">Low walls</button></div>
-<p class="p3d-help" data-help>Drag to turn, pinch or scroll to zoom. Tap furniture for its photo and size.</p></div>`;
+<div class="p3d-row"><button type="button" data-finish aria-pressed="false">Floor, paint, lights</button><button type="button" data-walk aria-pressed="false">Walk inside</button><button type="button" data-sofa>Sit on the sofa</button><button type="button" data-nook>Window seat</button><button type="button" data-top>Top view</button><button type="button" data-low aria-pressed="false">Low walls</button><button type="button" data-names aria-pressed="true">Names</button></div>
+<p class="p3d-help" data-help>Drag to turn, pinch to zoom. Tap any furniture for its photo and size.</p></div>`;
  document.body.append(box3);
  const prevFocus = document.activeElement;
  document.documentElement.classList.add('p3d-open');
@@ -965,7 +979,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
   tagLine();
   draw();
  };
- const tagLine = () => {tag.textContent = `Floor: ${VINYL[vinylPick].n} · Walls: ${PAINT[paintPick].n.replace('Nippon ', '')} · ${SCENES[sceneIdx].n.replace(' ★', '')}`;};
+ const tagLine = () => {tag.textContent = `${(ROOMS.find(r => r[0] === room) ?? ROOMS[0])[1]} · ${SCENES[sceneIdx].n.replace(' ★', '')}`;};
 
  // ---- Camera: orbit from above, or walk inside at eye height ----
  const orbit = {target: new T.Vector3(m(D.W / 2), 0, m(D.H / 2)), dist: 15, yaw: 0.5, pitch: 0.95};
@@ -984,10 +998,65 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
    camera.position.set(orbit.target.x + orbit.dist * Math.cos(orbit.pitch) * Math.sin(orbit.yaw), orbit.target.y + orbit.dist * Math.sin(orbit.pitch), orbit.target.z + orbit.dist * Math.cos(orbit.pitch) * Math.cos(orbit.yaw));
    camera.lookAt(orbit.target);
   }
+  cutWalls();
+  drawLabels();
   draw();
  };
+ // Doll's-house cutaway: in a room view, walls between the camera and the room drop to 1 m so nothing hides it.
+ // "Low walls" drops every wall. Walking inside always shows full walls.
+ const CUT_H = 1.0;
+ let lowAll = false, cutSig = '';
+ function cutWalls() {
+  if (!walls.children.length) return;
+  const active = !walk.on && (lowAll || room !== 'all');
+  let dx = camera.position.x - orbit.target.x, dz = camera.position.z - orbit.target.z;
+  const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+  const rb = roomBox(room), half = rb ? m(Math.hypot(rb[2], rb[3])) / 2 + 1 : 99;
+  let sig = '';
+  const todo = [];
+  // walls + the cove lines and glow along their tops (those would float once their wall is cut)
+  for (const w of [...walls.children, ...coveGroup.children, ...washes.children]) {
+   const u = w.userData.cut ??= {b: new T.Box3().setFromObject(w), y: w.position.y, sy: w.scale.y, vis: w.visible};
+   let low = false;
+   if (active) {
+    if (lowAll) low = true;
+    else {const px = (u.b.min.x + u.b.max.x) / 2 - orbit.target.x, pz = (u.b.min.z + u.b.max.z) / 2 - orbit.target.z, along = px * dx + pz * dz, side = Math.abs(px * dz - pz * dx); low = along > 0.3 && along < half + 1.5 && side < half;}
+   }
+   sig += low ? 1 : 0;
+   todo.push([w, u, low]);
+  }
+  if (sig === cutSig) return;
+  cutSig = sig;
+  for (const [w, u, low] of todo) {
+   if (!low) {w.visible = u.vis; w.scale.y = u.sy; w.position.y = u.y; continue;}
+   const h0 = u.b.max.y - u.b.min.y;
+   if (u.b.min.y >= CUT_H - 0.01 || !w.isMesh || h0 <= 0) {w.visible = false; continue;}
+   const nh = Math.min(h0, CUT_H - u.b.min.y);
+   w.visible = u.vis; w.scale.y = u.sy * nh / h0; w.position.y = u.y - (h0 - nh) / 2;
+  }
+  renderer.shadowMap.needsUpdate = true;
+ }
+ // Room names float over each room (orbit views only).
+ let namesOn = true;
+ function drawLabels() {
+  const lay = box3.querySelector('[data-labels]');
+  if (!lay) return;
+  lay.hidden = walk.on || !namesOn;
+  if (lay.hidden) return;
+  camera.updateMatrixWorld();
+  const W0 = stage.clientWidth, H0 = stage.clientHeight, v = new T.Vector3();
+  for (const el of lay.children) {
+   const r = D.rooms.find(x => x.id === el.dataset.lab), b = r?.boxes[0];
+   if (!b) {el.hidden = true; continue;}
+   v.set(m(b[0] + b[2] / 2), room === 'all' ? 1.4 : 1.15, m(b[1] + b[3] / 2)).project(camera);
+   const off = v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05;
+   el.hidden = off;
+   el.classList.toggle('is-on', el.dataset.lab === room);
+   if (!off) el.style.transform = `translate(${((v.x + 1) / 2 * W0).toFixed(1)}px, ${((1 - v.y) / 2 * H0).toFixed(1)}px) translate(-50%, -50%)`;
+  }
+ }
  const roomBox = id => {
-  if (id === 'all') return [0, 0, D.W, D.H];
+  if (id === 'all') {const bx = D.rooms.flatMap(r => r.boxes), x0 = Math.min(...bx.map(b => b[0])), y0 = Math.min(...bx.map(b => b[1])); return [x0, y0, Math.max(...bx.map(b => b[0] + b[2])) - x0, Math.max(...bx.map(b => b[1] + b[3])) - y0];}
   const r = D.rooms.find(x => x.id === id);
   if (!r) return null;
   const xs = r.boxes.flatMap(([x, , w]) => [x, x + w]), ys = r.boxes.flatMap(([, y, , h]) => [y, y + h]);
@@ -1011,14 +1080,17 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
    walk.pos.set(m(x), 0, m(y));
    walk.yaw = Math.atan2(-(lx - x), -(ly - y)); walk.pitch = -0.1; walk.eye = 1.6;
   } else {
-   orbit.target.set(m(b[0] + b[2] / 2), 0.4, m(b[1] + b[3] / 2));
-   orbit.dist = Math.max(5.5, m(Math.max(b[2], b[3])) * (id === 'all' ? (camera.aspect < 1 ? 0.88 : 1.05) : 2.1));
+   orbit.target.set(m(b[0] + b[2] / 2), id === 'all' ? 1.3 : 0.6, m(b[1] + b[3] / 2));
+   orbit.dist = Math.max(id === 'all' ? 5.5 : 4.6, m(Math.max(b[2], b[3])) * (id === 'all' ? (camera.aspect < 1 ? 0.95 : 1.12) : camera.aspect < 1 ? 1.8 : 1.5));
    // Whole home starts square to the 2D plan (top of the plan = far side), so the two views line up.
-   // Room views look down steeply so the near walls don't hide the room.
-   orbit.pitch = id === 'all' ? 1.2 : 1.12;
-   orbit.yaw = id === 'all' ? 0 : 0.35;
+   // Room views come in lower; the walls on the camera side are cut down to 1 m (cutWalls), like a doll's house.
+   orbit.pitch = id === 'all' ? 1.2 : 0.98;
+   // Room views look from the middle of the flat outwards, so the outside walls (windows, kitchen cabinets) stay up.
+   const fb = roomBox('all'), fx = fb[0] + fb[2] / 2 - (b[0] + b[2] / 2), fz = fb[1] + fb[3] / 2 - (b[1] + b[3] / 2);
+   orbit.yaw = id === 'all' ? 0 : Math.hypot(fx, fz) < 1000 ? 0.5 : Math.atan2(fx, fz) + 0.35;
   }
   place();
+  tagLine();
  };
  const pressRoom = id => $$('[data-room]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.room === id)));
  const sofaView = () => {
@@ -1162,8 +1234,13 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
  $('[data-low]').onclick = e => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', String(on));
-  walls.children.forEach(w => {w.visible = !on || w.position.y < 0.7;});
+  lowAll = on; cutWalls();
   changed();
+ };
+ $('[data-names]').onclick = e => {
+  namesOn = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', String(namesOn));
+  drawLabels();
  };
  $('[data-finish]').onclick = e => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
@@ -1223,5 +1300,5 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
  if (q.get('3d') === 'nook') nookView();
  else if (q.get('3d') === 'sofa') $('[data-sofa]').click();
  else if (q.get('3d') === 'top') $('[data-top]').click();
- else if (q.get('3d') && SPAWN[q.get('3d')]) {if (q.get('walk')) setWalk(true); pressRoom(q.get('3d')); goRoom(q.get('3d'));}
+ else if (q.get('3d') && ROOMS.some(r => r[0] === q.get('3d'))) {if (q.get('walk')) setWalk(true); pressRoom(q.get('3d')); goRoom(q.get('3d'));}
 }

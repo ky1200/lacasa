@@ -1,3 +1,4 @@
+import {pageHead} from './ui.mjs';
 // /progress: where the move stands, for the whole family.
 // Steps tick from the shared to-do list (t:<id> keys, same as /buy) or are fixed as done.
 // Family updates are a short feed in visit_notes key "prog:log" (POST /api/progress/update, /api/progress/remove).
@@ -18,7 +19,7 @@ export const STAGES = [
  {id: 'reno', n: 'Renovation (I-Niche)', steps: [
   {t: 'Amendment list sent to John (before signing)', date: '2026-11-27', todo: 'quote2'},
   {t: 'Reno form + S$1,000 deposit at management (paid 25 Nov, receipt 9071)', date: '2026-11-26', todo: 'reno-form'},
-  {t: 'Sign the quote, pay 10%', date: '2026-11-28', todo: 'sign'},
+  {t: 'Sign the final quote, pay 10% (3 Dec evening)', date: '2026-12-03', todo: 'sign'},
   {t: 'Site check on 3 Dec, results to I-Niche', date: '2026-12-04', todo: 'tell-iniche'},
   {t: 'Hacking (4, 7, 8 Dec)', date: '2026-12-08', auto: true},
   {t: 'Works finished by 31 Dec (end of the management permit), defects checked', date: '2026-12-31'}]},
@@ -29,11 +30,11 @@ export const STAGES = [
   {t: 'Shower glass + frosted film', date: '2026-12-04', todo: 'pick-glass'},
   {t: 'Paint colours', date: '2026-12-04', todo: 'pick-paint'},
   {t: 'Bedroom vinyl colour, skirting, thresholds', date: '2026-12-04', todo: 'pick-vinyl'},
-  {t: 'TV feature wall design', date: '2026-12-04', todo: 'pick-tvwall'},
+  {t: 'TV feature wall: none (decided 2 Dec)', date: '2026-12-04', todo: 'pick-tvwall'},
   {t: 'Living room lights + bathroom fan model', date: '2026-12-04', todo: 'pick-lights'}]},
  {id: 'bath', n: 'Bathrooms', steps: [
   {t: 'See and price fittings at RIGEL, COURTS and Heritage (25 Nov; gunmetal chosen)', done: true},
-  {t: 'Heritage written quote + split plan (Singapore vs Malaysia)', date: '2026-11-30', todo: 'bath-quote'},
+  {t: 'Heritage written quote: showers, basin mixers, bidet sprays', date: '2026-12-04', todo: 'bath-quote'},
   {t: 'Buy the sanitary fittings', date: '2026-12-05', todo: 'sanitary'},
   {t: 'Buy switches and sockets', date: '2026-12-05', todo: 'switches'}]},
  {id: 'furniture', n: 'Furniture', steps: [
@@ -47,10 +48,10 @@ export const STAGES = [
  {id: 'appliances', n: 'Appliances', steps: [
   {t: 'Robot (Dreame X50 Ultra) + drying rack (Steigen Halo Mini): bought 2 Dec', date: '2026-12-02', todo: 'black-friday'},
   {t: 'TV LG 75" QNED86, washer Panasonic 12 kg, fridge Panasonic 416 L: bought 2 Dec at Audio House', date: '2026-12-02', todo: 'tv-decide'},
-  {t: 'Order the aircon', date: '2026-11-30', todo: 'aircon'}]},
+  {t: 'Order the aircon (book piping for about 7 Dec)', date: '2026-12-04', todo: 'aircon'}]},
  {id: 'movein', n: 'Moving in', steps: [
   {t: 'Electricity and water on', date: '2026-12-05', todo: 'sp'},
-  {t: 'Fibre broadband: sign up at COURTS (free eGift card), install before move-in', date: '2026-11-30', todo: 'fibre'},
+  {t: 'Fibre broadband: sign up at COURTS (free eGift card), install before move-in', todo: 'fibre'},
   {t: 'Move in', tbc: MOVE_IN_LABEL}]},
 ];
 
@@ -104,18 +105,18 @@ export function progressPage(v = {}, ro = false, today = sgToday()) {
  };
  const item = s => `<li><span class="buy-chip${s.st === 'late' ? ' is-late' : ''}">${h(dayLabel(s.date))}</span><span>${h(s.t)}</span></li>`;
  return `<section class="pg-page" data-progress-page${ro ? ' data-ro' : ''}>
-<header class="pg-head"><p class="eyebrow">Keys Thu 3 Dec · move in ${h(MOVE_IN_LABEL)}</p><h1>Progress</h1>
+${pageHead('progress',{title:'Progress',sub:`Every step from the keys to moving in (${h(MOVE_IN_LABEL)}).`})}<header class="pg-head">
 <div class="pg-bar" role="img" aria-label="${sum.done} of ${sum.total} steps done"><i style="width:${sum.pct}%"></i></div>
 <p class="pg-count"><b data-pg-done>${sum.done}</b> of ${sum.total} steps done · <span data-pg-pct>${sum.pct}</span>%</p></header>
 <section class="pg-next" aria-labelledby="pg-next-h"><h2 id="pg-next-h">What's next</h2>
-${late.length ? `<p class="pg-late-h">Not ticked yet</p><ol class="pg-list">${late.map(item).join('')}</ol>` : ''}
+${late.length ? `<p class="pg-late-h">Past their date, not ticked: done already? Tick them under All steps</p><ol class="pg-list">${late.map(item).join('')}</ol>` : ''}
 <ol class="pg-list">${soon.map(item).join('') || '<li>Nothing dated is left.</li>'}</ol></section>
+<section class="pg-stages" aria-labelledby="pg-stages-h"><h2 id="pg-stages-h">All steps</h2><p class="muted">Tap a step to tick it; ticks are shared with the to-dos on To-buy.</p>${STAGES.map(stage).join('')}</section>
 <section class="pg-feed" aria-labelledby="pg-feed-h"><h2 id="pg-feed-h">Latest updates</h2>
-${ro ? '' : `<form class="pg-form" data-pg-form><fieldset class="pg-who"><legend>From</legend>${PROG_WHO.map((w, i) => `<label><input type="radio" name="w" value="${w}"${i ? '' : ' checked'}><span>${w}</span></label>`).join('')}</fieldset>
+${ro ? '' : `<details class="pg-post"><summary>Post an update for the family</summary><form class="pg-form" data-pg-form><fieldset class="pg-who"><legend>From</legend>${PROG_WHO.map((w, i) => `<label><input type="radio" name="w" value="${w}"${i ? '' : ' checked'}><span>${w}</span></label>`).join('')}</fieldset>
 <label class="pg-text">Update <textarea name="t" rows="2" maxlength="280" placeholder="e.g. Deposit paid at management, receipt in the photo album"></textarea></label>
-<p class="pg-err" data-pg-err hidden></p><button type="submit" class="button primary">Post update</button></form>`}
-<ol class="pg-updates" data-pg-updates>${log.length ? log.slice(0, 30).map(u => `<li data-id="${h(u.id)}"><span class="pg-who-chip">${h(u.w)}</span><div><p>${h(u.t)}</p><small>${h(when(u.at))}</small></div>${ro ? '' : `<button type="button" class="pg-del" data-del aria-label="Delete this update">Delete</button>`}</li>`).join('') : '<li class="pg-empty">No updates yet. Post the first one above.</li>'}</ol></section>
-<section class="pg-stages" aria-labelledby="pg-stages-h"><h2 id="pg-stages-h">All steps</h2><p class="muted">Tap a step to tick it done; ticks are shared with the to-do list on To-buy.</p>${STAGES.map(stage).join('')}</section>
+<p class="pg-err" data-pg-err hidden></p><button type="submit" class="button primary">Post update</button></form></details>`}
+<ol class="pg-updates" data-pg-updates>${log.length ? log.slice(0, 30).map(u => `<li data-id="${h(u.id)}"><span class="pg-who-chip">${h(u.w)}</span><div><p>${h(u.t)}</p><small>${h(when(u.at))}</small></div>${ro ? '' : `<button type="button" class="pg-del" data-del aria-label="Delete this update">Delete</button>`}</li>`).join('') : '<li class="pg-empty">No updates yet.</li>'}</ol></section>
 </section>`;
 }
 

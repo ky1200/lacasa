@@ -1,3 +1,4 @@
+import {pageHead, ico} from './ui.mjs';
 // /plan (interactive floor plan) and /research pages. Drawing and dragging happen in public/plan.js.
 import {PLAN, planState, buyItemById, LAYOUTS, DESIGNER, PEOPLE, layoutOf, prefixOf, serialLayout} from './plan-data.mjs';
 import {RESEARCH} from './research.mjs';
@@ -26,7 +27,8 @@ export function planData(v = {}, ro = false, layout = '') {
 }
 
 const ROOM_CHIPS = [['all', 'Whole home'], ['ky', 'KY'], ['ks', 'KS'], ['kx', 'KX'], ['living', 'Living'], ['dining', 'Dining'], ['kitchen', 'Kitchen + yard'], ['common-bath', 'Common bath'], ['master-bath', 'Master bath']];
-const LAYERS = [['furniture', 'Furniture', true], ['lights', 'Lights and fans', true], ['power', 'Sockets and switches', false], ['tv', 'TV viewing', true], ['air', 'Fan air', true], ['net', 'Network', true], ['wifi', 'Wi-Fi coverage', false]];
+// First look stays clean (2 Dec): furniture + lights on; the planning overlays are one tap away under Layers.
+const LAYERS = [['furniture', 'Furniture', true], ['lights', 'Lights and fans', true], ['power', 'Sockets and switches', false], ['tv', 'TV viewing', false], ['air', 'Fan air', false], ['net', 'Network', false], ['wifi', 'Wi-Fi coverage', false]];
 
 // The bar under the layout buttons: what this layout is, and the copy buttons.
 function layoutNote(layout, lay, ro) {
@@ -49,15 +51,14 @@ ${secClose('Designer’s pick')}</div></details></section>`;
 export function planPage(v = {}, ro = false, rawLayout = '') {
  const layout = layoutOf(rawLayout), data = planData(v, ro, layout), lay = LAYOUTS.find(l => l.id === layout);
  return `<article class="plan-page" data-plan-page>
-<header class="plan-head"><span class="eyebrow">I-Niche updated plan (26 Nov) · drawn to scale</span><h1>Floor plan</h1>
-<p class="plan-lede">Tap a room to zoom in. Tap a piece to see it, then <b>drag it</b> or use the arrows to move it; <b>Undo</b> puts it back. Pinch to zoom. Changes are shared with the family.</p></header>
+${pageHead('plan',{title:'Floor plan',sub:'Our flat to scale, with what we have bought. Open the 3D view to walk through it.',action:`<button type="button" class="ph-btn plan-3d-btn" data-3d>${ico('cube')}<span>3D view</span></button>`,help:['Tap a room name to zoom in. Pinch or use + and − to zoom.','Tap a piece of furniture to see its photo, size and price; drag it, or use the arrows, to move it. <b>Undo</b> puts it back. Changes are shared with the family.','<b>Layers</b> shows lights, sockets, Wi-Fi and more. <b>Layout</b> switches between the family plan, the Designer’s pick and each person’s own version.']})}
 <nav class="plan-layouts" aria-label="Layouts"><span class="plan-rowlabel">Layout:</span>${LAYOUTS.map(l => `<a href="/plan${l.id ? `?layout=${l.id}` : ''}"${l.id === layout ? ' aria-current="page"' : ''}${l.id === 'designer' ? ' class="is-designer"' : ''}>${l.id === 'designer' ? '<i aria-hidden="true">★</i>' : ''}${h(l.short)}</a>`).join('')}</nav>
 ${layoutNote(layout, lay, ro)}
 <p class="plan-rowlabel plan-zoomlabel">Zoom to:</p><nav class="plan-rooms" aria-label="Zoom to a room">${ROOM_CHIPS.map(([id, n], k) => `<button type="button" data-zoom="${id}"${k ? '' : ' aria-pressed="true"'}>${h(n)}</button>`).join('')}</nav>
 <div class="plan-toolrow">
 <details class="plan-layerbox plan-drop" data-layerbox open><summary><span>Layers</span> <small data-layer-count>${LAYERS.filter(l => l[2] || (layout === 'designer' && l[0] === 'power')).length} on</small></summary><fieldset class="plan-layers"><legend class="sr-only">Show on the plan</legend>${LAYERS.map(([id, n, dflt]) => {const on = dflt || (layout === 'designer' && id === 'power'); return `<label class="plan-layer plan-layer-${id}"><input type="checkbox" data-layer="${id}"${on ? ' checked' : ''}><span>${h(n)}</span></label>`;}).join('')}</fieldset></details>
 ${data.items.some(i => i.add) ? `<details class="plan-addbox plan-drop" data-addbox open><summary><span>Add or remove</span> <small data-add-count>${data.items.filter(i => i.add && i.on).length} on</small></summary><div class="plan-addables" data-addables role="group" aria-label="Add or remove furniture"><span>Add or remove:</span>${data.items.filter(i => i.add).map(i => `<button type="button" data-toggle="${h(i.id)}" aria-pressed="${i.on ? 'true' : 'false'}"${data.ro ? ' disabled' : ''}><i aria-hidden="true">${i.on ? '✓' : '+'}</i>${h(i.name.replace(/ \(.*\)$/, ''))}</button>`).join('')}</div></details>` : ''}
-<div class="plan-modes" aria-label="Tools" role="group"><label class="plan-move${data.ro ? ' is-ro' : ''}"><input type="checkbox" data-move${data.ro ? ' disabled' : ''}><span>Move all</span></label><label class="plan-measure-tool"><input type="checkbox" data-tape><span>Measure</span></label><label class="plan-night-tool"><input type="checkbox" data-night><span>Night</span></label><button type="button" class="plan-3d-btn" data-3d>3D view</button></div>
+<div class="plan-modes" aria-label="Tools" role="group"><label class="plan-move${data.ro ? ' is-ro' : ''}"><input type="checkbox" data-move${data.ro ? ' disabled' : ''}><span>Move all</span></label><label class="plan-measure-tool"><input type="checkbox" data-tape><span>Measure</span></label><label class="plan-night-tool"><input type="checkbox" data-night><span>Night</span></label></div>
 </div>
 <div class="plan-stage" data-plan-stage>
  <svg class="plan-svg" data-plan-svg role="group" aria-label="Floor plan of LaCasa with furniture" viewBox="0 0 ${data.W} ${data.H}" preserveAspectRatio="xMidYMid meet"><image href="${h(PLAN.img)}" x="0" y="0" width="${data.W}" height="${data.H}" class="plan-bg"/></svg>
@@ -70,7 +71,7 @@ ${data.items.some(i => i.add) ? `<details class="plan-addbox plan-drop" data-add
 <ul class="plan-legend">${PLAN.wifi.levels.map((l, i) => `<li><i style="background:${l.colour}"></i>${h(l.name)} <small>${i < PLAN.wifi.levels.length - 1 ? `${l.min} dBm or better` : `below ${PLAN.wifi.levels[i - 1].min} dBm`}</small></li>`).join('')}</ul>
 <p class="plan-fine">Estimate only: router power and wall losses are typical values, not measured. Tap the plan to read the signal at a spot. Check with a phone Wi-Fi app after moving in.</p></div>
 <div class="plan-add" data-add-bar hidden><span>Tap the plan to add:</span>${PLAN.pointTypes.map(t => `<label><input type="radio" name="plan-add" value="${t.id}"><span><i class="pt pt-${t.id}"></i>${h(t.name)}</span></label>`).join('')}<label><input type="radio" name="plan-add" value="" checked><span>Nothing</span></label></div>
-<p class="plan-scale muted">${h(PLAN.source)} Faint beds and chairs underneath are the contractor’s drawing.</p>
+<details class="plan-about"><summary>About this drawing</summary><p class="plan-scale muted">${h(PLAN.source)} Faint beds and chairs underneath are the contractor’s drawing.</p></details>
 <aside class="plan-sheet" data-sheet hidden aria-live="polite"></aside>
 ${designerNotes(layout)}
 <details class="buy-block buy-panel tone-indigo plan-cart plan-fold" data-cart><summary><h2>On the plan: chosen items</h2></summary><div data-cart-list></div><p class="muted">Picks here and on the <a href="/buy">to-buy list</a> are the same; changing one changes the other.</p></details>
@@ -114,7 +115,7 @@ ${o.why ? `<p class="rz-why">${h(o.why)}</p>` : ''}${specList(o)}</div></li>`; }
  };
  const tone = t => `tone-${h(t.tone ?? 'sand')}`;
  const nav = dock([{title: 'Topics', links: RESEARCH.map(t => ({href: `#r-${t.id}`, name: t.short ?? t.title, meta: t.status, colour: {coral: '#b4532a', sand: '#7a5a33', indigo: '#273c66', moss: '#3f6a4e'}[t.tone ?? 'sand']}))}], '<a class="dock-btn" href="/plan">Plan</a>');
- return `<article class="research-page rz-page"><header class="plan-head"><span class="eyebrow">Catalogue behind each choice</span><h1>Research</h1><p class="muted">Tap a topic to open it. Picks come first; other options are folded below them. Tap the header again, or press and hold inside, to close it. RM at RM${BUY.rate} = S$1.</p></header>
+ return `<article class="research-page rz-page">${pageHead('research',{title:'Research',sub:'Every option we compared, with the pick first.',help:['Tap a topic to open it; tap its header again (or press and hold inside) to close it.','Picks come first; the other options are folded below them.',`RM prices are converted at RM${BUY.rate} = S$1.`]})}
 ${RESEARCH.map(t => `<section class="rz-topic ${tone(t)}" id="r-${h(t.id)}" ${secAttrs(t.short ?? t.title)}><details>
 <summary class="rz-band"><div><span class="rz-eyebrow">${h(t.short ?? '')} · ${t.shortlist.length} options</span><h2>${h(t.title)}</h2></div><span class="research-status rz-status s-${h(t.status.toLowerCase())}">${h(t.status)}</span><span class="sec-caret" aria-hidden="true"></span></summary>
 <div class="rz-inner"><p class="research-meta">Updated ${h(t.updated)}${t.plan?.length ? ` · <a href="/plan#${h(t.plan[0])}">See on the floor plan</a>` : ''}</p>

@@ -1,3 +1,4 @@
+import {pageHead} from './ui.mjs';
 // /look: colours and look mood board. Data in look-data.mjs; saving in public/showcase.js ([data-look-page]).
 import {LOOK, FIXED, lookChoice} from './look-data.mjs';
 import {secAttrs, secClose, dock} from './sections.mjs';
@@ -40,8 +41,7 @@ ${o.img ? `<span class="look-img"><img src="${h(o.img)}" alt="${h(o.name)}" load
 export function lookPage(v = {}, ro = false) {
  const groups = [...new Set(LOOK.boards.map(b => b.room))].map(room => ({title: room, links: LOOK.boards.filter(b => b.room === room).map(b => ({href: `#look-${b.id}`, name: b.title.replace(/ \(.*\)$/, ''), meta: b.options[lookChoice(b, v)].name.replace(/^Nippon /, '').replace(/ \(.*\)$/, '').split(' + ')[0]}))}));
  return `<div class="look-page" data-look-page${ro ? ' data-ro' : ''}>
-<header class="page-top look-top"><span class="eyebrow">Sofa, walls, curtains, floors · updated ${h(LOOK.updated)}</span><h1>Mood board</h1>
-<p>Our pick is marked on each board. Tap another option to choose it for the family: choices are saved and shared. Screen colours are approximate, so always check the real sample in daylight.</p></header>
+${pageHead('look',{title:'Mood board',sub:'The look of the home: walls, floor, sofa, curtains and finishes.',help:['Our pick is marked on each board. Tap another option to choose it for the family: choices are saved and shared.','Screen colours are approximate: check the real sample in daylight.']})}
 <section class="look-hero">
 <figure class="look-insp"><img src="${h(LOOK.inspiration.img)}" alt="Inspiration living room" loading="eager"><figcaption>${h(LOOK.inspiration.note)}</figcaption></figure>
 <div class="look-side"><h2>Living and dining palette</h2>${palette(v)}<p class="muted look-changes">Changes as you choose below.</p>

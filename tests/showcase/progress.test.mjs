@@ -37,5 +37,5 @@ test('progress page and home card', () => {
  assert.doesNotMatch(text, /\byou\b|\byour\b|perfect|amazing/i);
  assert.doesNotMatch(progressPage({}, true, '2026-11-25'), /Post update|<button/);
  assert.match(progressCard({}, '2026-11-25'), /href="\/progress"/);
- assert.match(homePage({}, '2026-11-25'), /class="hq-progress" href="\/progress"/);
+ assert.match(homePage({}, '2026-11-25'), /class="hq-tile sec-progress" href="\/progress"/);
 });

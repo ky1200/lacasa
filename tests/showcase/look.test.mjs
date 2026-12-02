@@ -62,6 +62,6 @@ test('/look route renders with nav link; home has the mood board tile', async ()
  const s = visitorState(content, samples, {code: 'KY', name: 'KY'}, [], [], false);
  const {html, status} = renderPage(s, 'https://lacasa.test/look');
  assert.equal(status, 200);
- assert.match(html, /class="active" href="\/look"/);
- assert.match(renderPage(s, 'https://lacasa.test/').html, /hq-look/);
+ assert.match(html, /href="\/look" class="more-row sec-look" aria-current="page"/);
+ assert.match(renderPage(s, 'https://lacasa.test/').html, /class="hq-tile sec-look" href="\/look"/);
 });
