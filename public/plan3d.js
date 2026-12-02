@@ -1081,7 +1081,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
    walk.yaw = Math.atan2(-(lx - x), -(ly - y)); walk.pitch = -0.1; walk.eye = 1.6;
   } else {
    orbit.target.set(m(b[0] + b[2] / 2), id === 'all' ? 1.3 : 0.6, m(b[1] + b[3] / 2));
-   orbit.dist = Math.max(id === 'all' ? 5.5 : 4.6, m(Math.max(b[2], b[3])) * (id === 'all' ? (camera.aspect < 1 ? 0.95 : 1.12) : camera.aspect < 1 ? 1.8 : 1.5));
+   orbit.dist = Math.max(id === 'all' ? 5.5 : 4.2, m(Math.max(b[2], b[3])) * (id === 'all' ? (camera.aspect < 1 ? 0.95 : 1.12) : camera.aspect < 1 ? 1.25 : 1.45));
    // Whole home starts square to the 2D plan (top of the plan = far side), so the two views line up.
    // Room views come in lower; the walls on the camera side are cut down to 1 m (cutWalls), like a doll's house.
    orbit.pitch = id === 'all' ? 1.2 : 0.98;
