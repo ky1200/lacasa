@@ -64,7 +64,7 @@ test('choices change the total: remove, pick another option, change quantity',()
  assert.ok(Math.abs(buyTotals(BUY,{'b:living-philips-meson-5-13w:qty':'10'}).total-(base+2*dl.price/BUY.rate))<0.01);
  assert.equal(choiceOf(tv,{'b:kitchen-stick-vacuum:pick':'99'}).pick,0);assert.equal(choiceOf(dl,{'b:living-philips-meson-5-13w:qty':'abc'}).qty,8);
  assert.equal(buyTotals(BUY,{'b:fridge:off':'1','b:washer:off':'1'}).removed,buyTotals().removed+2);
- const csv=buyCSV(BUY,{'b:kitchen-stick-vacuum:off':'1','b:fridge:pick':'1','b:kitchen-wet-dry-vacuum:tag':'after'});assert.match(csv,/,310\.78,Maybe,/);assert.match(csv,/Panasonic 416 L[^\n]*,Before move-in,Option 4,/,'bought fridge: an older saved pick is ignored');assert.match(csv,/,149\.00,After move-in,/);
+ const csv=buyCSV(BUY,{'b:kitchen-stick-vacuum:off':'1','b:fridge:pick':'1','b:kitchen-wet-dry-vacuum:tag':'after'});assert.match(csv,/,399\.00,Maybe,/);assert.match(csv,/Panasonic 416 L[^\n]*,Before move-in,Option 4,/,'bought fridge: an older saved pick is ignored');assert.match(csv,/,299\.00,After move-in,/);
  const wash=items.find(i=>i.id==='kitchen-wet-dry-vacuum'),after=buyTotals(BUY,{'b:kitchen-wet-dry-vacuum:tag':'after'});
  assert.ok(Math.abs(after.after-wash.price)<0.01);assert.ok(Math.abs(after.total-base)<0.01);assert.ok(Math.abs(after.before-(buyTotals().before-wash.price))<0.01);
  assert.ok(Math.abs(buyTotals(BUY,{'b:living-homepod-mini-2-back:tag':'maybe'}).total-(base-2*199))<0.01);
