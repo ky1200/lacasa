@@ -58,17 +58,17 @@ test('to-buy items have unique ids; TV console and own desk are gone; 3 queen ma
  assert.equal(Object.keys(IMG).length,pictured.reduce((n,i)=>n+1+(i.alts?.length??0),0));
 });
 test('choices change the total: remove, pick another option, change quantity',()=>{
- const base=buyTotals().total,tv=items.find(i=>i.id==='living-lg-oled-evo-c6'),dl=items.find(i=>i.id==='living-philips-meson-5-13w');
- assert.ok(Math.abs(buyTotals(BUY,{'b:living-lg-oled-evo-c6:off':'1'}).total-(base-tv.price))<0.01);
- assert.ok(Math.abs(buyTotals(BUY,{'b:living-lg-oled-evo-c6:pick':'1'}).total-(base-tv.price+tv.alts[0].price))<0.01);
+ const base=buyTotals().total,tv=items.find(i=>i.id==='kitchen-stick-vacuum'),dl=items.find(i=>i.id==='living-philips-meson-5-13w');
+ assert.ok(Math.abs(buyTotals(BUY,{'b:kitchen-stick-vacuum:off':'1'}).total-(base-tv.price))<0.01);
+ assert.ok(Math.abs(buyTotals(BUY,{'b:kitchen-stick-vacuum:pick':'1'}).total-(base-tv.price+tv.alts[0].price))<0.01);
  assert.ok(Math.abs(buyTotals(BUY,{'b:living-philips-meson-5-13w:qty':'10'}).total-(base+2*dl.price/BUY.rate))<0.01);
- assert.equal(choiceOf(tv,{'b:living-lg-oled-evo-c6:pick':'99'}).pick,0);assert.equal(choiceOf(dl,{'b:living-philips-meson-5-13w:qty':'abc'}).qty,8);
+ assert.equal(choiceOf(tv,{'b:kitchen-stick-vacuum:pick':'99'}).pick,0);assert.equal(choiceOf(dl,{'b:living-philips-meson-5-13w:qty':'abc'}).qty,8);
  assert.equal(buyTotals(BUY,{'b:fridge:off':'1','b:washer:off':'1'}).removed,buyTotals().removed+2);
- const csv=buyCSV(BUY,{'b:living-lg-oled-evo-c6:off':'1','b:fridge:pick':'1','b:washer:tag':'after'});assert.match(csv,/LG OLED B5 77[^\n]*,3254\.00,Maybe,/);assert.match(csv,/Panasonic 405 L[^\n]*,Before move-in,Option 1,/);assert.match(csv,/Panasonic 12\.5 kg[^\n]*,After move-in,/);
- const wash=items.find(i=>i.id==='washer'),after=buyTotals(BUY,{'b:washer:tag':'after'});
+ const csv=buyCSV(BUY,{'b:kitchen-stick-vacuum:off':'1','b:fridge:pick':'1','b:kitchen-wet-dry-vacuum:tag':'after'});assert.match(csv,/,310\.78,Maybe,/);assert.match(csv,/Panasonic 405 L[^\n]*,Before move-in,Option 1,/);assert.match(csv,/,149\.00,After move-in,/);
+ const wash=items.find(i=>i.id==='kitchen-wet-dry-vacuum'),after=buyTotals(BUY,{'b:kitchen-wet-dry-vacuum:tag':'after'});
  assert.ok(Math.abs(after.after-wash.price)<0.01);assert.ok(Math.abs(after.total-base)<0.01);assert.ok(Math.abs(after.before-(buyTotals().before-wash.price))<0.01);
  assert.ok(Math.abs(buyTotals(BUY,{'b:living-homepod-mini-2-back:tag':'maybe'}).total-(base-2*199))<0.01);
- assert.equal(choiceOf(tv,{'b:living-lg-oled-evo-c6:off':'1','b:living-lg-oled-evo-c6:tag':'after'}).tag,'after','a chosen tag wins over the old switch');
+ assert.equal(choiceOf(tv,{'b:kitchen-stick-vacuum:off':'1','b:kitchen-stick-vacuum:tag':'after'}).tag,'after','a chosen tag wins over the old switch');
  const q=items.find(i=>i.id==='contractor-i-niche-renovation-quote');assert.equal(BUY.rooms.find(r=>r.id==='contractor').items.length,1,'contractor is one card');assert.equal(q.parts.reduce((s,x)=>s+x[2],0),q.price,'sections add up to the quote');assert.ok(q.waiting.some(x=>/D3 platform/.test(x.t)),'optional D3 waits inside');
  assert.equal(choiceOf(tv,{'b:living-lg-oled-evo-c6:tag':'later'}).tag,'before');
 });

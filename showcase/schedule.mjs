@@ -63,7 +63,7 @@ export const SCH_SEED = [
  {id: 'c2', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Sofa delivery (Dec, date to confirm)', note: ''},
  {id: 'c3', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Dining set delivery (mid–end Jan)', note: ''},
  {id: 'c4', who: 'starhub', kind: 'work', date: '', end: '', t: 'Fibre install (about a week before move-in)', note: ''},
- {id: 'c5', who: 'shops', kind: 'delivery', date: '', end: '', t: 'Washer, fridge, TV deliveries', note: 'After the cleaning on 18 Dec.'},
+ {id: 'c5', who: 'shops', kind: 'delivery', date: '', end: '', t: 'Audio House delivery: TV, washer, fridge (bought 2 Dec)', note: 'After the cleaning on 18 Dec. Fix the dates with Audio House (WhatsApp 8533 5761); late date changes cost a fee. TV installed by LG after the TV wall. Keep boxes 7 days.'},
  {id: 'c6', who: 'shops', kind: 'work', date: '', end: '', t: 'Dreame X50 Ultra robot: install the dock in the yard (bought 2 Dec)', note: 'After the final clean (from 18 Dec). Needs the yard water inlet + drain.'},
  {id: 'c7', who: 'shops', kind: 'work', date: '', end: '', t: 'Steigen Halo Mini: install the drying rack (bought 2 Dec)', note: 'After painting (from about 13 Dec). Book with Steigen.'},
 ];
