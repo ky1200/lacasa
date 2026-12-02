@@ -147,7 +147,7 @@ export const IMG = {
   "src": "/images/buy/mitsubishi-423-l-freezer-at-bottom-69-9-cm-wide-no-gap-231015.webp"
  },
  "fridge#4": {
-  "src": "/images/buy/panasonic-405-l-freezer-at-bottom-a21c97.webp"
+  "src": "/images/buy/panasonic-nr-bx471hwks-416l-black.webp"
  },
  "kitchen-fan#0": {
   "src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"

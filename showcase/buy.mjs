@@ -31,15 +31,16 @@ function item(i,rate,v,ro,pics=true,extra=''){
  const p=payOf(i,v);
  const payCtl=i.paid?`<p class="buy-pay is-ordered">Paid ${h(dayLabel(i.paid))}</p>`:i.ordered?`<p class="buy-pay is-ordered">${h(i.payNote??'Pay: deposit paid, balance in the Money plan')}</p>`:`<label class="buy-pay"><span>Pay</span><select data-b="pay"${dis}><option value=""${p.mode?'':' selected'}>Auto: ${h(i.split?'deposit now, rest in Dec':PAY_NAMES[p.auto])}</option>${PAYS.map(x=>`<option value="${x}"${p.mode===x?' selected':''}>${h(PAY_NAMES[x])}</option>`).join('')}</select><small data-f="monthly"${p.months?'':' hidden'}>${p.months?`${sgd(fullSGD(i,v,rate)/p.months)} a month`:''}</small></label>`;
  const legacyOff=v[`b:${i.id}:off`]==='1'&&!v[`b:${i.id}:tag`];
- return `<article class="buy-item${c.off?' is-off':''}${c.tag==='after'?' is-after':''}${data[c.pick].est?' is-est':''}" id="it-${h(i.id)}" data-buy="${h(i.id)}" data-tag="${c.tag}" data-tag0="${i.tag??'before'}" data-where="${whereOf(o)}"${i.choose?` data-choose="${h(i.choose)}"${unpicked?'':' data-chosen="1"'}`:''}${legacyOff?' data-off="1"':''} data-qty0="${i.qty??1}"${i.ordered||i.paid?' data-ordered="1"':` data-pay0="${autoPay(i,'before')}"${i.split?` data-split="${h(JSON.stringify(i.split.map(([k,f,t])=>[k,f,t])))}"`:''}`} data-o="${h(JSON.stringify(data))}">
+ const bought=!!i.ordered,bnote=bought?(c.pick?o.note:i.note):'';
+ return `<article class="buy-item${bought?' is-bought':''}${c.off?' is-off':''}${c.tag==='after'?' is-after':''}${data[c.pick].est?' is-est':''}" id="it-${h(i.id)}" data-buy="${h(i.id)}" data-tag="${c.tag}" data-tag0="${i.tag??'before'}" data-where="${whereOf(o)}"${i.choose?` data-choose="${h(i.choose)}"${unpicked?'':' data-chosen="1"'}`:''}${legacyOff?' data-off="1"':''} data-qty0="${i.qty??1}"${i.ordered||i.paid?' data-ordered="1"':` data-pay0="${autoPay(i,'before')}"${i.split?` data-split="${h(JSON.stringify(i.split.map(([k,f,t])=>[k,f,t])))}"`:''}`} data-o="${h(JSON.stringify(data))}">
 <div class="buy-item-top${pics?'':' no-photo'}">${pics?photo(photoOf(i.id,c.pick),o.name,'main'):''}<div class="buy-item-head">${i.ordered?`<span class="buy-decided is-ordered">${h(i.bought??'Ordered, deposit paid')}</span>`:i.decided?'<span class="buy-decided">Decided</span>':''}<h3 data-f="name">${h(o.name)}</h3><p class="buy-model" data-f="model"${o.model?'':' hidden'}>${h(o.model??'')}</p></div><strong class="buy-line" data-f="line">${sgd(fullSGD(i,v,rate))}</strong></div>
 <p class="buy-math"${c.qty>1||o.cur==='MYR'||data[c.pick].est?'':' hidden'}><span data-f="math">${math(o,c.qty,rate)}</span> <span class="buy-badge" data-f="est"${data[c.pick].est?'':' hidden'}>Estimate</span></p>
 <div class="buy-ctrl"><fieldset class="buy-tag"><legend class="sr-only">When to pay for ${h(i.name)}</legend>${TAGS.map(t=>`<label class="buy-tag-${t}"><input type="radio" name="tag-${h(i.id)}" value="${t}" data-b="tag"${c.tag===t?' checked':''}${dis}><span>${t==='before'?'Before':t==='after'?'After':'Maybe'}</span></label>`).join('')}</fieldset>
 <div class="buy-qty" role="group" aria-label="Quantity"${i.noQty?' hidden':''}><button type="button" data-b="minus" aria-label="One less"${dis}>−</button><output data-f="qty" aria-live="polite">${c.qty}</output><button type="button" data-b="plus" aria-label="One more"${dis}>+</button></div></div>
 ${payCtl}
 <p class="buy-shop" data-f="shop">${shopLine(o)}</p>
-${i.date?`<p class="buy-date">${i.date>=sgToday()?`<a class="buy-chip" href="#day-${h(i.date)}">${h(dayLabel(i.date))}</a>`:''}${h(i.when??'')}</p>`:''}
-${i.note?`<details class="buy-note" data-f="note"${c.pick?' hidden':''}><summary><span>${h(i.note)}</span></summary></details>`:''}${list}${extra}</article>`;
+${bought?'':i.date?`<p class="buy-date">${i.date>=sgToday()?`<a class="buy-chip" href="#day-${h(i.date)}">${h(dayLabel(i.date))}</a>`:''}${h(i.when??'')}</p>`:''}
+${bought?(bnote?`<details class="buy-note"><summary><span>${h(bnote)}</span></summary></details>`:''):`${i.note?`<details class="buy-note" data-f="note"${c.pick?' hidden':''}><summary><span>${h(i.note)}</span></summary></details>`:''}${list}`}${extra}</article>`;
 }
 
 // Month grids from the first to the last date that matters, Monday first.
@@ -102,9 +103,17 @@ ${sub('buy-files-sub',`Files <small>${plan.files.length} PDFs</small>`,files)}
 ${sub('buy-decisions',plan.decisionsTitle??'Reno decisions',`${plan.decisionsNote?`<p class="buy-dec-note">${h(plan.decisionsNote)}</p>`:''}<ul class="buy-decisions">${(plan.decisions??[]).map(d=>`<li><span class="buy-dec ${decClass(d.s)}">${h(d.s)}</span><div><b>${h(d.t)}</b>${d.n?`<small>${h(d.n)}</small>`:''}</div></li>`).join('')}</ul>`)}
 ${sub('buy-qa','Quote checks before signing',plan.contractor.map(c=>`<div class="buy-qa"><h3>${h(c.q)}</h3><p>${h(c.a)}</p></div>`).join(''))}
 </div>`;}
+// Everything already bought or ordered: photo, name, model, what was paid. No choices left.
+export function boughtList(plan=BUY,v={}){
+ const all=plan.rooms.flatMap(r=>r.items.filter(i=>i.ordered).map(i=>({i,r})));
+ if(!all.length)return '';
+ const rows=all.map(({i,r})=>{const c=choiceOf(i,v),o=c.opt;return `<li><a href="#it-${h(i.id)}">${NO_PHOTO_ROOMS.has(r.id)?'':`<span class="bl-img">${photoInner(photoOf(i.id,c.pick),o.name).replace(' loading="lazy"','')}</span>`}<span class="bl-text"><b>${h(o.name)}</b>${o.model?`<small>${h(o.model)}</small>`:''}<small>${h(i.bought??'Ordered, deposit paid')}${o.shop&&!(i.bought??'').includes(o.shop.split(' (')[0])?` · ${h(o.shop)}`:''}</small></span><strong>${cash(o.price*(c.qty||1),o.cur)}</strong></a></li>`;}).join('');
+ return `<details class="buy-bought-top sec-fold" id="buy-bought"><summary><h2>Bought so far <small>${all.length} items</small></h2></summary><p class="muted">Done deals: no choices left. Payments and balances are on <a href="/pay">Payments</a>.</p><ul class="bl-list">${rows}</ul></details>`;
+}
+
 export function buyPage(v={},ro=false,plan=BUY,today=sgToday()){
  const t=buyTotals(plan,v);
- const rooms=plan.rooms.map(r=>{const rt=t.rooms.find(x=>x.id===r.id);return `<section class="buy-room" id="buy-${h(r.id)}" data-room="${h(r.id)}" ${secAttrs(r.name,roomColour(r.id))}><details><summary><span class="buy-room-name"><h2>${h(r.name)}</h2><small>${r.items.length} ${r.items.length===1?'item':'items'}</small></span><strong data-room-total>${sgd(rt.total)}</strong><span class="sec-caret" aria-hidden="true"></span></summary>${r.items.map(i=>item(i,plan.rate,v,ro,!NO_PHOTO_ROOMS.has(r.id),i.parts?contractorInside(i,plan):'')).join('')}${secClose(r.name)}</details></section>`;}).join('');
+ const rooms=plan.rooms.map(r=>{const rt=t.rooms.find(x=>x.id===r.id);return `<section class="buy-room" id="buy-${h(r.id)}" data-room="${h(r.id)}" ${secAttrs(r.name,roomColour(r.id))}><details><summary><span class="buy-room-name"><h2>${h(r.name)}</h2><small>${(()=>{const b=r.items.filter(i=>i.ordered).length,n=r.items.length-b;return `${n} to buy${b?` · ${b} bought`:''}`;})()}</small></span><strong data-room-total>${sgd(rt.total)}</strong><span class="sec-caret" aria-hidden="true"></span></summary>${(()=>{const mk=i=>item(i,plan.rate,v,ro,!NO_PHOTO_ROOMS.has(r.id),i.parts?contractorInside(i,plan):''),open=r.items.filter(i=>!i.ordered),done=r.items.filter(i=>i.ordered);return open.map(mk).join('')+(done.length?`<details class="buy-bought-fold"><summary>Bought (${done.length})</summary>${done.map(mk).join('')}</details>`:'');})()}${secClose(r.name)}</details></section>`;}).join('');
 
  const lists=[['buy-todo','To do'],['buy-files','Contractor files'],['buy-measure','3 Dec checklist'],['buy-dates','Sale and buy dates'],['buy-decisions','Reno decisions'],['buy-qa','Quote checks'],['buy-lights','Light types'],['buy-notes','Switches, Wi-Fi, aircon']];
  const nav=dock([{title:'Rooms',links:plan.rooms.map(r=>({href:`#buy-${r.id}`,name:r.name,meta:sgd(t.rooms.find(x=>x.id===r.id).total),colour:roomColour(r.id),sum:r.id}))},{title:'Lists and files',links:lists.map(([id,name])=>({href:`#${id}`,name}))}],
@@ -119,7 +128,8 @@ ${moneyPanel(plan,v)}
 <fieldset class="buy-show buy-where"><legend>Buy in</legend>${[['all','All'],['sg','Singapore'],['jb','JB']].map(([x,n])=>`<label><input type="radio" name="buy-where" value="${x}" data-where-f${x==='all'?' checked':''}><span>${n}</span></label>`).join('')}</fieldset>
 <p class="buy-filter-sum" data-filter-sum hidden></p></div>
 <p class="muted buy-rate">S$. RM at RM${plan.rate} = S$1 (${out(plan.rateSource,'rate')}). "Estimate" = no exact price yet. <a href="/buy.csv" download>Download CSV</a></p>
-<nav class="buy-jump" aria-label="On this page"><a href="#buy-money">Money plan</a><a href="#buy-todo">To do</a><a href="#buy-measure">3 Dec checklist</a><a href="#buy-dates">Dates</a><a href="#buy-qa">Quote checks</a><a href="#buy-files">Files</a><a href="/pay">Payments ›</a></nav>
+<nav class="buy-jump" aria-label="On this page"><a href="#buy-bought">Bought</a><a href="#buy-money">Money plan</a><a href="#buy-todo">To do</a><a href="#buy-measure">3 Dec checklist</a><a href="#buy-dates">Dates</a><a href="#buy-qa">Quote checks</a><a href="#buy-files">Files</a><a href="/pay">Payments ›</a></nav>
+${boughtList(plan,v)}
 ${todoList(plan,v,ro)}
 ${rooms}
 <h2 class="buy-more-title">Plans, checklists and notes</h2>

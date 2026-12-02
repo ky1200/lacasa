@@ -1814,3 +1814,19 @@ details.pay-block>summary h2{margin:8px 0}
 .hq-card.hq-cal{background:#fbeef1;border-color:#efcfd8}
 .hq-quick .hq-progress{display:inline-flex;margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--linen)}
 @media (max-width:899px){.hq-steps a{grid-template-columns:1fr auto}.hq-steps .buy-chip{grid-column:1/-1;justify-self:start}}
+/* Bought items (2 Dec): done deals, no choices */
+.buy-item.is-bought .buy-ctrl,.buy-item.is-bought .buy-pay select{display:none}
+.buy-item.is-bought{background:#f6faf6;border-color:#cfe3d2}
+.buy-bought-fold{margin:10px 0 4px;border-top:1px dashed #cfe3d2;padding-top:6px}
+.buy-bought-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:#2f7a3d;font-size:14px}
+.buy-bought-top{background:#f6faf6;border:1px solid #cfe3d2;border-radius:16px;padding:4px 14px;margin:12px 0}
+.buy-bought-top>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center}
+.buy-bought-top h2{margin:8px 0;font-size:18px}
+.buy-bought-top h2 small{font-size:13px;color:#2f7a3d;font-weight:600}
+.bl-list{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:8px}
+.bl-list a{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:12px;background:#fff;border:1px solid #e3ece4;color:inherit;text-decoration:none;min-height:44px}
+.bl-img{width:52px;height:52px;border-radius:8px;overflow:hidden;background:#fff;display:block}
+.bl-img img{width:100%;height:100%;object-fit:contain}
+.bl-text{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.bl-text b{font-size:14px}.bl-text small{font-size:12px;color:#67635a}
+.bl-list strong{font-size:14px;white-space:nowrap}
