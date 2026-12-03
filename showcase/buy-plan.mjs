@@ -461,7 +461,7 @@ export const CHECK=[
  {id:'keys',time:'4–6pm',title:'Keys, first look',items:[
   {id:'c-keys',t:'Try every key and access card, and count them',n:'Main door, gate, letterbox, cards.'},
   {id:'c-photos',t:'Photo every room before any work',n:'Walls, floors, ceilings, windows, taps: the condition before hacking starts (4 Dec).'},
-  {id:'c-door',t:'Photo the main door edge and the inside',n:'Lock plate and thumb-turn decide the smart lock. Ask management: fire-rated? drilling allowed?'},
+  {id:'c-door',t:'Photo the main door edge and the inside',n:'Done 3 Dec: NEMEF mortise lock, euro cylinder with a thumb-turn inside, roller catch + deadbolt. Fits the Aqara U200 (goes over the cylinder, no drilling) if the cylinder has the emergency function. Ask management: fire-rated?'},
   {id:'c-fibre',t:'Find the fibre point and test each LAN port',n:'Laptop + cable into each port. Dead ports are fixed by the electrician, not StarHub.'},
   {id:'c-meters',t:'Photo the water and electricity meters',n:'Our SP account starts 5 Dec.'},
  ]},
@@ -485,7 +485,7 @@ export const CHECK=[
   {id:'c-m-ceiling',t:'Ceiling height: living, one bedroom, both bathrooms',n:'The plan assumes 2.6 m.'},
   {id:'c-m-kitchen',t:'Kitchen entrance width (glass door)',n:'About 90 cm on the plan.'},
   {id:'c-m-cove',t:'Wall lengths for the cove profile, room by room'},
-  {id:'c-m-store',t:'Storeroom: width, depth, height',n:'Racks 1200 + 1500 mm long, 500 mm deep; 2100 mm tall only if the ceiling allows. Note the DB box or vents.'},
+  {id:'c-m-store',t:'Storeroom: width, depth, height',n:'Measured 3 Dec: 2.7 m high, so 2100 mm racks fit (ask QH the price difference). Racks 1200 + 1500 mm long, 500 mm deep. Note the DB box or vents.'},
   {id:'c-m-beds',t:'Each bedroom fits a queen frame + 60 cm to walk',n:'Frame outside size is not on the ANZ order (only queen, 41 cm high). Plan with about 160 × 200 cm, and ask ANZ for the exact size.'},
   {id:'c-m-ledge',t:'KY and KS window ledges: length, depth, height',n:'For the seat cushions.'},
   {id:'c-m-ks',t:'KS wardrobe wall (after the old one is hacked)'},
