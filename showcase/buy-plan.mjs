@@ -422,6 +422,15 @@ export const optionsOf=i=>[i,...(i.alts??[])];
 // 3 Dec (keys day) checklist, page /check. Ticks are shared like the to-dos (t:<id>). Owner-regret tips come from
 // Singapore owner stories (Qanvast, Mothership, Renonation, Hometrust, Lemon8), checked 2 Dec.
 export const CHECK=[
+ {id:'mgmt',time:'Office hours',title:'Management office: questions (new owners)',items:[
+  {id:'c-mg-power',t:'Power and water for hacking on Fri 4 Dec',n:'Our SP account only starts 5 Dec. Ask management, and tell John.'},
+  {id:'c-mg-owner',t:'Register as the new owners',n:'Which papers they need, monthly maintenance fee, GIRO form, and that the old owner has paid up to now.'},
+  {id:'c-mg-access',t:'Access cards, mailbox key, car park (IU), condo app',n:'How many cards come with the flat and the price of extra cards.'},
+  {id:'c-mg-lift',t:'Book the service lift for deliveries 18–22 Dec',n:'TV, washer, fridge, beds (22 Dec), Dreame dock, storeroom racks.'},
+  {id:'c-mg-door',t:'Main door: fire-rated? Drilling allowed for a smart lock? Corridor cameras?'},
+  {id:'c-mg-aircon',t:'Aircon replacement rules',n:'Where the outdoor units go, and whether the installer needs a permit.'},
+  {id:'c-mg-reno',t:'Renovation permit ends 31 Dec: how to extend it',n:'Also: do workers need passes, and where does the lorry park? Office: Mon–Fri 9–6 (lunch 1–2), Sat 9–1, info@la-casa.com.sg, 6469 7405.'},
+ ]},
  {id:'hafary',time:'2pm',title:'Hafary: tiles with John',items:[
   {id:'c-tiles',t:'Half-wall + niche tiles (common bathroom)',n:'Matt or lightly textured is easiest to clean. Bigger tiles = fewer grout lines. Dark tiles show soap marks in the wet area.'},
   {id:'c-grout',t:'Grout colour (also for regrouting both bathrooms)',n:'Light grey, or close to the tile colour. Owners regret pure white grout: it shows dirt.'},
@@ -456,7 +465,7 @@ export const CHECK=[
   {id:'c-m-kitchen',t:'Kitchen entrance width (glass door)',n:'About 90 cm on the plan.'},
   {id:'c-m-cove',t:'Wall lengths for the cove profile, room by room'},
   {id:'c-m-store',t:'Storeroom: width, depth, height',n:'Racks 1200 + 1500 mm long, 500 mm deep; 2100 mm tall only if the ceiling allows. Note the DB box or vents.'},
-  {id:'c-m-beds',t:'Each bedroom fits a queen frame + 60 cm to walk'},
+  {id:'c-m-beds',t:'Each bedroom fits a queen frame + 60 cm to walk',n:'Frame outside size is not on the ANZ order (only queen, 41 cm high). Plan with about 160 × 200 cm, and ask ANZ for the exact size.'},
   {id:'c-m-ledge',t:'KY and KS window ledges: length, depth, height',n:'For the seat cushions.'},
   {id:'c-m-ks',t:'KS wardrobe wall (after the old one is hacked)'},
   {id:'c-m-fridge',t:'Gap above the fridge space',n:'Fridge 179 cm in a 183 cm space: check for a cabinet or beam above.'},
