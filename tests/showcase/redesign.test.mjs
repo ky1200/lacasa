@@ -27,14 +27,18 @@ test('bought items keep the bought option even when an older pick is saved', () 
  assert.ok(t.left > 0 && t.bought > 0 && t.boughtN === items.filter(i => i.ordered || i.paid).length);
 });
 
-test('3 Dec checklist: shared ticks through the to-buy API, grouped by time of day', () => {
+test('to-do list (/check): shared ticks, K\'s lists first, info rows without boxes, keys day folded', () => {
  const ids = CHECK.flatMap(g => g.items.map(x => x.id));
  assert.equal(new Set(ids).size, ids.length, 'ids are unique');
  const keys = buyKeys();
  for (const id of ids) {assert.ok(keys.has('t:' + id), id); assert.ok(validBuyValue(keys.get('t:' + id), '1'));}
- const html = page('/check', {'t:c-tiles': '1'});
- assert.match(html, /<h1>3 Dec checklist<\/h1>/);
+ const html = page('/check', {'t:c-f-paint': '1', 't:c-tiles': '1'});
+ assert.match(html, /<h1>To-do list<\/h1>/);
+ assert.match(html, /data-tick="t:c-f-paint" checked/);
  assert.match(html, /data-tick="t:c-tiles" checked/);
+ assert.ok(html.indexOf('id="ck-first"') < html.indexOf('id="ck-keys-day"'), 'own lists before keys day');
+ assert.doesNotMatch(html.match(/id="ck-measured"[\s\S]*?<\/section>/)[0], /data-tick=/, 'measurements have no tick box');
+ assert.match(html, /<details class="ck-group ck-fold ck-past" id="ck-keys-day">/);
  assert.match(html, /<b data-tick-count>1 of \d+<\/b>/);
  assert.match(html, /src="\/ticks\.js\?v=/);
  for (const g of CHECK) assert.match(html, new RegExp(`id="ck-${g.id}"`));
@@ -54,16 +58,16 @@ test('every page has its colour header, and the nav reaches every page', () => {
  assert.match(home, /class="tab sec-home is-on" aria-current="page"/);
 });
 
-test('home: where the move stands, keys-day checklist button, older to-dos tick in place', () => {
+test('home: where the move stands, to-do list button, older to-dos tick in place', () => {
  const html = homePage({}, '2026-12-02');
  assert.match(html, /<h1>Keys tomorrow<\/h1>/);
  assert.match(html, /class="is-now" aria-current="step"><i aria-hidden="true"><\/i><b>Keys<\/b>/);
- assert.match(html, /href="\/check">[\s\S]*?Open the 3 Dec checklist/);
+ assert.match(html, /href="\/check">[\s\S]*?Open the to-do list/);
  assert.match(html, /<details class="hq-older">[\s\S]*?data-tick="t:quote2"/);
  assert.doesNotMatch(html, /TV wall/, 'the TV feature wall was dropped on 2 Dec');
  const after = homePage({}, '2026-12-10');
  assert.match(after, /<h1>Renovation month<\/h1>/);
- assert.doesNotMatch(after, /Open the 3 Dec checklist/);
+ assert.match(after, /Open the to-do list/);
 });
 
 test('money plan: "now" means overdue or due within a week, never a past deadline', () => {

@@ -1,6 +1,7 @@
 // Home page (24 Nov): days to keys, today's plan, four page cards, next to-dos, shortcuts. The older room-by-room voting pages live at /earlier.
 import {DOCS} from './docs.mjs';
-import {BUY, buyTotals, CHECK} from './buy-plan.mjs';
+import {BUY, buyTotals} from './buy-plan.mjs';
+import {todoGroups} from './check.mjs';
 import {section, ico, iconOf} from './ui.mjs';
 import {progressSummary} from './progress.mjs';
 import {RESEARCH} from './research.mjs';
@@ -44,9 +45,9 @@ export function homePage(v = {}, today = sgToday(), {isOwner = false, audit = fa
  const dayBox = d => {const ev = entriesOn(sch, d); return `<div class="hq-dayb"><h2><span>${label(d)}</span> ${h(dayLabel(d))}</h2>${ev.length ? `<ol>${ev.map(({e, i, n}) => `<li style="--pc:${party[e.who].c}"><span class="hq-t">${e.time ? h(e.time) : n > 1 ? `Day ${i + 1}/${n}` : 'All day'}</span><span>${h(e.t)}</span></li>`).join('')}</ol>` : '<p class="hq-free">Nothing on the calendar.</p>'}</div>`;};
  // An empty today is left out when something is coming up, so the next busy day leads.
  const dayDays = [entriesOn(sch, today).length || !busy[0] ? today : null, busy[0]].filter(Boolean);
- // Keys day: the checklist is the main button until the end of 3 Dec.
- const ckAll = CHECK.flatMap(g => g.items), ckDone = ckAll.filter(x => v[`t:${x.id}`] === '1').length, keysDay = today <= KEYS;
- const dayBtns = `${keysDay ? `<a class="hq-btn hq-btn-check" href="/check">${ico('check')}<span>Open the 3 Dec checklist <small>${ckDone} of ${ckAll.length} done</small></span></a>` : ''}<a class="hq-btn${keysDay ? ' hq-btn-quiet' : ''}" href="/schedule">${ico('schedule')}<span>Open the calendar</span></a>`;
+ // The to-do list (K's own lists, measurements, shopping) is the main button.
+ const ckAll = todoGroups().flatMap(g => g.items), ckDone = ckAll.filter(x => v[`t:${x.id}`] === '1').length;
+ const dayBtns = `<a class="hq-btn hq-btn-check" href="/check">${ico('check')}<span>Open the to-do list <small>${ckDone} of ${ckAll.length} done</small></span></a><a class="hq-btn hq-btn-quiet" href="/schedule">${ico('schedule')}<span>Open the calendar</span></a>`;
  // Next steps: to-dos from today on (not ticked), soonest first. John's choices are one grouped line.
  const choose = open.filter(x => CHOICE_NAMES[x.id] && x.date && x.date >= today);
  const fam = sch.filter(e => e.who === 'family' && !/^All choices/.test(e.t) && e.date && (e.end || e.date) >= today).map(e => ({id: 'sch-' + e.id, date: e.date < today ? today : e.date, t: e.t, href: '/schedule'}));

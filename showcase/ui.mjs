@@ -28,7 +28,7 @@ export const SECTIONS = [
  {key: 'buy', href: '/buy', name: 'To-buy list', tab: 'To-buy', sub: 'What is left to buy, room by room'},
  {key: 'pay', href: '/pay', name: 'Payments', tab: 'Pay', sub: 'Paid, due next, and every balance'},
  {key: 'progress', href: '/progress', name: 'Progress', sub: 'Every step from keys to move-in'},
- {key: 'check', href: '/check', name: '3 Dec checklist', sub: 'Keys day: what to check, ask and measure'},
+ {key: 'check', href: '/check', name: 'To-do list', sub: 'What to do next, measurements, lights plan, where to buy'},
  {key: 'bath', href: '/bathrooms', name: 'Bathrooms', sub: 'Fittings for both bathrooms, where to buy'},
  {key: 'docs', href: '/docs', name: 'Documents', sub: 'Receipts, orders, quotes, reno rules'},
  {key: 'research', href: '/research', name: 'Research', sub: 'Options we compared, picks first'},

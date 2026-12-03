@@ -1,6 +1,9 @@
 // Product photos for /buy, saved on this site (taken from each shop or brand page, 19 Nov 2026).
 // Key: "<item id>#<option index>". The contractor room has no photos. ex: true means a general example photo, not the exact model.
 export const IMG = {
+ "dining-corner-fan#0": {"src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
+ "dining-light#0": {"ex": true, "src": "/images/buy/philips-eridani-sceneswitch-downlight.webp"},
+ "living-curtains#0": {"ex": true, "src": "/images/buy/blackout-curtains-track-1602f6.webp"},
  "aircon-mitsubishi-starmex-system-3#0": {
   "src": "/images/buy/mitsubishi-starmex-system-3-3-9-000-btu-5-ticks-installed-wi-9a5998.webp"
  },

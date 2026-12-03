@@ -7,7 +7,7 @@ test('schedule: seed is valid and used until the family saves', () => {
  assert.deepEqual(schList({}), SCH_SEED);
  const mine = [{id: 'x1', who: 'family', kind: 'due', date: '2026-12-01', end: '', t: 'Buy lights', note: ''}];
  assert.deepEqual(schList({[SCH_KEY]: JSON.stringify(mine)}), mine);
- assert.ok(SCH_SEED.some(e => e.who === 'vhaus' && e.date === '2026-12-08'), 'V Haus measures on 8 Dec');
+ assert.ok(SCH_SEED.some(e => e.who === 'vhaus' && e.date === '2026-12-05'), 'V Haus measures on 5 Dec (moved, K 4 Dec)');
 });
 test('schedule: bad lists are rejected', () => {
  const ok = {id: 'x1', who: 'iniche', kind: 'work', date: '2026-12-04', end: '2026-12-05', t: 'Hacking', note: ''};

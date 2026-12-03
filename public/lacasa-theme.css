@@ -1990,6 +1990,18 @@ details.pay-block>summary h2{margin:8px 0}
 .ck-after{margin:18px 0;padding:16px;border-radius:18px;background:var(--sec-soft);border:1px solid var(--sec-line)}
 .ck-after h2{margin:0 0 6px;font-size:18px}.ck-after p{margin:0 0 10px;line-height:1.5}
 .ck-links{display:flex;flex-wrap:wrap;gap:8px}.ck-links .button{min-height:44px}
+/* To-do list (4 Dec): info rows without a tick box, folded groups, keys day folded at the bottom. */
+.ck-info .ck-text{padding:12px 2px 12px 14px;border-left:3px solid var(--c-check)}
+.ck-info+.ck-info{border-top:1px solid #f0ede6}
+.ck-fold>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ck-fold>summary::-webkit-details-marker{display:none}
+.ck-fold>summary h2{flex:1;margin:0}
+.ck-fold>summary h2::after{content:"Show";margin-left:8px;font-size:13px;font-weight:600;color:var(--c-check)}
+.ck-fold[open]>summary h2::after{content:"Hide"}
+.ck-fold[open]>summary{margin-bottom:8px}
+.ck-past{background:var(--linen,#f6f3ec)}
+.ck-sub{margin-top:12px}.ck-sub h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px;font-size:16px}.ck-sub h3 small{margin-left:auto;font-size:13px;color:var(--muted);font-weight:400}
+.ck-jump a{min-width:44px}.ck-jump a b{font-size:14px}
 
 /* ---------- To-buy ---------- */
 .buy-bar-label{font-weight:700}

@@ -54,6 +54,8 @@ export const BUY = {
    ]},
   ]},
   {id: 'house', name: 'Whole house: switches, cleaning', items: [
+   {id: 'house-downlights-other', name: 'Philips 3-colour downlights for KS, kitchen, yard, bathrooms, entrance', qty: 11, price: 39, cur: 'MYR', est: true, shop: 'Tampoi Lighting Centre (JB)', type: 'Shop', date: '2026-12-07', when: 'On site by 11–12 Dec (fitted 14 Dec)', note: 'Estimate: KS 3, kitchen 3, yard 1, bathrooms 2, entrance + corridor 2. Set warm 3000K in KS and the entrance, 4000K in the kitchen, yard and bathrooms. Final count from the electrician.'},
+   {id: 'house-door-handles', name: 'Door handles, all doors (if changing)', qty: 6, price: 60, cur: 'SGD', est: true, shop: 'Ask John, or a JB hardware shop', type: 'Shop', date: '2026-12-12', when: 'Before the doors are fitted (15 Dec)', note: 'K, 4 Dec: maybe change all handles. Count the doors and check the new handles fit the old lock holes.'},
    {id: 'house-post-reno-cleaning', name: 'Post-renovation cleaning, whole flat', model: 'Be Mitey Clean', qty: 1, price: 500, cur: 'SGD', shop: 'Be Mitey Clean', type: 'Service', date: '2026-12-18', when: 'After the works end (about 18–19 Dec), before deliveries', note: 'K, 2 Dec: S$500. The I-Niche quote also has F6 cleaning S$350: ask John if that is only debris clearing, or take it off so it is not paid twice. Ask Be Mitey what is included (windows, tracks, cabinets inside, grout, aircon covers), how many cleaners and hours, and a re-clean promise.'},
    {id: 'contractor-switches-sockets', name: 'New switches and sockets, whole house (Schneider AvatarOn, white)', model: 'e.g. E8315 13A switched socket', qty: 30, price: 21.15, cur: 'SGD', est: true, shop: 'Schneider Electric SG eShop / SG electrical shops', type: 'Online', href: 'https://eshop.se.com/sg/e8315-wg-g2-avataron-switched-socket-3p-13a-250v-wine-gold.html', date: '2026-12-05', when: 'Count points on 3 Dec, then buy before the electrician starts', note: 'Estimate: about 30 points at S$19.40 + GST each (twin sockets about S$33). Has the Singapore SAFETY Mark, which wall switches and sockets must carry to be sold here. Ask I-Niche if their electrical price already includes switches.', alts: [
     {name: 'Schneider Vivace, white (simple, cheaper, from JB)', model: 'Vivace KB15 / KB31 series', price: 19, cur: 'MYR', est: true, shop: 'Tampoi Lighting / JB electrical shops', type: 'Shop', href: 'https://mall.lapasar.com/products/155110', note: 'About RM13 to RM25 a piece in Malaysia. The Malaysian stock has SIRIM, not the Singapore SAFETY Mark, so ask the electrician before buying: some will not fit it.'},
@@ -84,6 +86,7 @@ export const BUY = {
     {name: 'Philips 3-colour downlight, 120 mm (Tampoi Lighting Centre price)', price: 35, cur: 'MYR', shop: 'Tampoi Lighting Centre (JB)', type: 'Shop', note: 'RM35 each. 3 colours from the wall switch: warm 3000K, neutral about 4000K, daylight 6500K, so yes, it includes 3000K. Ask the shop to show the switching and the model name (Philips SceneSwitch). Match the old hole size: measure on 3 Dec.'},
     {name: 'Philips 3-colour downlight, 150 mm (Tampoi Lighting Centre price)', price: 39, cur: 'MYR', shop: 'Tampoi Lighting Centre (JB)', type: 'Shop', note: 'RM39 each. Brighter, needs a bigger hole.'},
    ]},
+   {id: 'living-curtains', name: 'Living room curtains: blackout (night) + sheer (day) on a ceiling track', qty: 1, price: 900, cur: 'SGD', est: true, shop: 'Curtain shop: get 2 quotes (SG or JB)', type: 'Shop', date: '2026-12-20', when: 'Measure the windows, order after painting', note: 'K, 4 Dec: blackout to block the sun fully. Colour: oatmeal, sand or warm grey-beige with the Almond sofa. The lining blocks the light, not the colour. No light leaks: ceiling track, 15–20 cm past the window each side, to the floor, panels overlap in the middle. Blackout about S$350–900 per window in 2026. Photo is an example.'},
    {id: 'living-led-cove-strip-driver', name: 'Coveless cove lighting, all rooms: stick-on aluminium profiles + 24V COB LED strip + drivers', model: 'Philips LED strip 24V COB (10 or 12 W/m, 5 m rolls)', qty: 1, price: 1200, cur: 'MYR', est: true, shop: 'Tampoi Lighting Centre (JB); compare Starworld (Tampoi) or HT Lighting (Johor Jaya)', type: 'Shop', date: '2026-12-05', when: 'Fit after painting (from about 13 Dec); no building work needed', note: 'Covers living-dining, KY, KX and KS (from the 3D view); total is a guess until the wall lengths are measured on 3 Dec. COB = a smooth line with no dots. It runs on 24V, so it needs a driver (transformer): a constant-voltage 24V driver, sized at metres × W/m plus 20–30% spare, e.g. 10 m × 12 W = 120 W, so a 150 W driver. Good driver brands: Mean Well or Philips. Buy everything at the same shop so the strip, profile and driver match. Colour: 3000K (warm) to match warm downlights; 4000K looks cold at night. Ask the electrician: a power point + switch near each room\'s strip, and where each driver sits (reachable, hidden behind a cabinet or in a small box). Surface-mounted (K, 2 Dec): a ready-made aluminium coveless/corner profile stuck or clipped along the top of the wall, with the LED strip inside behind a frosted diffuser. No drilling, no false ceiling, no recess, so John builds nothing for it. Profiles are sold online (Shopee/Lazada/Tampoi) in 1–2 m lengths with end caps and corner joints: measure each wall run.'},
    {id: 'living-track-or-spot-lights', name: 'Track or spot lights for TV wall / art', qty: 2, price: 200, cur: 'MYR', est: true, shop: 'JB lighting shop', type: 'Shop', date: '2026-12-05', when: 'With downlights', note: 'A track is a ceiling rail with spotlights that clip on and slide, so spots can move later. See "Light types" below.', alts: [
     {name: 'Recessed eyeball spotlight, anti-glare, 10W (set into the ceiling, tilts to aim)', model: 'MasterCo OG-239 10W 24°', price: 53, cur: 'MYR', shop: 'Lapasar (MY)', type: 'Online', href: 'https://mall.lapasar.com/products/161055', note: 'Price is for 1 light. Usually 3 to 4 for a TV or art wall: set the number with + and −. Warm 3000K or neutral 4000K.'},
@@ -91,7 +94,9 @@ export const BUY = {
   ]},
   {id: 'dining', name: 'Dining', items: [
    {id: 'dining-v-haus-lino-dining', ordered: true, name: 'V Haus LINO dining table 160 × 90 cm, sintered stone top, walnut-colour legs + 6 C9060 walnut chairs (4 at the table)', qty: 1, price: 2334.48, cur: 'MYR', shop: 'V Haus Living, Mutiara Rini (JB)', type: 'Shop', date: '2026-11-22', when: 'Ordered 22 Nov (30% deposit paid); January stock, delivery mid to end January', note: 'Table RM2,299 before GST and discount, 6 chairs included. Sold out now; delivery mid to end January. Check chair pull-out space. Part of V Haus order 03460 (updated 27 Nov): RM14,843.62 incl. GST for dining set, wardrobe, sofa and extra armrest. Deposits RM4,455 paid (RM4,355 on 22 Nov + RM100 on 27 Nov); balance RM10,388.62 before delivery. Custom items cannot be cancelled.'},
-   {id: 'dining-kdk-f40gp-100-cm', name: 'KDK F40GP 100 cm Wi-Fi DC ceiling fan with LED light', qty: 1, price: 418, cur: 'SGD', shop: 'COURTS (S$418 online since Black Friday ended; ask in store by 4 Dec)', type: 'Shop + online', href: 'https://www.courts.com.sg/kdk-40-in-dc-ceiling-fan-with-light-brown-f40gp-br-IP192837.html', date: '2026-11-30', when: 'Order by 30 Nov (COURTS Black Friday). Delivery by 9 Dec (John fits fans 10 Dec)', note: '3 Dec: back to S$418 online (was S$326.04 till 30 Nov). COURTS in-store Black Friday runs to Fri 4 Dec: ask for the 22% price for 3 fans. 27 Nov: COURTS takes 22% off in the cart for Black Friday (no code): S$418 → S$326.04, cheaper than KDK\'s own store (S$418) and the KDK bundle. SG model with Safety Mark and SG warranty. For the dining area the 120 cm E48GP (S$357.24 at COURTS now) moves more air; it is the same fan as the JB K12UC for only about S$84 more, with SG warranty and no JB-fan question for the electrician.', alts: [
+   {id: 'dining-corner-fan', name: 'Fanco DC Dono 16" corner fan for the dining area (wall or ceiling mount, remote)', model: 'DONO-DC-16', qty: 1, price: 130, cur: 'SGD', shop: 'Electromart', type: 'Online', href: 'https://electromart.sg/products/fanco-dc-dono-16-wall-or-ceiling-mount-corner-dc-fan', date: '2026-12-07', when: 'Before the electrician fits the points', note: 'K, 4 Dec: corner fan for the dining area (same model as the kitchen). Needs a power or fan point high on the wall. 4-year Singapore warranty.'},
+   {id: 'dining-light', name: 'Dining light: 2 warm 3000K downlights over the table (or one pendant)', qty: 2, price: 35, cur: 'MYR', est: true, shop: 'Tampoi Lighting Centre (JB)', type: 'Shop', date: '2026-12-07', when: 'With the other downlights, on site by 11–12 Dec', note: 'K, 4 Dec: a dining light (the old plan used the KDK fan\'s light). Pendant or downlights: to decide.'},
+   {id: 'dining-kdk-f40gp-100-cm', tag: 'maybe', name: 'KDK F40GP 100 cm Wi-Fi DC ceiling fan with LED light', qty: 1, price: 418, cur: 'SGD', shop: 'COURTS (S$418 online since Black Friday ended; ask in store by 4 Dec)', type: 'Shop + online', href: 'https://www.courts.com.sg/kdk-40-in-dc-ceiling-fan-with-light-brown-f40gp-br-IP192837.html', date: '2026-11-30', when: 'Order by 30 Nov (COURTS Black Friday). Delivery by 9 Dec (John fits fans 10 Dec)', note: '3 Dec: back to S$418 online (was S$326.04 till 30 Nov). COURTS in-store Black Friday runs to Fri 4 Dec: ask for the 22% price for 3 fans. 27 Nov: COURTS takes 22% off in the cart for Black Friday (no code): S$418 → S$326.04, cheaper than KDK\'s own store (S$418) and the KDK bundle. SG model with Safety Mark and SG warranty. For the dining area the 120 cm E48GP (S$357.24 at COURTS now) moves more air; it is the same fan as the JB K12UC for only about S$84 more, with SG warranty and no JB-fan question for the electrician.', alts: [
     {name: 'KDK K12UC Nodoka Jr 120 cm Wi-Fi DC ceiling fan with colour LED light (Malaysian model)', model: 'K12UC', price: 865, cur: 'MYR', shop: 'Tampoi Lighting Centre (JB)', type: 'Shop', href: 'https://www.kdk.com.my/product/k12uc', note: 'About S$185 less than the SG twin (E48GP). Same features: 10 speeds, Wi-Fi app, natural breeze, reverse, LED brightness + colour, 41 dB. But: no SG Safety Mark and the KDK warranty is Malaysian, so a repair means taking it back to JB. Ask John first if his electrician will install a JB fan.'},
     {name: 'KDK K15UC Nodoka 150 cm Wi-Fi DC ceiling fan with colour LED light (Malaysian model)', model: 'K15UC', price: 1170, cur: 'MYR', est: true, shop: 'Tampoi Lighting Centre (JB)', type: 'Shop', href: 'https://www.kdk.com.my/product/k15uc', note: '5 blades, 50% more air than the 120 cm. Price is KDK Malaysia list price: ask Tampoi for theirs. Too big for a 2.5 m bedroom (only 50 cm to each wall); better for the living-dining space. Same Safety Mark and warranty catch as the K12UC.'},
     {name: 'KDK E48GP 120 cm Wi-Fi DC ceiling fan with colour LED light (SG model)', model: 'E48GP', price: 357.24, cur: 'SGD', shop: 'COURTS (online, Black Friday 22% off in the cart)', type: 'Shop + online', href: 'https://www.courts.com.sg/kdk-48-in-dc-ceiling-fan-with-led-light-white-e48gpwh-IP178051.html', note: 'The Singapore version of the K12UC: Safety Mark, SG warranty (1 year, 3 years on the motor), free basic installation at COURTS, and it can go on the COURTS card instalments. 27 Nov: S$458 less 22% in the cart = S$357.24 until 30 Nov. Now only about S$84 more than the JB K12UC: the safer buy for a 120 cm fan.'},
@@ -113,7 +118,7 @@ export const BUY = {
    {id: 'kitchen-steigen-solar-mini-drying', ordered: true, pick0: 1, bought: 'Bought 2 Dec', payNote: 'GrabPayLater 4 × S$271 (1st paid 2 Dec): see Payments', name: 'Steigen Solar Mini drying rack, installed', qty: 1, price: 899, cur: 'SGD', shop: 'Steigen', type: 'Online', href: 'https://www.steigen.com.sg/products/steigen-dryer', date: '2026-12-12', when: '12.12. Install after painting', note: 'Mini fits ceiling 110–144 cm (ours 120 cm). Steigen lists it for washers up to 7 kg and queen bedding. Mega needs 145 cm+.', alts: [
     {name: 'Steigen Halo Mini drying rack (AI drying)', price: 1084, cur: 'SGD', shop: 'Steigen', type: 'Online', href: 'https://www.steigen.com.sg/products/steigen-dryer', note: 'Bought 2 Dec for S$1,084 on GrabPayLater, 4 monthly payments of S$271 (1st paid 2 Dec). List price S$1,099. Install after painting (from about 13 Dec).'},
    ]},
-   {id: 'kitchen-fan', name: 'Fanco DC Dono 16" corner fan (wall or ceiling mount, remote)', model: 'DONO-DC-16', qty: 1, price: 199, cur: 'SGD', shop: 'Electromart', type: 'Online', href: 'https://electromart.sg/products/fanco-dc-dono-16-wall-or-ceiling-mount-corner-dc-fan', date: '2026-12-05', when: 'Before electrician. Needs a power point or fan point high on the wall', note: 'DC motor, quiet. 4-year onsite warranty, lifetime motor warranty. Was S$130 on sale, now S$199 (checked 19 Nov).', alts: [
+   {id: 'kitchen-fan', name: 'Fanco DC Dono 16" corner fan (wall or ceiling mount, remote)', model: 'DONO-DC-16', qty: 1, price: 130, cur: 'SGD', shop: 'Electromart', type: 'Online', href: 'https://electromart.sg/products/fanco-dc-dono-16-wall-or-ceiling-mount-corner-dc-fan', date: '2026-12-05', when: 'Before electrician. Needs a power point or fan point high on the wall', note: 'DC motor, quiet. 4-year onsite warranty, lifetime motor warranty. On sale at S$130 again (seen 4 Dec; list S$199).', alts: [
     {name: 'KDK 16" wall fan', model: 'KU408', price: 230, cur: 'MYR', shop: 'Lapasar (MY)', type: 'Online', href: 'https://mall.lapasar.com/products/kdk-kdk-ku-408-16-wall-fan/195843'},
     {name: "D'FAN 16\" DC wall fan, black", model: '516', price: 259, cur: 'SGD', shop: 'COURTS', type: 'Shop + online', href: 'https://www.courts.com.sg/dfan-16-in-dc-wall-fan-black-516-IP171419.html'},
    ]},
@@ -171,7 +176,7 @@ export const BUY = {
     {name: 'Grohe Tempesta-F Trigger Spray 30 set + Grohe angle valve', model: '27513001 + 22041001', price: 128, cur: 'SGD', shop: 'Bathroom Shop SG', type: 'Online', href: 'https://bathroom.com.sg/products/grohe-tempesta-f-trigger-spray-30-set-bidet-hygiene-spray-27513001'},
     {name: 'RIGEL R-SA8200 stainless bidet spray set, chrome (if not gunmetal)', model: 'R-SA8200 (A) + W2-R-JT070111B', price: 125, cur: 'SGD', shop: 'RIGEL e-store', type: 'Online', href: 'https://rigel-estore.com.sg/product/hand-bidet-sprayer-set-stainless-steel-chrome-r-sa8200-a-w2-r-jt070111b/'},
    ]},
-   {id: 'common-bath-ceiling-light-wet-area', name: 'Ceiling light (wet-area)', qty: 1, price: 100, cur: 'SGD', est: true, shop: 'JB lighting shop', type: 'Shop', date: '2026-12-05', when: 'JB trip'},
+   {id: 'common-bath-ceiling-light-wet-area', name: 'Bathroom ceiling fan + light (made for wet areas)', qty: 1, price: 168, cur: 'SGD', shop: 'Heritage Bathroom Gallery (model YD1016, seen 25 Nov)', type: 'Shop', date: '2026-12-07', when: 'With the bathroom fittings, on site by 11–12 Dec', note: 'K, 4 Dec: ceiling fan + light for the common bathroom. Check it has the Singapore Safety Mark and is rated for bathrooms. Photo is an example.'},
   ]},
   {id: 'master-bath', name: 'Master bathroom', items: [
    {id: 'master-bath-rigel-gallant-one-piece', name: 'RIGEL Gallant one-piece rimless toilet with Whirlwash', model: 'R-WO9030FA-HKM', qty: 1, price: 525, cur: 'SGD', shop: 'RIGEL e-store (official)', type: 'Online', href: 'https://rigel-estore.com.sg/product/one-piece-rimless-water-closet-with-whirlwash-r-wo9030fa-hkm/', date: '2026-12-01', when: 'Order with common bath', note: 'Heritage quote 25 Nov: GROHE Bau Ceramic 39997000 S$639 (72 × 37.2 cm, S-trap 125–250 mm only, 5-year on-site warranty). Stay with Gallant S$525 unless Heritage matches it in the written quote.'},
@@ -366,7 +371,7 @@ export const BUY = {
   {id: 'sanitary', date: '2026-12-05', t: 'Buy the sanitary fittings', n: 'Must be on site by 11–12 Dec (John fits them 15 Dec). Heritage quote 25 Nov (handwritten, S$3,651): ask for it in writing with the missing lines (common vanity BC7437, 2nd tap, accessories, mirror cabinets) and a package price. RIGEL Centre tags are 30–50% above the e-store, so compare line by line. Heritage install fees if needed: toilet S$130, shower S$80, cabinet S$120 (check what I-Niche C1 covers). All in gunmetal (family choice 25 Nov). Common: RIGEL R-BC7437 vanity. Both: RIGEL toilets, MXB721101 gunmetal taps, gunmetal bidet sprays, showers and accessory sets, mirror cabinets. Ask RIGEL to match the e-store (about S$5,061 for the set). I-Niche fits them (C1). Toilet and vanity size after 3 Dec.', href: '/bathrooms'},
   {id: 'lights-fans', date: '2026-12-05', t: 'JB trip: buy the downlights and ceiling fans at Tampoi Lighting Centre', n: 'Fans on site by 9 Dec (fitted 10 Dec), lights by 11–12 Dec (fitted 14 Dec). Philips 3-colour downlights RM35 (120 mm) / RM39 (150 mm): measure the old holes first. KDK K12UC 120 cm RM865, K15UC 150 cm (ask price). Before buying a JB fan, ask John if his electrician will fit it: it has no SG Safety Mark and a Malaysian warranty.', href: '#it-ky-kdk-f40gp-100-cm'},
   {id: 'switches', date: '2026-12-05', t: 'Buy switches and sockets', n: 'After the count on 3 Dec. Lights and switches on site by 11–12 Dec (John fits lights 14 Dec).', href: '#it-contractor-switches-sockets'},
-  {id: 'vhaus-wardrobe', date: '2026-12-08', t: 'V Haus measures the KX L-shaped wardrobe (Tue 8 Dec)', n: 'Hacking is 4, 7, 8 Dec: ask John to finish the KX room by 7 Dec so the wall is bare. Choose body and door colours (mood board) and the inside layout. About 1 month rush to make, aiming for end-December delivery.', href: '/look#look-wardrobe'},
+  {id: 'vhaus-wardrobe', date: '2026-12-05', t: 'V Haus measures the KX L-shaped wardrobe (Sat 5 Dec, time TBC)', n: 'Moved from 8 Dec (K, 4 Dec). Choose body and door colours (mood board) and the inside layout. About 1 month rush to make, aiming for end-December delivery.', href: '/look#look-wardrobe'},
   {id: 'dunlopillo-pay', date: '2026-12-19', t: 'Pay Dunlopillo (ANZ) the full balance RM12,000', n: 'At least 3 days before the Tue 22 Dec delivery. Deposit RM7,999 paid 22 Nov (sales order 155571). Keep the receipt.', href: '/pay'},
   {id: 'beds', date: '2026-12-22', t: 'Dunlopillo beds delivered (Tue 22 Dec)', n: 'KY: Carlton 30 cm + KHJ60 headboard (PLE 007). KX: Richmond 38 cm, no headboard (Picco PC 151-14). KS: Richmond 38 cm + KHJ44 headboard (311-15). Check the hydraulics and every mattress label before signing.', href: '/pay'},
  ],
@@ -422,7 +427,63 @@ export const optionsOf=i=>[i,...(i.alts??[])];
 // 3 Dec (keys day) checklist, page /check. Ticks are shared like the to-dos (t:<id>). Owner-regret tips come from
 // Singapore owner stories (Qanvast, Mothership, Renonation, Hometrust, Lemon8), checked 2 Dec.
 export const CHECK=[
- {id:'tape',time:'Now',title:'Tape on the floor: real sizes (width × depth, cm)',items:[
+ // K's own lists (4 Dec, 2:44am). Open groups come first; info groups have no tick box; fold groups start closed; past = keys day.
+ {id:'first',time:'Do first',title:'Do first',items:[
+  {id:'c-f-quote',t:'Get John\'s final quote, check it, then sign and pay the 10%',n:'Check TV wall (−S$840) and Steigen plywood (−S$180) are off, every extra is priced, and a written finish date before 31 Dec.'},
+  {id:'c-f-paint',t:'Choose paint colours: living room and bedrooms',n:'Painting starts about 9 Dec, so tell John by Mon 7 Dec. Ask for the brand and colour code, and a small test patch on the wall: colours look lighter on a big wall.'},
+  {id:'c-f-doorpaint',t:'Doors: repaint, or freshen up with varnish? (ask John)',n:'Varnish keeps the wood look and costs less. Paint hides dents but shows chips. Ask John the price of both, then pick the door colour.'},
+  {id:'c-f-handles',t:'Door handles: change them all? If yes, pick one design',n:'Count the doors first. A dark lever handle goes with the gunmetal bathroom fittings. Ask John if new handles fit the old lock holes, so no new holes are needed.'},
+  {id:'c-f-grout',t:'Regrout colour (ask John)',n:'Light grey, or close to the tile colour. Owners regret pure white grout: it shows dirt.'},
+  {id:'c-f-sanitary',t:'Choose and buy the bathroom fittings',n:'Shower sets, toilet bowls, basins + cabinets, mirror cabinets, bidet sprays, towel bars, roll holders. Must be on site by 11–12 Dec (fitted 15 Dec). Where to buy: "Shopping by shop" below.'},
+  {id:'c-f-mgmt',t:'Management: KX fills in the new-owner forms, and asks about the door lock + aircon',n:'Door: fire-rated? Can it be drilled for the Aqara U400? Aircon: is a permit needed to replace the units? Office Mon–Fri 9–6, Sat 9–1, info@la-casa.com.sg, 6469 7405.'},
+  {id:'c-f-dreame',t:'Dreame: book the install (scan the QR code)',n:'After the final clean on 19 Dec, so about 20–22 Dec.'},
+  {id:'c-f-steigen',t:'Steigen: ask for an install date earlier than 31 Dec',n:'Painting ends about 12 Dec, so any day after. Ask how and where it is fixed, so the storeroom door can open without hitting it.'},
+ ]},
+ {id:'second',time:'After that',title:'After that',items:[
+  {id:'c-s-elec',t:'Wait for the electrician\'s quote and his list of what to buy',n:'Switches, plates, lights. Ask the price per point.'},
+  {id:'c-s-aircon',t:'Aircon: buy, ask management about a permit, book the piping',n:'Best price so far Mega Discount S$3,580 (System 3, new piping). KY room: if the unit moves to the new partition wall, it needs backing inside the wall before it is closed.'},
+  {id:'c-s-dining',t:'Dining: light + corner fan',n:'Changes the old plan (KDK ceiling fan with light). Corner fan: Fanco Dono DC 16", about S$130. Light: 2 warm downlights or one pendant over the table.'},
+  {id:'c-s-kitchenfan',t:'Kitchen: corner fan',n:'Fanco Dono DC 16" (wall or ceiling, remote), about S$130 at Electromart, 4-year Singapore warranty.'},
+  {id:'c-s-bathfan',t:'Common bathroom: ceiling fan + light',n:'Heritage showed one for S$168. Must be made for bathrooms, with the Singapore Safety Mark.'},
+  {id:'c-s-curtains',t:'Living room: blackout curtains, get 2 quotes',n:'Colour and how to stop light leaks: "Shopping by shop" below.'},
+  {id:'c-s-audio',t:'WhatsApp Audio House a week before delivery (about 11 Dec)',n:'TV, washer, fridge come after 18 Dec. WhatsApp 8533 5761; late date changes cost a fee.'},
+ ]},
+ {id:'sun6',time:'Sun 6 Dec',title:'Sun 6 Dec at La Casa',items:[
+  {id:'c-6-hack',t:'Check the hacking so far',n:'Sunday: no works. Is the KX wall bare for V Haus? Photo anything that looks wrong and send it to John.'},
+  {id:'c-6-vhaus',t:'Open the door for V Haus (KX wardrobe measure)',n:'The calendar says Sat 5 Dec, time to be confirmed. Check which day.'},
+  {id:'c-6-photos',t:'Photo every light point, fan point, switch and bathroom fitting spot',n:'For the shopping list: each photo = one thing to buy.'},
+  {id:'c-6-measure',t:'Measure what is still missing',n:'Toilet setting-out (both bathrooms), basin and mirror walls, each window width + height (for curtains), number of doors (for handles).'},
+ ]},
+ {id:'measured',time:'Measured',title:'Measured so far',info:true,items:[
+  {id:'c-ms-fridge',t:'Fridge space: 75 wide × 75 deep × 183 high (cm)',n:'Fridge bought: 68.6 × 69.5 × 179 cm.'},
+  {id:'c-ms-store',t:'Storeroom (household shelter): 2.7 m high',n:'2.1 m racks fit (quote is for 1.83 m).'},
+  {id:'c-ms-door',t:'Main door: NEMEF mortise lock, euro cylinder, thumb-turn inside, roller catch + deadbolt',n:'Aqara U200 fits over it with no drilling. U400 needs the door converted (ask management + PassionHome).'},
+  {id:'c-ms-bed',t:'Bed frames: about 160 × 200 cm (not on the order)',n:'Mattress 152 × 190. Ask ANZ for the exact frame size.'},
+  {id:'c-ms-more',t:'Other measurements: send them in the chat and they go here'},
+ ]},
+ {id:'lights',time:'Lights',title:'Lights plan: colour and type per room',info:true,fold:true,items:[
+  {id:'c-l-type',t:'Type: recessed downlights everywhere, no spotlights',n:'Spotlights only to light a wall or a picture. None at the TV: they reflect on the screen. Philips 3-colour downlights switch between 3000K / 4000K / 6500K: set each room once and leave it.'},
+  {id:'c-l-living',t:'Living: warm 3000K, 8 downlights + cove strip 3000K'},
+  {id:'c-l-dining',t:'Dining: warm 3000K, 2 downlights or a pendant'},
+  {id:'c-l-bed',t:'Bedrooms (KY, KX, KS): warm 3000K, 3 downlights each + the fan light'},
+  {id:'c-l-kitchen',t:'Kitchen + yard: neutral 4000K, about 3 + 1 downlights',n:'Brighter, truer colours for cooking and cleaning.'},
+  {id:'c-l-bath',t:'Bathrooms: neutral 4000K, 1–2 each, made for wet areas',n:'Good light at the mirror.'},
+  {id:'c-l-hall',t:'Entrance + corridor: warm 3000K, about 2'},
+  {id:'c-l-buy',t:'About 27 downlights: Tampoi Lighting Centre (JB), RM35 (120 mm hole) or RM39 (150 mm)',n:'About RM1,000 in all. Measure the old holes first so the new lights fit without patching.'},
+ ]},
+ {id:'shops',time:'Shops',title:'Shopping by shop (estimates)',info:true,fold:true,items:[
+  {id:'c-b-tampoi',t:'Tampoi Lighting Centre (JB): downlights + cove',n:'Philips 3-colour downlights × about 27 ≈ RM1,000. Cove: stick-on aluminium profiles + 24V COB strip 3000K + drivers ≈ RM1,200.'},
+  {id:'c-b-courts',t:'COURTS or Harvey Norman (SG): ceiling fans, aircon, fibre',n:'KDK F40GP 100 cm fan with light S$418 each (KY, KX). Ceiling fans need the Singapore Safety Mark, so buy them in SG. Aircon: compare with Mega S$3,580. Sign up StarHub fibre in a COURTS store.'},
+  {id:'c-b-electromart',t:'Electromart (online): corner fans',n:'Fanco Dono DC 16" × 2 (kitchen + dining) ≈ S$260.'},
+  {id:'c-b-rigel',t:'RIGEL e-store or Shopee official: toilets, showers, taps, bidets',n:'Gallant toilet S$525 × 2; shower sets about S$400–450 each; basin mixer MXB721101 S$165 × 2; bidet spray SA8200 S$195 × 2. Total about S$2,700.'},
+  {id:'c-b-heritage',t:'Heritage Bathroom Gallery (Geylang): vanities + bathroom fan',n:'BC7437 70 cm S$760 (common), BC1260 60 cm S$489 (master); ceiling fan + light S$168. Ask for one written quote.'},
+  {id:'c-b-ikea',t:'IKEA: mirror cabinets + KS wardrobe',n:'ENHET 60 cm mirror cabinet S$170 × 2; PAX wardrobe about S$610 (KS picks).'},
+  {id:'c-b-jb',t:'JB (Sorento or similar): towel bars, roll holders, hooks',n:'Compare the gunmetal shade with the RIGEL taps before buying. RIGEL set is S$265 per bathroom if the shade doesn\'t match.'},
+  {id:'c-b-curtain',t:'Curtain shop: living room blackout + sheer',n:'Colour: oatmeal, sand or warm grey-beige, to go with the Almond sofa and off-white walls. Blackout lining (or triple weave) does the blocking, not the colour. To stop light leaks: track on the ceiling, 15–20 cm past the window on each side, curtain to the floor, panels overlap in the middle. Sheer on a second track for daytime. About S$350–900 per window for blackout.'},
+  {id:'c-b-electrician',t:'Electrician (via John): switches + sockets',n:'Schneider, about 30 points × S$21. Wait for his list.'},
+  {id:'c-b-handles',t:'Door handles: ask John where, or a JB hardware shop',n:'Price depends on the design; pick after counting the doors.'},
+ ]},
+ {id:'tape',time:'Sizes',title:'Tape on the floor: real sizes (width × depth, cm)',fold:true,items:[
   {id:'c-tp-sofa',t:'Living: V Haus sofa 268 × 135',n:'Order sheet says 270 × 130 × 107 high. Extra free-standing armrest goes at the open end.'},
   {id:'c-tp-tv',t:'Living: TV on the wall 168 wide × 97 tall',n:'LG 75" QNED86, 3 cm thick, wall-mounted.'},
   {id:'c-tp-mj',t:'Living: mahjong table + 4 chairs about 180 × 180',n:'Table 80 × 80.'},
@@ -443,7 +504,7 @@ export const CHECK=[
   {id:'c-tp-toilet',t:'Bathrooms: toilet (RIGEL Gallant) 38 wide × 70 out from the wall'},
   {id:'c-tp-vanity',t:'Bathrooms: common vanity 70 × 50, master vanity 60 × 45'},
  ]},
- {id:'mgmt',time:'Office hours',title:'Management office: questions (new owners)',items:[
+ {id:'mgmt',time:'Office',title:'Management office: questions (new owners)',fold:true,items:[
   {id:'c-mg-power',t:'Power and water for hacking on Fri 4 Dec',n:'Our SP account only starts 5 Dec. Ask management, and tell John.'},
   {id:'c-mg-owner',t:'Register as the new owners',n:'Which papers they need, monthly maintenance fee, GIRO form, and that the old owner has paid up to now.'},
   {id:'c-mg-access',t:'Access cards, mailbox key, car park (IU), condo app',n:'How many cards come with the flat and the price of extra cards.'},
@@ -452,20 +513,20 @@ export const CHECK=[
   {id:'c-mg-aircon',t:'Aircon replacement rules',n:'Where the outdoor units go, and whether the installer needs a permit.'},
   {id:'c-mg-reno',t:'Renovation permit ends 31 Dec: how to extend it',n:'Also: do workers need passes, and where does the lorry park? Office: Mon–Fri 9–6 (lunch 1–2), Sat 9–1, info@la-casa.com.sg, 6469 7405.'},
  ]},
- {id:'hafary',time:'2pm',title:'Hafary: tiles with John',items:[
+ {id:'hafary',past:true,time:'2pm',title:'Hafary: tiles with John',items:[
   {id:'c-tiles',t:'Half-wall + niche tiles (common bathroom)',n:'Matt or lightly textured is easiest to clean. Bigger tiles = fewer grout lines. Dark tiles show soap marks in the wet area.'},
   {id:'c-grout',t:'Grout colour (also for regrouting both bathrooms)',n:'Light grey, or close to the tile colour. Owners regret pure white grout: it shows dirt.'},
   {id:'c-tile-start',t:'Ask where the tiles start and how the niche lines up',n:'So the cut tiles end at the edges, not in the middle of the wall.'},
   {id:'c-samples',t:'Ask John to bring samples to tonight\'s meeting',n:'Bathroom door, shower glass + frame colour, paint, vinyl. Decide on the spot where possible; the rest by Fri 4 Dec.'},
  ]},
- {id:'keys',time:'4–6pm',title:'Keys, first look',items:[
+ {id:'keys',past:true,time:'4–6pm',title:'Keys, first look',items:[
   {id:'c-keys',t:'Try every key and access card, and count them',n:'Main door, gate, letterbox, cards.'},
   {id:'c-photos',t:'Photo every room before any work',n:'Walls, floors, ceilings, windows, taps: the condition before hacking starts (4 Dec).'},
   {id:'c-door',t:'Photo the main door edge and the inside',n:'Done 3 Dec: NEMEF mortise lock, euro cylinder with a thumb-turn inside, roller catch + deadbolt. Fits the Aqara U200 (goes over the cylinder, no drilling) if the cylinder has the emergency function. Ask management: fire-rated?'},
   {id:'c-fibre',t:'Find the fibre point and test each LAN port',n:'Laptop + cable into each port. Dead ports are fixed by the electrician, not StarHub.'},
   {id:'c-meters',t:'Photo the water and electricity meters',n:'Our SP account starts 5 Dec.'},
  ]},
- {id:'evening',time:'Evening',title:'Site meeting: John + electrician',items:[
+ {id:'evening',past:true,time:'Evening',title:'Site meeting: John + electrician',items:[
   {id:'c-final',t:'Final quote: every extra priced, TV wall (−S$840) and Steigen plywood (−S$180) taken off',n:'Extras to price: floor patching, KS wardrobe hacking, extra sockets and Cat6, door swap.'},
   {id:'c-clean',t:'Ask: is his F6 cleaning (S$350) the same job as Be Mitey (S$500)?',n:'Don\'t pay twice for the final clean.'},
   {id:'c-terms',t:'Payments 10/40/40/10 and a written finish date before 31 Dec',n:'Sign and pay the 10% (about S$1,904) only when the quote is final. The management permit ends 31 Dec.'},
@@ -479,7 +540,7 @@ export const CHECK=[
   {id:'c-points',t:'Electrician: walk every socket, get a price per point',n:'Double sockets both bedsides, KY desk, TV wall, fridge, water dispenser, washer, robot dock, KX wardrobe LED, fan points (living, KS), Cat6 from the DB box to KY\'s desk and the TV. No socket behind the toilets. The top owner regret is too few sockets, or sockets too low: add rather than skip.'},
   {id:'c-jb',t:'Ask: will he fit lights and fans bought in JB?'},
  ]},
- {id:'measure',time:'Any time',title:'Measure (tape + phone photos)',items:[
+ {id:'measure',past:true,time:'Any time',title:'Measure (tape + phone photos)',items:[
   {id:'c-m-toilet',t:'Toilet setting-out, both bathrooms',n:'Wall behind the toilet to the middle of the floor pipe. RIGEL Gallant fits 75–250 mm (S-trap).'},
   {id:'c-m-basin',t:'Basin and mirror cabinet walls, both bathrooms'},
   {id:'c-m-ceiling',t:'Ceiling height: living, one bedroom, both bathrooms',n:'The plan assumes 2.6 m.'},
