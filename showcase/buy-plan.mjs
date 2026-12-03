@@ -422,6 +422,27 @@ export const optionsOf=i=>[i,...(i.alts??[])];
 // 3 Dec (keys day) checklist, page /check. Ticks are shared like the to-dos (t:<id>). Owner-regret tips come from
 // Singapore owner stories (Qanvast, Mothership, Renonation, Hometrust, Lemon8), checked 2 Dec.
 export const CHECK=[
+ {id:'tape',time:'Now',title:'Tape on the floor: real sizes (width × depth, cm)',items:[
+  {id:'c-tp-sofa',t:'Living: V Haus sofa 268 × 135',n:'Order sheet says 270 × 130 × 107 high. Extra free-standing armrest goes at the open end.'},
+  {id:'c-tp-tv',t:'Living: TV on the wall 168 wide × 97 tall',n:'LG 75" QNED86, 3 cm thick, wall-mounted.'},
+  {id:'c-tp-mj',t:'Living: mahjong table + 4 chairs about 180 × 180',n:'Table 80 × 80.'},
+  {id:'c-tp-dining',t:'Dining: LINO table 160 × 90',n:'Add about 60 cm on each side for the chairs.'},
+  {id:'c-tp-fridge',t:'Kitchen: fridge 69 × 70, 179 tall',n:'Space is 75 × 75 × 183.'},
+  {id:'c-tp-water',t:'Kitchen counter: water dispenser 17 × 49'},
+  {id:'c-tp-washer',t:'Yard: washer 60 × 59, 85 tall'},
+  {id:'c-tp-dock',t:'Yard: Dreame dock 34 × 46, 59 tall',n:'Needs the water point + drain next to it.'},
+  {id:'c-tp-steigen',t:'Yard ceiling: Steigen rack about 120 × 40'},
+  {id:'c-tp-racks',t:'Household shelter: racks L-shape 120 + 150 long × 50 deep, 183 tall'},
+  {id:'c-tp-kxbed',t:'KX: bed about 160 × 200, top 79 cm high',n:'Mattress 152 × 190. Frame outside size is an estimate: ask ANZ. Leave 60 cm to walk beside it.'},
+  {id:'c-tp-kxward',t:'KX: V Haus L-wardrobe 183 + 183 × 60 deep',n:'Leave about 90 cm clear in front for the doors.'},
+  {id:'c-tp-kybed',t:'KY: bed about 160 × 200, top 71 cm high'},
+  {id:'c-tp-kydesk',t:'KY: desk 177 × 80, chair 60 × 60'},
+  {id:'c-tp-kyward',t:'KY: wardrobe (GURSKEN) 49 × 55'},
+  {id:'c-tp-ksbed',t:'KS: bed about 160 × 200, top 79 cm high'},
+  {id:'c-tp-ksward',t:'KS: wardrobe (PAX, if chosen) 150 × 60, 201 tall'},
+  {id:'c-tp-toilet',t:'Bathrooms: toilet (RIGEL Gallant) 38 wide × 70 out from the wall'},
+  {id:'c-tp-vanity',t:'Bathrooms: common vanity 70 × 50, master vanity 60 × 45'},
+ ]},
  {id:'mgmt',time:'Office hours',title:'Management office: questions (new owners)',items:[
   {id:'c-mg-power',t:'Power and water for hacking on Fri 4 Dec',n:'Our SP account only starts 5 Dec. Ask management, and tell John.'},
   {id:'c-mg-owner',t:'Register as the new owners',n:'Which papers they need, monthly maintenance fee, GIRO form, and that the old owner has paid up to now.'},
