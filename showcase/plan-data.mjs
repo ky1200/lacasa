@@ -188,8 +188,8 @@ export const PLAN = {
   // QH Racking quote 2 Dec: L-shape, 1500 + 1200 long, 50 cm deep, 183 cm high. Drawn in the household shelter (the storeroom).
   {id: 'hs-racks', name: 'Storeroom racks: QH L-shape', room: 'hs', kind: 'racks', x: 7753, y: 7200, r: 0, sizes: [{n: '1200 + 1500 long × 50 cm deep, 183 cm high', w: 1200, d: 1500, t: 500, h: 1830, img: '/images/buy/qh-ml-boltless-l-shape-rack.webp'}], buy: ['storeroom-racks'], note: 'Drawn in the household shelter, corner at the back. QH installs after the final clean; keep clear of the shelter door and vents.'},
   // ---------- Wi-Fi (see research: fibre comes in at the DB box by the entrance) ----------
-  {id: 'wifi-main', name: 'Main router: TP-Link HB615 (StarHub), entrance', room: 'entrance', kind: 'wifi', x: 11300, y: 9700, r: 0, sizes: [{n: 'In use', w: 200, d: 200}, {n: 'Not used', w: 200, d: 200}], wifi: true, note: 'Next to the fibre box (ONT) at the DB box by the entrance.'},
-  {id: 'wifi-atlas-2', name: 'Second HB615 (Mesh plan), KY room', room: 'ky', kind: 'wifi', x: 3350, y: 1700, r: 0, sizes: [{n: 'In use', w: 200, d: 200}, {n: 'Not used', w: 200, d: 200}], wifi: true, note: 'Links to the main router by Wi-Fi 7; the PC plugs into it by cable. Even better: one Cat6 cable from the DB box (ask I-Niche, G3).'},
+  {id: 'wifi-main', name: 'Main router: TP-Link HB615 (StarHub), living TV wall', room: 'living', kind: 'wifi', x: 12150, y: 4350, r: 0, sizes: [{n: 'In use', w: 200, d: 200}, {n: 'Not used', w: 200, d: 200}], wifi: true, note: 'The fibre point (ONT) is at the living room TV wall (K, 4 Dec). Apple TV plugs in by cable.'},
+  {id: 'wifi-atlas-2', name: 'Second HB615 (Mesh plan), KY room', room: 'ky', kind: 'wifi', x: 3350, y: 1700, r: 0, sizes: [{n: 'In use', w: 200, d: 200}, {n: 'Not used', w: 200, d: 200}], wifi: true, note: 'Cat6 from the TV wall to KY\'s desk (the only LAN cable, 4 Dec): plug it into this node (wired backhaul), then the PC into the node\'s other port.'},
   {id: 'wifi-atlas-1', name: 'Linksys MX4200 (owned, optional)', room: 'living', kind: 'wifi', x: 12100, y: 4800, r: 0, s: 1, sizes: [{n: 'In use', w: 180, d: 180}, {n: 'Not used', w: 180, d: 180}], wifi: true, note: 'Owned. Only needed if a room is weak; wire it to the HB615 in bridge mode. Turn it on here to see the difference.'},
  ],
  // Points: draft positions to show the idea. Set the real ones on 3 Dec.
@@ -204,7 +204,7 @@ export const PLAN = {
  points: {
   light: [[9500,2700],[11500,2700],[9500,3800],[11500,3800],[9500,4900],[11500,4900],[9500,5900],[11500,5900],[3000,2000],[4900,2000],[3950,3700],[1500,4800],[3600,4700],[3630,7750],[5400,7550]],
   fan: [[3930,2780],[3630,6700],[10650,7400]],
-  socket: [], switch: [], lan: [], tp: [[11150, 9400]],
+  socket: [], switch: [], lan: [], tp: [[12250, 4250]],
  },
   // Ceiling height used for light pools (estimate until measured on 3 Dec; the living room has a false ceiling).
  ceilingMm: 2600, workMm: 750,
@@ -259,7 +259,7 @@ export const DESIGNER = {
   socket: '2340,2600;2340,3700;5520,3270;5620,3150;8580,3270;4730,7830;4730,6100;3700,4160;12420,3000;12420,3850;8680,4900;8680,2150;12420,7400;8400,10790;9750,10790;10020,10810;6450,10800;6000,9300;11500,9250',
   switch: '4790,3980;5540,3340;6320,5000;8580,3340;4720,5200;4730,7900;8700,5700;11050,11300;8600,9100',
   lan: '2340,3200;12420,3450',
-  tp: '11150,9400',
+  tp: '12250,4250',
  },
  // Why each choice. Shown on /plan under "Designer's pick: the reasons".
  rooms: [

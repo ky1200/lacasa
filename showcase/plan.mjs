@@ -28,7 +28,7 @@ export function planData(v = {}, ro = false, layout = '') {
 
 const ROOM_CHIPS = [['all', 'Whole home'], ['ky', 'KY'], ['ks', 'KS'], ['kx', 'KX'], ['living', 'Living'], ['dining', 'Dining'], ['kitchen', 'Kitchen + yard'], ['common-bath', 'Common bath'], ['master-bath', 'Master bath']];
 // First look stays clean (2 Dec): furniture + lights on; the planning overlays are one tap away under Layers.
-const LAYERS = [['furniture', 'Furniture', true], ['lights', 'Lights and fans', true], ['power', 'Sockets and switches', false], ['tv', 'TV viewing', false], ['air', 'Fan air', false], ['net', 'Network', false], ['wifi', 'Wi-Fi coverage', false]];
+const LAYERS = [['furniture', 'Furniture', true], ['lights', 'Lights and fans', false], ['power', 'Sockets and switches', false], ['tv', 'TV viewing', false], ['air', 'Fan air', false], ['net', 'Network', false], ['wifi', 'Wi-Fi coverage', false]];
 
 // The bar under the layout buttons: what this layout is, and the copy buttons.
 function layoutNote(layout, lay, ro) {

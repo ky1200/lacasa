@@ -2084,3 +2084,21 @@ details.pay-block>summary h2{margin:8px 0}
 .sl-img{width:40px;height:40px;border-radius:8px;background:#f3f0ea;overflow:hidden}.sl-img img{width:100%;height:100%;object-fit:cover;display:block}
 .sl-text{font-size:14px;line-height:1.35;user-select:text;-webkit-user-select:text}
 .sl-copy{min-height:44px;min-width:56px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:600}
+
+/* Plan (4 Dec, K): tapping furniture shows only size + Turn + Undo + nudge arrows in one block; everything else folded. Zoom buttons in a row so they cover less of the plan. */
+.sheet-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 8px}
+.sheet-quick .sheet-dims{margin:0;font-size:17px;flex:1 1 100%}
+.sheet-quick .sheet-actions{display:flex;gap:8px;margin:0}
+.sheet-quick .sheet-actions button{min-height:48px;padding:0 16px;font-size:15px;font-weight:650}
+.sheet-quick .sheet-move{margin:0}.sheet-quick .nudge{display:flex;gap:6px}
+.sheet-quick .nudge button{width:48px;height:48px;font-size:19px}
+.sheet-more{margin-top:8px;border-top:1px solid var(--line);padding-top:4px}
+.sheet-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:650;color:var(--muted)}
+@media (max-width:520px){.plan-tools{flex-direction:row;top:8px;right:8px;gap:4px}.plan-tools button{width:44px;height:44px;font-size:17px;background:rgba(251,250,247,.8)}.plan-stage{height:min(66vh,calc(100svh - 190px))}}
+
+/* Payment date chips (4 Dec): calendar look, one colour per month. */
+.dchip{display:grid!important;justify-items:center;align-content:start;width:52px;min-width:52px;padding:0!important;border-radius:10px;overflow:hidden;background:#fff!important;border:1px solid #e3dacd;line-height:1.1}
+.dchip small{display:block;width:100%;text-align:center;padding:3px 0;font-size:12px;font-weight:700;color:#fff!important;background:var(--mc,#8a8378);text-transform:uppercase;letter-spacing:.04em}
+.dchip b{font-size:20px;padding:4px 0 5px;color:var(--sumi)}
+.dchip.m12{--mc:#c0392b}.dchip.m1{--mc:#2563a8}.dchip.m2{--mc:#2f7a3d}.dchip.m3{--mc:#8a4fb3}.dchip.m4{--mc:#b7791f}.dchip.m5{--mc:#0f7c86}.dchip.m6{--mc:#b4532a}.dchip.m7{--mc:#4a5a8a}.dchip.m8{--mc:#6f7d1e}.dchip.m9{--mc:#9b3c7d}.dchip.m10{--mc:#56607a}.dchip.m11{--mc:#a0522d}.dchip.m0{--mc:#8a8378}
+.po2-next-top .dchip{margin-right:4px}

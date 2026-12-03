@@ -461,6 +461,7 @@ export const CHECK=[
   {id:'c-ms-bed',t:'Bed frames: about 160 × 200 cm (not on the order)',n:'Mattress 152 × 190. Ask ANZ for the exact frame size.'},
   {id:'c-ms-windows',t:'Living room windows face north',n:'Little direct sun in Singapore, mostly mid-year. Blackout still blocks the bright daylight fully.'},
   {id:'c-ms-decided',t:'Decided 3 Dec: tiles, vinyl colour, common bathroom = half wall + glass on top, KY room = new wooden door, other doors kept',n:'Still open: grout colour, electrician\'s quote, aircon quote.'},
+  {id:'c-ms-net',t:'Internet: fibre point at the living room TV wall; one Cat6 cable to KY\'s desk (the only LAN cable)',n:'Old wall ports are telephone, not LAN. Plan: main HB615 at the TV wall, second HB615 at KY\'s desk on the Cat6 (wired), PC into that HB615.'},
   {id:'c-ms-more',t:'Other measurements: send them in the chat and they go here'},
  ]},
  {id:'lights',time:'Lights',title:'Lights plan: colour and type per room',info:true,fold:true,items:[

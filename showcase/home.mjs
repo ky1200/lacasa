@@ -86,6 +86,6 @@ export function homePage(v = {}, today = sgToday(), {isOwner = false, audit = fa
  ${tile('research', `${RESEARCH.length} topics`, 'Options compared, picks first')}
  ${tile('look', '', 'Colours, floor, sofa, curtains', palette(v))}
 </nav>
-<p class="hq-foot"><a class="text-link" href="/earlier">Archive</a>${isOwner || audit ? '' : ' · <a class="text-link" href="/owner">Owner sign-in</a>'}</p>
+<p class="hq-foot"><a class="text-link" href="/earlier">Archive</a></p>
 </article>`;
 }

@@ -614,14 +614,15 @@ function makeRoom(t) {
 function openItem(it, quiet = false) {
  selected = {id: it.id}; sheet.classList.remove('is-empty'); const {s} = sizeOf(it), room = roomById[it.room];
  sheet.innerHTML = `<div class="sheet-head"><div><span class="eyebrow">${esc(room?.name ?? '')}</span><h3>${esc(it.name)}</h3></div><button type="button" class="sheet-close" data-close aria-label="Close">×</button></div>
+<div class="sheet-quick"><p class="sheet-dims"><b>${it.est && !it.c ? 'About ' : ''}${cm(s.w)} × ${cm(s.d)} cm</b>${s.custom ? ' (custom)' : ''}</p>${D.ro ? '' : `<div class="sheet-actions">${it.free || it.kind === 'speaker' ? '' : '<button type="button" data-rotate>Turn 90°</button>'}<button type="button" data-undo${undoStack.length ? '' : ' hidden'}>Undo</button></div><div class="sheet-move" role="group" aria-label="Move ${esc(it.name)}"><div class="nudge"><button type="button" data-nudge-xy="0,-50" aria-label="Move up 5 cm">↑</button><button type="button" data-nudge-xy="-50,0" aria-label="Move left 5 cm">←</button><button type="button" data-nudge-xy="50,0" aria-label="Move right 5 cm">→</button><button type="button" data-nudge-xy="0,50" aria-label="Move down 5 cm">↓</button></div></div>`}</div>
+${clashes(it).length ? `<p class="sheet-clash" role="status">Runs into ${esc([...new Set(clashes(it))].join(', '))}.</p>` : ''}
+${it.free && !D.ro ? angleDial(it) : ''}
+<details class="sheet-more"><summary>Size choices, notes and prices</summary>
 ${sizeList(it)}
-<p class="sheet-dims"><b>${it.est && !it.c ? 'About ' : ''}${cm(s.w)} × ${cm(s.d)} cm</b>${s.custom ? ' (custom)' : ''}${it.wifi ? '' : ' · gaps to the nearest wall or furniture are drawn on the plan (red when under 60 cm)'}</p>
-${clashes(it).length ? `<p class="sheet-clash" role="status">Runs into ${esc([...new Set(clashes(it))].join(', '))}. Move, turn or pick a smaller size.</p>` : ''}
 ${it.wifi || it.kind === 'speaker' || D.ro ? '' : `<form class="sheet-custom" data-custom><span>Custom size</span><label>Width <input type="number" inputmode="numeric" min="10" max="400" step="0.5" name="w" value="${cm(s.w)}" required> cm</label><label>Depth <input type="number" inputmode="numeric" min="10" max="400" step="0.5" name="d" value="${cm(s.d)}" required> cm</label><button type="submit">Use this size</button></form>`}
 ${it.note ? `<p class="sheet-note">${esc(it.note)}</p>` : ''}
-${it.free && !D.ro ? angleDial(it) : ''}
-${D.ro ? '' : `${roomFor(it)}<div class="sheet-move" role="group" aria-label="Move ${esc(it.name)}"><p class="sheet-move-tip">Drag it on the plan, or nudge 5 cm:</p><div class="nudge"><button type="button" data-nudge-xy="0,-50" aria-label="Move up 5 cm">↑</button><button type="button" data-nudge-xy="-50,0" aria-label="Move left 5 cm">←</button><button type="button" data-nudge-xy="50,0" aria-label="Move right 5 cm">→</button><button type="button" data-nudge-xy="0,50" aria-label="Move down 5 cm">↓</button></div></div><div class="sheet-actions">${it.free || it.kind === 'speaker' ? '' : '<button type="button" data-rotate>Turn 90°</button>'}<button type="button" data-undo${undoStack.length ? '' : ' hidden'}>Undo</button>${it.add ? '<button type="button" class="sheet-remove" data-unplace>Remove from plan</button>' : ''}</div>`}
-${it.kind === 'tv' ? tvTable(it) : ''}${(it.buy ?? []).map(buyBlock).join('')}${it.research ? researchBlock(it.research) : ''}${it.wifi && D.research.fibre ? researchBlock('fibre') : ''}`;
+${D.ro ? '' : `${roomFor(it)}${it.add ? '<button type="button" class="sheet-remove" data-unplace>Remove from plan</button>' : ''}`}
+${it.kind === 'tv' ? tvTable(it) : ''}${(it.buy ?? []).map(buyBlock).join('')}${it.research ? researchBlock(it.research) : ''}${it.wifi && D.research.fibre ? researchBlock('fibre') : ''}</details>`;
  sheet.hidden = false; drawItems(); drawMeasure(); drawTv(); drawAir();
  if (!dock(it.x, it.y, !quiet) && !quiet) sheet.scrollIntoView?.({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
  sheet.querySelector('[data-close]').onclick = closeSheet;
