@@ -337,7 +337,11 @@ function build(it, s, colour) {
   soft(g, w, 0.04, d, 0, 0.71, 0, mat('#d9d3c9', {rough: 0.3}), 0.012);
   for (const sx of [-1, 1]) {soft(g, 0.16, 0.69, d * 0.62, sx * w * 0.27, 0.02, 0, mat(C.walnut, {rough: 0.45}), 0.01); box(g, 0.24, 0.02, d * 0.66, sx * w * 0.27, 0, 0, mat('#3d271c', {rough: 0.5}));}
   for (const cx of [-w * 0.25, w * 0.25]) {chairC9060(g, cx, -d / 2 - 0.295, 0); chairC9060(g, cx, d / 2 + 0.295, Math.PI);}
-  // No dining pendant (K, 27 Nov): the KDK fan with its LED light is the dining light.
+  // Dining pendant (K, 4 Dec): one long bar, about 120 cm, warm light, bottom about 75 cm above the table top, on two thin cables.
+  if (it.id === 'dining-table') {const by = 0.75 + 0.75, bar = mat('#1c1c1c', {rough: 0.4, metal: 0.5}), glow = new T.MeshStandardMaterial({color: '#fff1d6', emissive: '#ffcf8a', emissiveIntensity: 1.6});
+   box(g, 1.2, 0.04, 0.06, 0, by, 0, bar); box(g, 1.16, 0.008, 0.04, 0, by - 0.004, 0, glow, false);
+   for (const sx of [-0.45, 0.45]) box(g, 0.004, 2.6 - by, 0.004, sx, by + 0.04, 0, bar, false);
+   const lamp = new T.PointLight('#ffcf8a', 0.6, 3.5); lamp.position.set(0, by - 0.1, 0); g.add(lamp);}
  } else if (k === 'desk') {
   if (it.id === 'ks-desk') { // IKEA LAGKAPTEN / ALEX (photo): white-stained oak top, ALEX drawer unit left, white legs right
    const wht = mat('#f4f4f1', {rough: 0.5});

@@ -174,10 +174,18 @@ if(!state.audit&&!document.querySelector('[data-visit]')&&document.visibilitySta
 
 };
 init();
+// Copy buttons (Simple list on /buy): [data-copy] holds the text. One listener for the whole site, so it also works after a page swap.
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-copy]');if(!b)return;const text=b.dataset.copy,label=b.textContent;
+ const done=ok=>{b.textContent=ok?'Copied':'Select and copy';setTimeout(()=>{b.textContent=label;},1600);};
+ try{await navigator.clipboard.writeText(text);done(true);}catch{try{const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.top='0';t.style.opacity='0';document.body.append(t);t.select();t.setSelectionRange(0,text.length);const ok=document.execCommand('copy');t.remove();done(ok);}catch{done(false);}}});
 /* Instant page changes: fetch the next page as soon as a finger touches a link (or the mouse
    rests on it), then swap the page in place instead of a full reload. Falls back to a normal
    load for anything unusual. */
-if(typeof window!=='undefined'&&window.history&&window.DOMParser){const cache=new Map(),TTL=60000;
+if(typeof window!=='undefined'&&window.history&&window.DOMParser){const cache=new Map(),TTL=20000;
+// Any save (ticks, payments, calendar, plan) clears the page cache, so the next page shows fresh data.
+if(typeof window.fetch==='function'){const rawFetch=window.fetch.bind(window);window.fetch=(i,o)=>{if(o&&o.method&&o.method.toUpperCase()!=='GET')cache.clear();return rawFetch(i,o);};}
+// iPhone back/forward can show an old frozen copy of a page: load it fresh instead.
+if(typeof addEventListener==='function')addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 globalThis.__lacasaNav={clear:()=>cache.clear(),stay:u=>load(u).then(html=>{globalThis.__lacasaCompareRestore=scrollY+(globalThis.__lacasaCompareShrink||0);globalThis.__lacasaCompareShrink=0;swap(html,u,false);history.replaceState(null,'',u.pathname+u.search);const y=globalThis.__lacasaCompareRestore;if(y!=null){globalThis.__lacasaCompareRestore=null;scrollTo({top:y,behavior:'instant'});}})};
 const eligible=a=>{if(!a||a.target||a.hasAttribute('download')||a.dataset.reload!==undefined)return null;const u=new URL(a.href,location.href);
  if(u.origin!==location.origin||/^\/(api|img|video|owner|choose|images|fonts)(\/|$|\?)/.test(u.pathname)||/\.(txt|svg|webp|png|jpg|pdf|csv)$/.test(u.pathname))return null;
@@ -189,6 +197,8 @@ const warm=e=>{const u=eligible(e.target.closest?.('a[href]'));if(u)load(u).catc
 let hover;addEventListener('touchstart',warm,{passive:true,capture:true});addEventListener('mousedown',warm,{capture:true});
 addEventListener('mouseover',e=>{clearTimeout(hover);hover=setTimeout(()=>warm(e),60);},{passive:true});
 const swap=(html,u,push)=>{const doc=new DOMParser().parseFromString(html,'text/html');if(!doc.querySelector('#lacasa-state')&&document.querySelector('#lacasa-state'))throw new Error('page');
+ // Pages with their own script (calendar, to-do ticks, payments, floor plan…) need a real load: scripts in a swapped body never run (4 Dec fix: "have to refresh once").
+ if([...doc.querySelectorAll('body script[src]')].some(x=>!/\/showcase\.js/.test(x.getAttribute('src')||'')))throw new Error('script');
  globalThis.__lacasaStop?.();globalThis.__lacasaCompareStop?.();globalThis.__lacasaCompareStop=null;document.title=doc.title;document.body.replaceWith(doc.body);
  if(push)history.pushState(null,'',u.pathname+u.search+u.hash);
  if(u.hash){document.querySelector(u.hash)?.scrollIntoView();}else if(push)scrollTo(0,0);

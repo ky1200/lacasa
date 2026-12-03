@@ -154,8 +154,8 @@ test('floor plan: Designer’s pick layout, person layouts and copying',async()=
  assert.equal(await put(DB,'p:designer:i:ky-bed','4100,2500,90,1'),422);
  // Pages: layout buttons, the designer note and reasons, copy buttons only where they belong.
  const fam=planPage({}),des=planPage({},false,'designer'),ky=planPage({},false,'ky'),aud=planPage({},true,'designer');
- assert.match(fam,/href="\/plan\?layout=designer"/);assert.match(fam,/Designer’s pick: the reasons/);assert.doesNotMatch(fam,/data-copy=/);
- assert.match(des,/aria-current="page"[^>]*>(<i[^>]*>★<\/i>)?Designer/);assert.match(des,/data-copy="designer"/);assert.match(des,/"ro":true/);
+ assert.doesNotMatch(fam,/href="\/plan\?layout=designer"/,'designer layout removed from the page (K, 4 Dec)');assert.doesNotMatch(fam,/Designer’s pick: the reasons/);assert.doesNotMatch(fam,/data-copy=/);
+ assert.match(des,/data-copy="designer"/);assert.match(des,/"ro":true/);assert.match(des,/Back to the family plan/);
  assert.match(ky,/data-copy="designer"/);assert.match(ky,/data-copy="family"/);assert.match(ky,/"prefix":"p:ky:"/);
  assert.doesNotMatch(aud,/data-copy=/,'audit view has no copy buttons');
  assert.doesNotMatch(planPage({},false,'nobody'),/data-copy=/,'unknown layout shows the family plan');

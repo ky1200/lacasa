@@ -168,6 +168,8 @@ const shape = (it, g) => {
   const c = 430; // TOMAMO chair 43 × 43 cm
   for (const cx of [x + w * .25 - c / 2, x + w * .75 - c / 2]) for (const cy of [y - c - 80, y + d + 80]) mk('rect', {x: cx, y: cy, width: c, height: c, rx: 60, class: 'chair', ...ns}, g);
   mk('rect', {x, y, width: w, height: d, rx: 30, class: 'body', ...ns}, g);
+  // Pendant light (K, 4 Dec): one long bar over the table, about 120 cm, drawn dashed (it hangs above).
+  if (it.id === 'dining-table') mk('rect', {x: -600, y: -30, width: 1200, height: 60, rx: 30, class: 'pendant', fill: '#f2b233', 'fill-opacity': .85, stroke: '#9a6a10', 'stroke-width': 14, 'stroke-dasharray': '40 24', ...ns}, g);
  } else if (it.kind === 'desk') {
   mk('rect', {x, y, width: w, height: d, rx: 20, class: 'body', ...ns}, g);
   mk('line', {x1: x + 40, y1: y + d - 60, x2: x + w - 40, y2: y + d - 60, class: 'fold', ...ns}, g);

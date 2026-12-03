@@ -52,7 +52,7 @@ export function planPage(v = {}, ro = false, rawLayout = '') {
  const layout = layoutOf(rawLayout), data = planData(v, ro, layout), lay = LAYOUTS.find(l => l.id === layout);
  return `<article class="plan-page" data-plan-page>
 ${pageHead('plan',{title:'Floor plan',sub:'Our flat to scale, with what we have bought. Open the 3D view to walk through it.',action:`<button type="button" class="ph-btn plan-3d-btn" data-3d>${ico('cube')}<span>Open 3D view</span></button>`,help:['Tap a room name to zoom in. Pinch or use + and − to zoom.','Tap a piece of furniture to see its photo, size and price; drag it, or use the arrows, to move it. <b>Undo</b> puts it back. Changes are shared with the family.','<b>Layers</b> shows lights, sockets, Wi-Fi and more. <b>Layout</b> switches between the family plan, the Designer’s pick and each person’s own version.']})}
-<nav class="plan-layouts" aria-label="Layouts"><span class="plan-rowlabel">Layout:</span>${LAYOUTS.map(l => `<a href="/plan${l.id ? `?layout=${l.id}` : ''}"${l.id === layout ? ' aria-current="page"' : ''}${l.id === 'designer' ? ' class="is-designer"' : ''}>${l.id === 'designer' ? '<i aria-hidden="true">★</i>' : ''}${h(l.short)}</a>`).join('')}</nav>
+${layout ? `<p class="plan-layout-back"><a href="/plan">← Back to the family plan</a></p>` : ''}
 ${layoutNote(layout, lay, ro)}
 <p class="plan-rowlabel plan-zoomlabel">Zoom to:</p><nav class="plan-rooms" aria-label="Zoom to a room">${ROOM_CHIPS.map(([id, n], k) => `<button type="button" data-zoom="${id}"${k ? '' : ' aria-pressed="true"'}>${h(n)}</button>`).join('')}</nav>
 <div class="plan-toolrow">
@@ -73,7 +73,6 @@ ${data.items.some(i => i.add) ? `<details class="plan-addbox plan-drop" data-add
 <div class="plan-add" data-add-bar hidden><span>Tap the plan to add:</span>${PLAN.pointTypes.map(t => `<label><input type="radio" name="plan-add" value="${t.id}"><span><i class="pt pt-${t.id}"></i>${h(t.name)}</span></label>`).join('')}<label><input type="radio" name="plan-add" value="" checked><span>Nothing</span></label></div>
 <details class="plan-about"><summary>About this drawing</summary><p class="plan-scale muted">${h(PLAN.source)} Faint beds and chairs underneath are the contractor’s drawing.</p></details>
 <aside class="plan-sheet" data-sheet hidden aria-live="polite"></aside>
-${designerNotes(layout)}
 <details class="buy-block buy-panel tone-indigo plan-cart plan-fold" data-cart><summary><h2>On the plan: chosen items</h2></summary><div data-cart-list></div><p class="muted">Picks here and on the <a href="/buy">to-buy list</a> are the same; changing one changes the other.</p></details>
 
 
