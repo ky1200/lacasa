@@ -420,41 +420,52 @@ export const optionsOf=i=>[i,...(i.alts??[])];
 // Singapore owner stories (Qanvast, Mothership, Renonation, Hometrust, Lemon8), checked 2 Dec.
 export const CHECK=[
  // K's own lists (4 Dec, 2:44am). Open groups come first; info groups have no tick box; fold groups start closed; past = keys day.
- {id:'first',time:'Do first',title:'Do first',items:[
+ {id:'sat5',time:'Sat 5 Dec',title:'Sat 5 Dec at La Casa: do it all today',items:[
+  // Morning
+  {id:'c-5-bring',t:'Bring: tape measure (5 m), phone charged, pen + paper, the SP email/SMS, a torch',n:'Take every photo with the tape in the shot so the numbers can be read later.'},
+  {id:'c-5-mgmt',t:'9am–1pm: call management, 6469 7405',n:'1) Moover comes 4–5pm to measure (no works): ok after the office closes? Register at the guardhouse? 2) Service lift: door width × height and car depth. 3) Is the main door fire-rated, may we drill it for a smart lock? 4) Aircon replacement permit? 5) Car park sticker or IU registration?'},
+  {id:'c-5-sp',t:'10am: SP turns on electricity + water (someone stays until done)',n:'Get the SP account number (needed for gas). Photo both meter readings. Switch on every breaker; turn on every tap for a few seconds. Ask: account name, first bill date, GIRO, deposit.'},
+  {id:'c-5-gas',t:'Gas (Paloma heater, no hot water): find out and book the turn-on',n:'1) Check the gas meter and the valve under the heater (handle in line with the pipe = open). 2) Check the battery box under the heater (usually D batteries). 3) Ask the SP technician if gas is on; SP does not turn on gas. 4) Call City Energy 1800 555 1661 with the SP account number: book a gas turn-on (fee) and ask them to test the heater.'},
+  {id:'c-5-aircon',t:'10–11am: Aircon Rescue quote',n:'System 3, new piping, 9k × 3. Ask: model, price, outdoor unit output with all 3 on, where KY\'s unit goes (partition wall: backing, trunking, drain slope), warranty (parts, compressor, labour), who gets the management permit, install date before 18 Dec.'},
+  // Measure + photo, room by room
+  {id:'c-5-door',t:'Main door: measure + photo for the Aqara U400',n:'Door thickness at the lock (U400 fits 35–55 mm). Door edge: photo the lock faceplate with a tape. Gap between door and frame. Handle height from the floor. Photo inside + outside full door, and the hinge edge and top edge (fire-rating label). Send to PassionHome.'},
+  {id:'c-5-route',t:'Delivery route to KY room (storage bed frame): measure every narrow point',n:'Width × height of: lift door (+ lift car depth), main door fully open, hall outside KY room (about 114 cm), the KY doorway / passage (about 73–75 cm), the turn from the passage into the room, any beam or bulkhead. Also the diagonal height of the doorway. Compare with: frame about 160 × 200 (ask ANZ if it comes in parts), mattress 152 × 190 × 30, desk 177 × 80. Ask John the new KY door clear width.'},
+  {id:'c-5-elec',t:'Electrical points: photo every socket, switch, light point and the DB box, room by room',n:'Write on each: keep / move / new. Sockets we need: both bedsides × 3 rooms, KY desk (PC), TV wall, behind the sofa (HomePod minis), fridge, water dispenser, washer, robot dock, KX Dyson + wardrobe LED. Fan points: living, KY, kitchen + dining (high on the wall). Cove: one point + switch per room.'},
+  {id:'c-5-water',t:'Water points: photo every tap, angle valve, floor trap and the heater pipes',n:'Kitchen sink, yard tap, washer, robot dock, both bathrooms (basin, shower, bidet, toilet), water heater. Note which have a stop valve.'},
+  {id:'c-5-washer',t:'Yard: washer spot (power + water + drain)',n:'Space 60 wide × 59 deep × 85 high plus 5 cm each side. Needs: a tap with a stop valve (standard 3/4" washer hose), a drain (standpipe or floor trap within the hose reach, about 1.5 m), a 13A socket of its own (no extension). Photo with the tape.'},
+  {id:'c-5-dreame',t:'Yard: Dreame robot dock spot (water in + drain + power)',n:'Dock 34 × 46 × 59 cm, leave 5 cm each side and a clear path for the robot. Water kit needs: a water point with a stop valve within reach of its hose, a drain (floor trap or waste pipe) next to it, a 13A socket. Measure the distance from the spot to the tap, the drain and the socket; photo. Tell John what the plumber must add.'},
+  {id:'c-5-steigen',t:'Yard ceiling: Steigen Halo Mini spot',n:'Rack about 120 × 40 cm. Measure where it hangs: clear of the window/door swing, aircon pipes, lights and the storeroom door. Ceiling height there. Photo the ceiling (concrete, no board).'},
+  {id:'c-5-lg',t:'Kitchen: LG PuriCare dispenser spot (water + power)',n:'Unit about 17 wide × 49 deep. Measure the counter space and the height under the wall cabinet. Needs a socket on the counter and a water point under the sink (angle valve with a spare outlet for the filter tube). Photo under the sink.'},
+  {id:'c-5-basin',t:'Common bathroom: is a 60 cm basin cabinet enough?',n:'Measure the basin wall width (wall to wall or to the half wall), how far the door swings in, the water inlet and waste pipe heights. 60 cm (BC1260) fits if the wall is at least about 65 cm; 70 cm (BC7437) needs about 75 cm. Also the mirror wall width + height.'},
+  {id:'c-5-wc',t:'Toilets: measure for RIGEL (both bathrooms)',n:'Setting-out already known (common about 100 mm, master about 240 mm). Now: wall to the side of the outlet each side, clear space in front of the toilet to the door (60 cm+), height of the water point for the toilet + bidet spray, floor outlet size. Photo with the tape.'},
+  {id:'c-5-windows',t:'If time: living windows width × height (curtains), count doors for handles'},
+  // Afternoon
+  {id:'c-5-vhaus',t:'4–5pm: Moover measures the KX wardrobe for V Haus (measure only)',n:'Driver calls first. Open the door, show the KX left wall (about 163 cm). Ask the delivery date (furniture 20 Dec) and when the balance is paid.'},
+  {id:'c-5-send',t:'Evening: send all photos + numbers in the chat',n:'They go into "Measured" here, and the questions go to John and the electrician.'},
+ ]},
+ {id:'first',time:'This week',title:'This week (by 7 Dec)',items:[
   {id:'c-f-quote',t:'New quote S$20,487 (4 Dec): ask John the open questions, then sign + pay 10%',n:'Sums checked, rates normal. Ask: fan points (living, KY, kitchen, dining), bedroom lights, KS wardrobe hacking in A1?, which 3 rooms get cove, where the 5 sockets go, heater switch dropped?, living + kitchen regrout S$500 wanted?, door varnish + handles, vinyl by measured area, vent fan model, black kitchen frame yes/no, I-Niche cleaning vs Be Mitey, written finish date before 29 Dec.'},
   {id:'c-f-paint',t:'Choose paint colours: living room and bedrooms',n:'Painting starts about 9 Dec, so tell John by Mon 7 Dec. Ask for the brand and colour code, and a small test patch on the wall: colours look lighter on a big wall.'},
   {id:'c-f-doorpaint',t:'Doors: varnish, not paint (ask John to price 4 doors)',n:'4 old doors (2 bedrooms + 2 toilets); KY room gets a new wooden door. Varnish keeps the wood look and matches the timber main door; sand + 2 coats. Varnish shops ask about S$100–120 per door, so about S$400–500. Check the toilet door bottoms for swelling first.'},
   {id:'c-f-handles',t:'New door handles: 5 (3 bedrooms + 2 toilets), pick one design',n:'Toilet doors need a privacy lock (thumb-turn inside, emergency release outside). A dark or gunmetal lever goes with the bathroom fittings. Ask John if they fit the old lock holes.'},
   {id:'c-f-grout',t:'Regrout colour (ask John) — tiles already chosen',n:'Light grey, or close to the tile colour. Owners regret pure white grout: it shows dirt.'},
   {id:'c-f-sanitary',t:'Choose and buy the bathroom fittings',n:'Shower sets, toilet bowls, basins + cabinets, mirror cabinets, bidet sprays, towel bars, roll holders. Must be on site by 11–12 Dec (fitted 15 Dec). Where to buy: "Shopping by shop" below.'},
-  {id:'c-f-mgmt',t:'Management: KX fills in the new-owner forms, and asks about the door lock + aircon',n:'Door: fire-rated? Can it be drilled for the Aqara U400? Aircon: is a permit needed to replace the units? Office Mon–Fri 9–6, Sat 9–1, info@la-casa.com.sg, 6469 7405.'},
+  {id:'c-f-mgmt',t:'Management: send the email + KX fills in the new-owner forms',n:'Door: fire-rated? Can it be drilled for the Aqara U400? Aircon: is a permit needed to replace the units? Office Mon–Fri 9–6, Sat 9–1, info@la-casa.com.sg, 6469 7405.'},
   {id:'c-f-dreame',t:'Dreame: book the install (scan the QR code)',n:'After the final clean on 19 Dec, so about 20–22 Dec.'},
   {id:'c-f-steigen',t:'Steigen: ask for an install date earlier than 31 Dec',n:'Painting ends about 12 Dec, so any day after. Ask how and where it is fixed, so the storeroom door can open without hitting it.'},
  ]},
- {id:'second',time:'After that',title:'After that',items:[
+ {id:'second',time:'Later',title:'Later (before 18 Dec)',items:[
   {id:'c-s-elec',t:'Wait for the electrician\'s quote and his list of what to buy',n:'Switches, plates, lights. Ask the price per point.'},
   {id:'c-s-aircon',t:'Aircon: get a 2nd quote (reminder 9am), then buy + book the piping',n:'Best price so far Mega Discount S$3,580 (System 3, new piping). KY room: if the unit moves to the new partition wall, it needs backing inside the wall before it is closed.'},
   {id:'c-s-dining',t:'Dining: one-bar pendant light + Fanco wall/ceiling fan',n:'Pendant about 100–120 cm long, warm 3000K, bottom about 75 cm above the table; ask the electrician for a ceiling point centred over the table and a power point high on the wall for the fan.'},
   {id:'c-s-kitchenfan',t:'Kitchen: Fanco wall/ceiling fan + living big fan + KY F40GP + KX Dyson AM07',n:'Fanco Dono DC 16" about S$130 (Electromart) or the JB Fanco seen at RM659. Living big fan RM1,000 tag (JB). KDK F40GP goes to KY. KX: Dyson AM07 floor fan, nothing above the bed.'},
   {id:'c-s-bathfan',t:'Common bathroom: ceiling fan + light',n:'Heritage showed one for S$168. Must be made for bathrooms, with the Singapore Safety Mark.'},
   {id:'c-s-curtains',t:'Living room: blackout curtains, get 2 quotes',n:'Colour and how to stop light leaks: "Shopping by shop" below.'},
-  {id:'c-s-audio',t:'WhatsApp Audio House a week before delivery (about 11 Dec)',n:'TV, washer, fridge come after 18 Dec. WhatsApp 8533 5761; late date changes cost a fee.'},
- ]},
- {id:'sat5',time:'Sat 5 Dec',title:'Sat 5 Dec at La Casa',items:[
-  {id:'c-5-mgmt',t:'Before 1pm: call management (6469 7405) or send the email',n:'May Moover enter at 4–5pm after the office closes? Do they register at the guardhouse? Also ask the service lift door + car size.'},
-  {id:'c-5-sp',t:'10am: SP turns on electricity + water (stay until done)',n:'Get the SP account number. Photo both meter readings. Switch on every breaker; run every tap. Ask: account name, first bill date, GIRO, deposit.'},
-  {id:'c-5-gas',t:'Gas heater (Paloma): book the gas turn-on with City Energy, 1800 555 1661',n:'Needs the SP account number. SP does not turn on gas. Also check the heater batteries (battery box underneath) and that the gas valve under it is open.'},
-  {id:'c-5-aircon',t:'10–11am: Aircon Rescue quote',n:'System 3, new piping, 9k × 3. Ask: model, price, outdoor unit output with all 3 on, KY unit on the partition wall (backing, trunking, drain slope), warranty (parts, compressor, labour), who gets the management permit, install date before 29 Dec.'},
-  {id:'c-5-door',t:'Main door: measure the thickness + look for a fire-rating label',n:'U400 needs 35–55 mm. Label is usually on the hinge edge or top edge. Photo the edge with a tape.'},
-  {id:'c-5-route',t:'Delivery route to KY room: measure every narrow point',n:'Width × height of: main door (open), hall at the KY door, the KY doorway (the 745 mm passage), the turn from the passage into the room, any beam or bulkhead. Also the lift door + car depth. Compare with: mattress 152 × 190 × 30, bed frame about 160 × 200 (ask ANZ if it comes in parts), KY desk 177 × 80. Ask John the new KY door clear width.'},
-  {id:'c-5-vhaus',t:'4–5pm: Moover measures the KX wardrobe for V Haus',n:'Driver calls first. Decide body colour, doors and inside layout. Check the KX left wall (about 163 cm). Ask: delivery date before 30 Dec, sofa date, balance per delivery or once.'},
-  {id:'c-5-photos',t:'Photo every light, fan and socket point + fitting spot',n:'For the electrician list and the shopping list. Missing in the quote: fan points (living, KY, kitchen, dining) and bedroom lights.'},
+  {id:'c-s-audio',t:'WhatsApp Audio House a week before delivery (about 11 Dec)',n:'TV, washer, fridge come after the 18 Dec handover. WhatsApp 8533 5761; late date changes cost a fee.'},
  ]},
  {id:'sun6',time:'Sun 6 Dec',title:'Sun 6 Dec at La Casa',items:[
-  {id:'c-6-hack',t:'Check the hacking so far',n:'Sunday: no works. Is the KX wall bare for V Haus? Photo anything that looks wrong and send it to John.'},
-  {id:'c-6-vhaus',t:'If not done Sat: main door thickness, V Haus questions',n:'Main door: U400 needs 35–55 mm; photo the outside with a tape near the pull bar for PassionHome.'},
-  {id:'c-6-photos',t:'Photo every light point, fan point, switch and bathroom fitting spot',n:'For the shopping list: each photo = one thing to buy.'},
-  {id:'c-6-measure',t:'Measure what is still missing',n:'Basin and mirror walls, each window width + height (for curtains), number of doors (for handles).'},
+  {id:'c-6-hack',t:'Check the hacking so far',n:'Sunday: no works. Photo anything that looks wrong and send it to John.'},
+  {id:'c-6-left',t:'Anything not finished on Saturday'},
  ]},
  {id:'measured',time:'Measured',title:'Measured + decided',info:true,items:[
   {id:'c-ms-fridge',t:'Fridge space: 75 wide × 75 deep × 183 high (cm)',n:'Fridge bought: 68.6 × 69.5 × 179 cm.'},
@@ -548,7 +559,7 @@ export const CHECK=[
   {id:'c-points',t:'Electrician: walk every socket, get a price per point',n:'Double sockets both bedsides, KY desk, TV wall, fridge, water dispenser, washer, robot dock, KX wardrobe LED, fan points (living, KS), Cat6 from the DB box to KY\'s desk and the TV. No socket behind the toilets. The top owner regret is too few sockets, or sockets too low: add rather than skip.'},
   {id:'c-jb',t:'Ask: will he fit lights and fans bought in JB?'},
  ]},
- {id:'measure',past:true,time:'Any time',title:'Measure (tape + phone photos)',items:[
+ {id:'measure',past:true,time:'Before',title:'Measure (older list, moved to Sat 5 Dec)',items:[
   {id:'c-m-toilet',t:'Toilet setting-out, both bathrooms (done 4 Dec)',n:'Common about 100 mm, master about 240 mm. RIGEL Gallant fits 75–250 mm (S-trap).'},
   {id:'c-m-basin',t:'Basin and mirror cabinet walls, both bathrooms'},
   {id:'c-m-ceiling',t:'Ceiling height: living, one bedroom, both bathrooms',n:'The plan assumes 2.6 m.'},
