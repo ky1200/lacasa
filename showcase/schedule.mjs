@@ -50,6 +50,7 @@ export const SCH_SEED = [
  {id: 'a20', who: 'iniche', kind: 'work', date: '2026-12-16', end: '2026-12-17', t: 'Install vinyl flooring (bedrooms)', note: ''},
  {id: 'a21', who: 'iniche', kind: 'work', date: '2026-12-17', end: '2026-12-18', t: 'Touch-up painting', note: ''},
  {id: 'a22', who: 'iniche', kind: 'work', date: '2026-12-18', end: '', t: 'Cleaning', note: 'Last day on John’s schedule.'},
+ {id: 'd3', who: 'shops', kind: 'meet', date: '2026-12-05', end: '', time: '10–11am', t: 'Aircon Rescue: site visit for the 2nd aircon quote', note: 'Ask: System 3 with new piping; KY unit on the partition wall (backing, trunking, drain slope); permit with management; warranty.'},
  {id: 'd1', who: 'family', kind: 'meet', date: '2026-12-06', end: '', time: '', t: 'At La Casa: check the hacking, photo every light point and fitting', note: 'Sunday: no works. Photo each light point, fan point and bathroom fitting spot, for the shopping list.'},
  {id: 'd2', who: 'family', kind: 'due', date: '2026-12-11', end: '', time: '', t: 'WhatsApp Audio House: fix the TV, washer, fridge delivery date', note: 'One week before delivery (after 18 Dec). WhatsApp 8533 5761. Late changes cost a fee.'},
  {id: 'b1', who: 'sp', kind: 'other', date: '2026-12-05', end: '', t: 'Electricity + water on', note: ''},
