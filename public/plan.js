@@ -302,10 +302,14 @@ const drawLabels = () => {
 };
 const drawLinks = () => {
  gLinks.textContent = '';
- if (!layers.has('wifi') || !layers.has('net')) return;
+ if (!layers.has('net')) return;
  const main = items.find(i => i.id === 'wifi-main'), b = D.wifi.bands[band]; if (!main) return;
  for (const n of nodes()) {
-  if (n === main) continue; const s = signal(n.x, n.y, main, b), l = level(s.dbm);
+  if (n === main) continue;
+  // Wired node (Cat6 from the TV wall to the KY desk, K 4 Dec): a blue dashed cable line, full speed, no signal loss.
+  if (n.wired) {mk('line', {x1: main.x, y1: main.y, x2: n.x, y2: n.y, class: 'plan-link', stroke: '#2563a8', 'stroke-dasharray': '10 6', 'stroke-width': 3, 'vector-effect': 'non-scaling-stroke'}, gLinks); mk('text', {x: (main.x + n.x) / 2, y: (main.y + n.y) / 2, class: 'plan-linklabel'}, gLinks).textContent = 'Cat6 cable (wired)'; continue;}
+  if (!layers.has('wifi')) continue;
+  const s = signal(n.x, n.y, main, b), l = level(s.dbm);
   mk('line', {x1: main.x, y1: main.y, x2: n.x, y2: n.y, class: 'plan-link', stroke: l.colour, 'vector-effect': 'non-scaling-stroke'}, gLinks);
   mk('text', {x: (main.x + n.x) / 2, y: (main.y + n.y) / 2, class: 'plan-linklabel'}, gLinks).textContent = `${Math.round(s.dbm)} dBm`;
  }

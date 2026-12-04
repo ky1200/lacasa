@@ -189,8 +189,8 @@ export const PLAN = {
   {id: 'hs-racks', name: 'Storeroom racks: QH L-shape', room: 'hs', kind: 'racks', x: 7753, y: 7200, r: 0, sizes: [{n: '1200 + 1500 long × 50 cm deep, 183 cm high', w: 1200, d: 1500, t: 500, h: 1830, img: '/images/buy/qh-ml-boltless-l-shape-rack.webp'}], buy: ['storeroom-racks'], note: 'Drawn in the household shelter, corner at the back. QH installs after the final clean; keep clear of the shelter door and vents.'},
   // ---------- Wi-Fi (see research: fibre comes in at the DB box by the entrance) ----------
   {id: 'wifi-main', name: 'Main router: TP-Link HB615 (StarHub), living TV wall', room: 'living', kind: 'wifi', x: 12150, y: 4350, r: 0, sizes: [{n: 'In use', w: 200, d: 200}, {n: 'Not used', w: 200, d: 200}], wifi: true, note: 'The fibre point (ONT) is at the living room TV wall (K, 4 Dec). Apple TV plugs in by cable.'},
-  {id: 'wifi-atlas-2', name: 'Second HB615 (Mesh plan), KY room', room: 'ky', kind: 'wifi', x: 3350, y: 1700, r: 0, sizes: [{n: 'In use', w: 200, d: 200}, {n: 'Not used', w: 200, d: 200}], wifi: true, note: 'Cat6 from the TV wall to KY\'s desk (the only LAN cable, 4 Dec): plug it into this node (wired backhaul), then the PC into the node\'s other port.'},
-  {id: 'wifi-atlas-1', name: 'Linksys MX4200 (owned, optional)', room: 'living', kind: 'wifi', x: 12100, y: 4800, r: 0, s: 1, sizes: [{n: 'In use', w: 180, d: 180}, {n: 'Not used', w: 180, d: 180}], wifi: true, note: 'Owned. Only needed if a room is weak; wire it to the HB615 in bridge mode. Turn it on here to see the difference.'},
+  {id: 'wifi-atlas-2', name: 'Second HB615 (StarHub mesh), KY desk, wired by Cat6', room: 'ky', kind: 'wifi', wired: true, x: 3350, y: 1700, r: 0, sizes: [{n: 'In use', w: 200, d: 200}, {n: 'Not used', w: 200, d: 200}], wifi: true, note: 'Cat6 from the TV wall to KY\'s desk (the only LAN cable, 4 Dec): plug it into this node (wired backhaul), then the PC into the node\'s other port.'},
+  {id: 'wifi-atlas-1', name: 'Linksys MX4200 (owned, optional)', room: 'living', kind: 'wifi', x: 12100, y: 4800, r: 0, s: 1, sizes: [{n: 'In use', w: 180, d: 180}, {n: 'Not used', w: 180, d: 180}], wifi: true, note: 'Owned spare. Linksys can\'t join the StarHub mesh; if a room is weak, add a 3rd HB615.'},
  ],
  // Points: draft positions to show the idea. Set the real ones on 3 Dec.
  pointTypes: [
@@ -269,7 +269,7 @@ export const DESIGNER = {
    'Monitor faces the wall with the window at the side: no sun glare on the screen and no bright window behind the head on video calls.',
    'Desk light sits over the front edge of the desk, not behind the chair, so it does not reflect in the monitor.',
    'Fan between the bed foot and the desk: cools both, and no wind straight on the face when sleeping.',
-   'Wi-Fi node on the desk with a short cable to the PC. Best of all: one Cat6 cable from the DB box to the desk (see the reno list).',
+   'HB615 on the desk, wired to the TV wall by the Cat6; the PC plugs into the HB615.',
   ]},
   {room: 'ks', title: 'KS room', why: [
    'Bed head on the solid wall shared with the living room, long side along the window.',
@@ -304,7 +304,7 @@ export const DESIGNER = {
  // To check on site on 3 Dec with I-Niche and the electrician (G3), before walls are painted and ceilings closed.
  reno: [
   'Ceiling fan points with a strong support: KS (new) and living room (new; the false ceiling needs a wood support above the board). Check the KY, KX and dining points.',
-  'One Cat6 cable from the DB box to the KY desk, and one to the TV wall.',
+  'One Cat6 cable from the TV wall (fibre point) to the KY desk.',
   'At each bed: a double socket and a 2-way switch for the room light, so the light can be turned off from bed.',
   'KY desk: 2 double sockets about 15 cm above the desk top (PC, 2 screens, speakers, chargers). KS desk: 1 double socket.',
   'TV wall: 2 double sockets and the LAN port behind the screen, at TV height, so no cables show.',
