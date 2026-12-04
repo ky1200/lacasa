@@ -1,6 +1,9 @@
 // Product photos for /buy, saved on this site (taken from each shop or brand page, 19 Nov 2026).
 // Key: "<item id>#<option index>". The contractor room has no photos. ex: true means a general example photo, not the exact model.
 export const IMG = {
+ "common-bath-basin-cabinet-304-stainless#0": {"src": "/images/buy/biene-60wd-vanity-k-photo.webp"},
+ "common-bath-basin-cabinet-304-stainless#1": {"src": "/images/buy/biene-60wd-vanity.webp"},
+ "common-bath-basin-cabinet-304-stainless#2": {"ex": true, "src": "/images/buy/rigel-bc1260.webp"},
  "living-big-fan#0": {"src": "/images/buy/living-big-fan-7-blade-k-photo.webp"},
  "living-big-fan#1": {"ex": true, "src": "/images/buy/kdk-e48gp-ceiling-fan.webp"},
  "living-curtains#0": {"src": "/images/buy/curtain-swatches-plus-beauty.webp"},
@@ -10,9 +13,6 @@ export const IMG = {
  "kitchen-fan#0": {"ex": true, "src": "/images/buy/fanco-wall-ceiling-fan-rm659-k-photo.webp"},
  "kitchen-fan#1": {"ex": true, "src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
  "dining-light#0": {"src": "/images/buy/dining-linear-pendant-drawing.webp"},
- "common-bath-basin-cabinet-304-stainless#0": {"ex": true, "src": "/images/buy/rigel-bc7437-heritage.webp"},
- "common-bath-basin-cabinet-304-stainless#1": {"src": "/images/buy/rigel-bc7437-heritage.webp"},
- "common-bath-basin-cabinet-304-stainless#2": {"ex": true, "src": "/images/buy/rigel-bc1260.webp"},
  "common-bidet#0": {"src": "/images/buy/sorento-srt62-gm-bidet.webp"},
  "master-bidet#0": {"ex": true, "src": "/images/buy/sorento-srt62-gm-bidet.webp"},
  "common-bath-ceiling-light-wet-area#0": {"src": "/images/buy/youkain-yj-668h-light-wood.webp"},
@@ -56,7 +56,7 @@ export const IMG = {
  "common-bath-basin-mixer-tap#3": {
   "src": "/images/buy/hansgrohe-rebris-s-110.webp"
  },
- "common-bath-rigel-3-in-1#0": {"src": "/images/buy/rigel-tsme14418t-gunmetal.webp"},
+ "common-bath-rigel-3-in-1#0": {"ex": true, "src": "/images/buy/rigel-tsme2031-gunmetal.webp"},
  "common-bath-rigel-3-in-1#1": {
   "ex": true,
   "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
