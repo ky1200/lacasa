@@ -70,7 +70,6 @@ export const SCH_SEED = [
  {id: 'c5', who: 'shops', kind: 'delivery', date: '', end: '', t: 'Audio House delivery: TV, washer, fridge (bought 2 Dec)', note: 'After the cleaning on 18 Dec. Fix the dates with Audio House (WhatsApp 8533 5761); late date changes cost a fee. TV installed by LG after the TV wall. Keep boxes 7 days.'},
  {id: 'c6', who: 'shops', kind: 'work', date: '', end: '', t: 'Dreame X50 Ultra robot: install the dock in the yard (bought 2 Dec)', note: 'Book by scanning the QR code (box or manual). After the final clean (from 19 Dec). Needs the yard water inlet + drain.'},
  {id: 'c8', who: 'shops', kind: 'work', date: '2026-12-19', end: '', time: '', t: 'Post-renovation cleaning (Be Mitey Clean, S$500)', note: 'Booked for Sat 19 Dec (K, 4 Dec), the day after the handover. I-Niche also has a S$280 clean in the quote: check it is not paid twice. Book the Dreame install after this.'},
- {id: 'c9', who: 'shops', kind: 'work', date: '', end: '', time: '', t: 'QH Racking: install the storeroom racks (S$360, pay after install)', note: 'Book after the final clean. Ref QH-20261202-4D7E314E.'},
  {id: 'c7', who: 'shops', kind: 'work', date: '2026-12-31', end: '', t: 'Steigen Halo Mini: install the drying rack', note: 'Booked 31 Dec. Ask Steigen for an earlier slot (painting ends about 12 Dec) and where it goes so the storeroom door can still open.'},
 ];
 

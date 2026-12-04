@@ -2,10 +2,27 @@
 // Key: "<item id>#<option index>". The contractor room has no photos. ex: true means a general example photo, not the exact model.
 export const IMG = {
  "living-big-fan#0": {"src": "/images/buy/living-big-fan-7-blade-k-photo.webp"},
+ "living-big-fan#1": {"ex": true, "src": "/images/buy/kdk-e48gp-ceiling-fan.webp"},
+ "living-curtains#0": {"src": "/images/buy/curtain-swatches-plus-beauty.webp"},
+ "living-tv-eyeball-spots#0": {"src": "/images/buy/philips-eyeball-2in-l55.webp"},
+ "dining-corner-fan#0": {"src": "/images/buy/fanco-wall-ceiling-fan-rm659-k-photo.webp"},
+ "dining-corner-fan#1": {"src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
+ "kitchen-fan#0": {"ex": true, "src": "/images/buy/fanco-wall-ceiling-fan-rm659-k-photo.webp"},
+ "kitchen-fan#1": {"ex": true, "src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
+ "dining-light#0": {"src": "/images/buy/dining-linear-pendant-drawing.webp"},
+ "common-bath-basin-cabinet-304-stainless#0": {"ex": true, "src": "/images/buy/rigel-bc7437-heritage.webp"},
+ "common-bath-basin-cabinet-304-stainless#1": {"src": "/images/buy/rigel-bc7437-heritage.webp"},
+ "common-bath-basin-cabinet-304-stainless#2": {"ex": true, "src": "/images/buy/rigel-bc1260.webp"},
+ "common-bidet#0": {"src": "/images/buy/sorento-srt62-gm-bidet.webp"},
+ "master-bidet#0": {"ex": true, "src": "/images/buy/sorento-srt62-gm-bidet.webp"},
+ "common-bath-ceiling-light-wet-area#0": {"src": "/images/buy/youkain-yj-668h-light-wood.webp"},
+ "master-bath-vanity#0": {"ex": true, "src": "/images/buy/rigel-bc7437-heritage.webp"},
+ "master-shower#0": {"src": "/images/buy/rigel-tsme2031-gunmetal.webp"},
+ "bath-accessories#0": {"ex": true, "src": "/images/buy/rigel-tb6908.webp"},
+ "ky-kdk-f40gp-100-cm#0": {"src": "/images/buy/kdk-f40gp-100-cm-wi-fi-dc-ceiling-fan-with-led-light-ee007e.webp"},
+ "entrance-u400#0": {"src": "/images/buy/aqara-u400-with-installation-24-month-onsite-warranty-999186.webp"},
+ "entrance-u400#1": {"ex": true, "src": "/images/buy/aqara-u200-retrofit-euro-cylinder-installed.webp"},
  "kx-dyson-am07#0": {"src": "/images/buy/dyson-am07-tower-fan.webp"},
- "dining-corner-fan#0": {"src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
- "dining-light#0": {"ex": true, "src": "/images/buy/philips-eridani-sceneswitch-downlight.webp"},
- "living-curtains#0": {"ex": true, "src": "/images/buy/blackout-curtains-track-1602f6.webp"},
  "aircon-mitsubishi-starmex-system-3#0": {
   "src": "/images/buy/mitsubishi-starmex-system-3-3-9-000-btu-5-ticks-installed-wi-9a5998.webp"
  },
@@ -18,16 +35,6 @@ export const IMG = {
  "aircon-mitsubishi-starmex-system-3#3": {
   "src": "/images/buy/daikin-ismile-eco-system-3-3-9-000-btu-5-ticks-3edca9.webp"
  },
- "common-bath-basin-cabinet-304-stainless#0": {
-  "src": "/images/buy/rigel-bc7437-heritage.webp"
- },
- "common-bath-basin-cabinet-304-stainless#1": {
-  "ex": true,
-  "src": "/images/buy/rigel-bc1260.webp"
- },
- "common-bath-basin-cabinet-304-stainless#2": {
-  "src": "/images/buy/rigel-bc0201.webp"
- },
  "common-bath-basin-mixer-tap#4": {
   "src": "/images/buy/grohe-eurosmart-23922003.webp"
  },
@@ -36,12 +43,6 @@ export const IMG = {
  },
  "common-bath-rigel-3-in-1#5": {
   "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
- },
- "master-bath-rigel-thermostatic-exposed-shower#3": {
-  "src": "/images/buy/rigel-hand-shower-rail.webp"
- },
- "master-bath-accessories-for-both-bathrooms#4": {
-  "src": "/images/buy/grohe-essentials-3in1.webp"
  },
  "common-bath-basin-mixer-tap#0": {
   "src": "/images/buy/rigel-mxb721101-gun-showroom.webp"
@@ -55,23 +56,7 @@ export const IMG = {
  "common-bath-basin-mixer-tap#3": {
   "src": "/images/buy/hansgrohe-rebris-s-110.webp"
  },
- "common-bath-bidet-spray#0": {
-  "src": "/images/buy/rigel-sa8200-gun.webp"
- },
- "common-bath-bidet-spray#1": {
-  "src": "/images/buy/grohe-tempesta-f-27513001.webp"
- },
- "common-bath-bidet-spray#2": {
-  "src": "/images/buy/rigel-sa8200-chrome.webp"
- },
- "common-bath-ceiling-light-wet-area#0": {
-  "ex": true,
-  "src": "/images/buy/ceiling-light-wet-area-78ad53.webp"
- },
- "common-bath-rigel-3-in-1#0": {
-  "ex": true,
-  "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
- },
+ "common-bath-rigel-3-in-1#0": {"src": "/images/buy/rigel-tsme14418t-gunmetal.webp"},
  "common-bath-rigel-3-in-1#1": {
   "ex": true,
   "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
@@ -117,21 +102,6 @@ export const IMG = {
  "dining-v-haus-lino-dining#0": {
   "src": "/images/buy/v-haus-lino-dining-table-4-chairs-no-side-chairs-12fa73.webp"
  },
- "entrance-aqara-u400-smart-lock#0": {
-  "src": "/images/buy/aqara-u400-smart-lock-lock-only-contractor-fits-347aea.webp"
- },
- "entrance-aqara-u400-smart-lock#1": {
-  "src": "/images/buy/aqara-u400-with-installation-24-month-onsite-warranty-999186.webp"
- },
- "entrance-aqara-u400-smart-lock#2": {
-  "src": "/images/buy/aqara-d100-push-pull-mortise-lock-fire-rated-installed-40-80-9d0c77.webp"
- },
- "entrance-aqara-u400-smart-lock#3": {
-  "src": "/images/buy/aqara-a100-mortise-lock-bca-fire-rated-installed-bec6fa.webp"
- },
- "entrance-aqara-u400-smart-lock#4": {
-  "src": "/images/buy/aqara-u200-retrofit-euro-cylinder-installed.webp"
- },
  "entrance-aqara-g410-doorbell#0": {
   "src": "/images/buy/video-doorbell-battery-example.webp",
   "ex": true
@@ -164,24 +134,8 @@ export const IMG = {
  "fridge#3": {
   "src": "/images/buy/mitsubishi-423-l-freezer-at-bottom-69-9-cm-wide-no-gap-231015.webp"
  },
- "storeroom-racks#0": {
-  "src": "/images/buy/qh-ml-boltless-l-shape-rack.webp"
- },
- "storeroom-racks#1": {
-  "src": "/images/buy/qh-ml-boltless-l-shape-rack.webp"
- },
  "fridge#4": {
   "src": "/images/buy/panasonic-nr-bx471hwks-416l-black.webp"
- },
- "kitchen-fan#0": {
-  "src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"
- },
- "kitchen-fan#1": {
-  "ex": true,
-  "src": "/images/buy/kdk-16-wall-fan-1352a1.webp"
- },
- "kitchen-fan#2": {
-  "src": "/images/buy/d-fan-16-dc-wall-fan-black-ff22f8.webp"
  },
  "kitchen-robot-vacuum-mop#0": {
   "src": "/images/buy/dreame-x50-ultra-robot-vacuum-mop-water-kit.webp"
@@ -256,18 +210,6 @@ export const IMG = {
  "ks-mattress#0": {
   "src": "/images/buy/dunlopillo-richmond-signature-queen.webp"
  },
- "ks-wardrobe#0": {
-  "src": "/images/buy/ikea-pax-forsand-150-white.webp"
- },
- "ks-wardrobe#1": {
-  "src": "/images/buy/ikea-brimnes-3-door.webp"
- },
- "ks-wardrobe#2": {
-  "src": "/images/buy/ikea-kleppstad-3-door.webp"
- },
- "ks-wardrobe#3": {
-  "src": "/images/buy/ikea-kleppstad-2-door.webp"
- },
  "kx-bed#0": {
   "ex": true,
   "src": "/images/buy/dunlopillo-storage-bed-frame-example.webp"
@@ -309,13 +251,6 @@ export const IMG = {
   "ex": true,
   "src": "/images/buy/dunlopillo-storage-bed-frame-example.webp"
  },
- "ky-kdk-f40gp-100-cm#0": {
-  "src": "/images/buy/kdk-f40gp-100-cm-wi-fi-dc-ceiling-fan-with-led-light-ee007e.webp"
- },
- "ky-led-ambient-strip-driver#0": {
-  "ex": true,
-  "src": "/images/buy/led-ambient-strip-driver-e861a5.webp"
- },
  "ky-mattress#0": {
   "ex": false,
   "src": "/images/buy/dunlopillo-carlton-signature-queen.webp"
@@ -336,27 +271,6 @@ export const IMG = {
  "living-apple-tv-4k-4th#0": {
   "src": "/images/buy/apple-tv-4k-4th-gen-2026-8adee3.webp"
  },
- "living-coffee-table#0": {
-  "src": "/images/buy/ikea-ortrask-coffee.webp"
- },
- "living-coffee-table#1": {
-  "src": "/images/buy/ikea-lack-coffee-90.webp"
- },
- "living-coffee-table#2": {
-  "src": "/images/buy/ikea-holmerud-coffee.webp"
- },
- "living-coffee-table#3": {
-  "src": "/images/buy/ikea-ammaryd-coffee.webp"
- },
- "living-coffee-table#4": {
-  "src": "/images/buy/ikea-lack-coffee-118.webp"
- },
- "living-coffee-table#5": {
-  "src": "/images/buy/ikea-ugglerum-coffee.webp"
- },
- "living-coffee-table#6": {
-  "src": "/images/buy/ikea-vittsjo-coffee.webp"
- },
  "living-homepod-2nd-gen-front#0": {
   "src": "/images/buy/homepod-2nd-gen-front-left-and-right-fbf678.webp"
  },
@@ -365,10 +279,6 @@ export const IMG = {
  },
  "living-l-shape-4-seat#0": {
   "src": "/images/buy/v-haus-2233a-sofa-ordered.webp"
- },
- "living-led-cove-strip-driver#0": {
-  "ex": true,
-  "src": "/images/buy/led-cove-strip-driver-8717ec.webp"
  },
  "living-lg-oled-evo-c6#0": {
   "src": "/images/buy/lg-oled-b5-77.webp",
@@ -393,66 +303,14 @@ export const IMG = {
  "living-philips-meson-5-13w#1": {
   "src": "/images/buy/philips-eridani-sceneswitch-downlight.webp"
  },
- "living-track-or-spot-lights#0": {
-  "ex": true,
-  "src": "/images/buy/track-or-spot-lights-for-tv-wall-art-15a956.webp"
- },
- "living-track-or-spot-lights#1": {
-  "src": "/images/buy/eyeball-spotlight-recessed.webp",
-  "ex": true
- },
- "master-bath-accessories-for-both-bathrooms#0": {
-  "src": "/images/buy/rigel-tb6908.webp"
- },
- "master-bath-accessories-for-both-bathrooms#1": {
-  "src": "/images/buy/grohe-essentials-4in1.webp"
- },
- "master-bath-accessories-for-both-bathrooms#2": {
-  "src": "/images/buy/hansgrohe-addstoris-s-bundle.webp"
- },
- "master-bath-accessories-for-both-bathrooms#3": {
-  "src": "/images/buy/rigel-tb6908.webp"
- },
  "master-bath-basin-mixer-tap#0": {
   "src": "/images/buy/rigel-mxb721101-gun-showroom.webp"
  },
  "master-bath-basin-mixer-tap#1": {
   "src": "/images/buy/rigel-mxb2003.webp"
  },
- "master-bath-bidet-spray#0": {
-  "src": "/images/buy/rigel-sa8200-gun.webp"
- },
- "master-bath-bidet-spray#1": {
-  "src": "/images/buy/grohe-tempesta-f-27513001.webp"
- },
- "master-bath-bidet-spray#2": {
-  "src": "/images/buy/rigel-sa8200-chrome.webp"
- },
  "master-bath-rigel-gallant-one-piece#0": {
   "src": "/images/buy/rigel-gallant-one-piece-rimless-toilet-with-whirlwash-cd2f69.webp"
- },
- "master-bath-rigel-thermostatic-exposed-shower#0": {
-  "ex": true,
-  "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
- },
- "master-bath-rigel-thermostatic-exposed-shower#1": {
-  "ex": true,
-  "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
- },
- "master-bath-rigel-thermostatic-exposed-shower#2": {
-  "ex": true,
-  "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
- },
- "master-bath-vanity#0": {
-  "ex": true,
-  "src": "/images/buy/rigel-bc1260.webp"
- },
- "master-bath-vanity#1": {
-  "ex": true,
-  "src": "/images/buy/rigel-bc0201.webp"
- },
- "master-bath-vanity#2": {
-  "src": "/images/buy/rigel-bc0201.webp"
  },
  "master-mirror#0": {
   "src": "/images/buy/ikea-enhet-mirror-cabinet-2-doors-60-17-75-cm-no-light-no-po-96a5ae.webp"
@@ -483,15 +341,6 @@ export const IMG = {
  },
  "washer#4": {
   "src": "/images/buy/bosch-series-6-9-kg-i-dos-efbe74.webp"
- },
- "ky-kdk-f40gp-100-cm#1": {
-  "src": "/images/buy/kdk-k12uc-nodoka-jr-ceiling-fan.webp"
- },
- "ky-kdk-f40gp-100-cm#2": {
-  "src": "/images/buy/kdk-k15uc-nodoka-ceiling-fan.webp"
- },
- "ky-kdk-f40gp-100-cm#3": {
-  "src": "/images/buy/kdk-e48gp-ceiling-fan.webp"
  },
  "living-philips-meson-5-13w#2": {
   "ex": true,

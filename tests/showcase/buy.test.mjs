@@ -50,7 +50,7 @@ test('to-buy items have unique ids; TV console and own desk are gone; 3 queen ma
  assert.ok(!items.some(i=>/TV console|Secretlab/i.test(i.name)));
  for(const r of ['ky','kx','ks']){const m=items.find(i=>i.id===r+'-mattress');assert.match(m.name,/queen/i);assert.ok(m.ordered,'mattress ordered');assert.match(items.find(i=>i.id===r+'-bed').name,/queen/i);}
  for(const id of ['common-mirror','master-mirror'])assert.match(items.find(i=>i.id===id).name,/no light, no power point/);
- assert.match(items.find(i=>i.id==='washer').name,/12\.5 kg/);assert.match(items.find(i=>i.id==='kitchen-fan').name,/Dono/);
+ assert.match(items.find(i=>i.id==='washer').name,/12\.5 kg/);assert.match(items.find(i=>i.id==='kitchen-fan').name,/Fanco 16" DC corner fan/);
  assert.ok(items.find(i=>i.id==='fridge').alts.some(a=>/Panasonic/.test(a.name)));
  const pictured=BUY.rooms.filter(r=>!['contractor','house'].includes(r.id)).flatMap(r=>r.items);
  for(const i of pictured)[i,...(i.alts??[])].forEach((o,k)=>{const p=IMG[`${i.id}#${k}`];assert.ok(p,`photo for ${i.id}#${k}`);assert.match(p.src,/^\/images\/buy\/[a-z0-9-]+\.webp$/);assert.ok(existsSync(new URL('../../public'+p.src,import.meta.url)),p.src);});

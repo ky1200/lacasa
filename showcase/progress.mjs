@@ -41,7 +41,7 @@ export const STAGES = [
   {t: 'Dunlopillo beds ordered (deposit paid)', done: true},
   {t: 'V Haus sofa, dining set, KX wardrobe ordered', done: true},
   {t: 'Sofa model and delivery date from V Haus', todo: 'vhaus-visit'},
-  {t: 'KS chooses the IKEA wardrobe', date: '2026-12-04', todo: 'ks-wardrobe-pick'},
+  {t: 'KS keeps the old wardrobe (decided)', date: '2026-12-05', todo: 'ks-wardrobe-pick'},
   {t: 'V Haus measures the KX wardrobe', date: '2026-12-08', todo: 'vhaus-wardrobe'},
   {t: 'Pay the Dunlopillo balance', date: '2026-12-19', todo: 'dunlopillo-pay'},
   {t: 'Beds delivered', date: '2026-12-22', todo: 'beds'}]},
