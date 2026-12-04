@@ -45,7 +45,7 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 
 <section class="bath-plan" aria-labelledby="bath-plan-h"><h2 id="bath-plan-h">The plan (2 Dec)</h2>
 <ol class="bath-steps">
-<li><b>Toilets</b><span>RIGEL one-piece (Gallant) from the RIGEL Shopee or eStore, after measuring the setting-out on 3 Dec.</span></li>
+<li><b>Toilets</b><span>RIGEL one-piece (Gallant) from the RIGEL Shopee or eStore. Setting-out (John, 4 Dec): common about 100 mm, master about 240 mm, both S-trap; Gallant takes 75–250 mm.</span></li>
 <li><b>Showers + basin taps</b><span>Gunmetal shower sets and basin mixers from Heritage Bathroom Gallery, in one written quote.</span></li>
 <li><b>Bidet sprays</b><span>Bought in Singapore: they need PUB WELS and a check valve.</span></li>
 <li><b>Small fittings</b><span>Towel bars, roll holders and hooks from JB (Sorento): compare the gunmetal shade first.</span></li>
@@ -78,7 +78,7 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 
 <section class="bath-card bath-guide" id="bathroom-guide"><h2>Bathroom guide</h2><p class="muted">Research 24 Nov, updated 26 Nov for gunmetal. One pick per question, reasons underneath.</p>
 <details><summary>Buying: choose now, pay after measuring</summary>
-<p>The toilet must match the floor pipe position (setting-out), measured on <b>3 Dec</b>. Get a written package quote valid to mid-December. Pay a deposit only if it is refundable or allows model and size changes, written on the receipt.</p>
+<p>The toilet must match the floor pipe position (setting-out): <b>common about 100 mm, master about 240 mm</b> (John, 4 Dec). Get a written package quote valid to mid-December. Pay a deposit only if it is refundable or allows model and size changes, written on the receipt.</p>
 <p>Ask John (I-Niche) <b>which day the plumber needs the fittings on site</b>. That date is the real buying deadline.</p></details>
 <details><summary>Toilet: one-piece, rimless, floor-standing</summary>${svgToilets}
 <ul><li><b>One-piece</b> (pick): no seam between tank and bowl where grime collects. RIGEL Gallant 9030FA: 65 × 37 × 75 cm, 4 L / 3 L flush, S-trap 75–250 mm or P-trap 180 mm (RIGEL Centre tag). eStore S$525, Shopee RIGEL official S$554.</li>

@@ -17,7 +17,8 @@ export const DOCS = [
   {date: '2026-11-25', t: 'Management office hours and contacts', s: 'Mon–Fri 9am–6pm, Sat 9am–1pm, closed Sun and public holidays, lunch 1–2pm. Tel 6469 7405, info@la-casa.com.sg.', href: D('1BqRr_IzMIJk7R8emMz93qTcOtJLeLula'), kind: 'Photo'},
  ]},
  {g: 'Contractor (I-Niche)', items: [
-  {date: '2026-11-23', t: 'Revised quotation (not signed)', s: 'S$19,035. Address and IC hidden.', href: '/files/iniche-quotation-2026-11-23.pdf', kind: 'PDF'},
+  {date: '2026-12-04', t: 'Newest quotation (not signed)', s: 'S$20,487. Address and IC hidden.', href: '/files/iniche-quotation-2026-12-04.pdf', kind: 'PDF'},
+  {date: '2026-11-23', t: 'Revised quotation (old)', s: 'S$19,035. Address and IC hidden.', href: '/files/iniche-quotation-2026-11-23.pdf', kind: 'PDF'},
   {date: '2026-11-13', t: 'Floor plan (proposed layout)', s: 'The plan used on the Floor plan page.', href: '/files/iniche-floor-plan-2026-11-13.pdf', kind: 'PDF'},
   {date: '2026-11-13', t: 'First quotation (old)', s: 'S$24,100. Replaced by the 23 Nov quote.', href: '/files/iniche-quotation-2026-11-13.pdf', kind: 'PDF'},
  ]},

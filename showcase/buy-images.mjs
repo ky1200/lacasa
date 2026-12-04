@@ -1,6 +1,8 @@
 // Product photos for /buy, saved on this site (taken from each shop or brand page, 19 Nov 2026).
 // Key: "<item id>#<option index>". The contractor room has no photos. ex: true means a general example photo, not the exact model.
 export const IMG = {
+ "living-big-fan#0": {"src": "/images/buy/living-big-fan-7-blade-k-photo.webp"},
+ "kx-dyson-am07#0": {"src": "/images/buy/dyson-am07-tower-fan.webp"},
  "dining-corner-fan#0": {"src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
  "dining-light#0": {"ex": true, "src": "/images/buy/philips-eridani-sceneswitch-downlight.webp"},
  "living-curtains#0": {"ex": true, "src": "/images/buy/blackout-curtains-track-1602f6.webp"},
@@ -111,9 +113,6 @@ export const IMG = {
  },
  "common-mirror#4": {
   "src": "/images/buy/rigel-bc5628-mirror-cabinet.webp"
- },
- "dining-kdk-f40gp-100-cm#0": {
-  "src": "/images/buy/kdk-f40gp-100-cm-wi-fi-dc-ceiling-fan-with-led-light-ee007e.webp"
  },
  "dining-v-haus-lino-dining#0": {
   "src": "/images/buy/v-haus-lino-dining-table-4-chairs-no-side-chairs-12fa73.webp"
@@ -276,9 +275,6 @@ export const IMG = {
  "kx-blackout-curtains-track#0": {
   "ex": true,
   "src": "/images/buy/blackout-curtains-track-1602f6.webp"
- },
- "kx-kdk-f40gp-100-cm#0": {
-  "src": "/images/buy/kdk-f40gp-100-cm-wi-fi-dc-ceiling-fan-with-led-light-ee007e.webp"
  },
  "kx-mattress#0": {
   "src": "/images/buy/dunlopillo-richmond-signature-queen.webp"
@@ -488,15 +484,6 @@ export const IMG = {
  "washer#4": {
   "src": "/images/buy/bosch-series-6-9-kg-i-dos-efbe74.webp"
  },
- "dining-kdk-f40gp-100-cm#1": {
-  "src": "/images/buy/kdk-k12uc-nodoka-jr-ceiling-fan.webp"
- },
- "dining-kdk-f40gp-100-cm#2": {
-  "src": "/images/buy/kdk-k15uc-nodoka-ceiling-fan.webp"
- },
- "dining-kdk-f40gp-100-cm#3": {
-  "src": "/images/buy/kdk-e48gp-ceiling-fan.webp"
- },
  "ky-kdk-f40gp-100-cm#1": {
   "src": "/images/buy/kdk-k12uc-nodoka-jr-ceiling-fan.webp"
  },
@@ -504,15 +491,6 @@ export const IMG = {
   "src": "/images/buy/kdk-k15uc-nodoka-ceiling-fan.webp"
  },
  "ky-kdk-f40gp-100-cm#3": {
-  "src": "/images/buy/kdk-e48gp-ceiling-fan.webp"
- },
- "kx-kdk-f40gp-100-cm#1": {
-  "src": "/images/buy/kdk-k12uc-nodoka-jr-ceiling-fan.webp"
- },
- "kx-kdk-f40gp-100-cm#2": {
-  "src": "/images/buy/kdk-k15uc-nodoka-ceiling-fan.webp"
- },
- "kx-kdk-f40gp-100-cm#3": {
   "src": "/images/buy/kdk-e48gp-ceiling-fan.webp"
  },
  "living-philips-meson-5-13w#2": {

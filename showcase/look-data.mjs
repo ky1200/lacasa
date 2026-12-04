@@ -66,8 +66,8 @@ export const LOOK = {
     {name: 'Round light stone (travertine look)', note: 'Lighter; contrasts with the sofa.', sw: ['#d9cbb5']},
     {name: 'No coffee table, one side table', note: 'Most floor space; easiest for the robot vacuum and mahjong nights.', sw: ['#e2d6c6']},
    ]},
-  {id: 'vinyl', title: 'Bedroom floor (XingFloors vinyl)', room: 'Bedrooms', rec: 0, why: 'Camel Brown is a light natural oak with real grain: bright enough for small bedrooms, hides dust, and not orange next to the red-brown doors. Try every XingFloors colour on the 3D view (Floor plan → 3D view → Floor, paint, lights).',
-   note: 'I-Niche F2 is XingFloors 5 mm. Their Floorlux vinyl click is 5 mm with a 0.3 mm wear layer, 122 × 18 cm planks. Ask John for the sample book and which ranges the S$4.50 per sq ft covers (Floorlux, Ultraclick, waterproof). Choose in daylight next to the wall paint and a door frame. Chips here are sampled from XingFloors’ own photos.',
+  {id: 'vinyl', title: 'Bedroom floor (vinyl): Haro Floor H852 chosen', room: 'Bedrooms', rec: 8, why: 'Chosen 4 Dec: Haro Floor H852, a light grey oak (5 mm, skirting in a similar colour). Pair it with light warm greige walls and a white ceiling. See it on the 3D view (Floor plan → 3D view → Floor, paint, lights).',
+   note: 'The XingFloors colours below were the earlier options, kept to compare. Ask John: thresholds at the 3 bedroom doors, and billing by the measured area.',
    options: [
     {name: 'Camel Brown XFV1085 (Floorlux)', short: 'Camel Brown', note: 'Light natural oak, visible grain. Our pick.', sw: ['#c6a67c', '#d4b489']},
     {name: 'Satin Wood (Floorlux)', short: 'Satin Wood', note: 'Warm honey oak, cosier. A little warmer.', sw: ['#c9a47a', '#d4af85']},
@@ -77,6 +77,7 @@ export const LOOK = {
     {name: 'Cappuccino XFV1049 (Floorlux)', short: 'Cappuccino', note: 'Mid greige-brown. Hides everything; darker.', sw: ['#a4937c']},
     {name: 'Slate Oak XFV2211 (Ultraclick)', short: 'Slate Oak', note: 'Clean pale oak. Ask if the quote price covers Ultraclick.', sw: ['#decead']},
     {name: 'Golden Oak (Floorlux best seller)', short: 'Golden Oak', note: 'Orange oak: popular, but clashes with our doors.', sw: ['#c48757']},
+    {name: 'Haro Floor H852 (chosen 4 Dec)', short: 'H852', note: 'Light grey oak, fine grain. Chosen with John (quote F2).', sw: ['#a5a19b', '#bdbab3']},
    ]},
   {id: 'window-seat', title: 'Window seat cushions (KY and KS bay ledges)', room: 'Bedrooms', rec: 0, why: 'The bay ledge is about 56 cm deep and 50 cm high, a real seat. A made-to-measure cushion turns it into a reading corner; a zipped, washable cover keeps it easy to clean.',
    note: 'Measure each ledge on 3 Dec (length, depth, any slope). 6 to 8 cm high-density foam, zipped cover in a performance fabric, 2 or 3 back pillows. A warm LED strip under the window head or a small wall lamp makes it a night reading spot: ask John for a light point and a socket near the ledge. KY: the bed head is planned against this window, so the seat is only usable if the bed moves (see the 3D view, Window seat).',

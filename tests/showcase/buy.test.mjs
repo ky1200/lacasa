@@ -69,7 +69,7 @@ test('choices change the total: remove, pick another option, change quantity',()
  assert.ok(Math.abs(after.after-wash.price)<0.01);assert.ok(Math.abs(after.total-base)<0.01);assert.ok(Math.abs(after.before-(buyTotals().before-wash.price))<0.01);
  assert.ok(Math.abs(buyTotals(BUY,{'b:living-homepod-mini-2-back:tag':'maybe'}).total-(base-2*199))<0.01);
  assert.equal(choiceOf(tv,{'b:kitchen-stick-vacuum:off':'1','b:kitchen-stick-vacuum:tag':'after'}).tag,'after','a chosen tag wins over the old switch');
- const q=items.find(i=>i.id==='contractor-i-niche-renovation-quote');assert.equal(BUY.rooms.find(r=>r.id==='contractor').items.length,1,'contractor is one card');assert.equal(q.parts.reduce((s,x)=>s+x[2],0),q.price,'sections add up to the quote');assert.ok(q.waiting.some(x=>/D3 platform/.test(x.t)),'optional D3 waits inside');
+ const q=items.find(i=>i.id==='contractor-i-niche-renovation-quote');assert.equal(BUY.rooms.find(r=>r.id==='contractor').items.length,1,'contractor is one card');assert.equal(q.parts.reduce((s,x)=>s+x[2],0),q.price,'sections add up to the quote');assert.ok(q.waiting.some(x=>/Fan points/.test(x.t)),'open questions wait inside');
  assert.equal(choiceOf(tv,{'b:living-lg-oled-evo-c6:tag':'later'}).tag,'before');
 });
 test('to-buy page shows saved choices, quantity buttons, option picker and photos',()=>{
@@ -108,7 +108,7 @@ test('to-buy: to-do list near the top with shared ticks; clear file cards; vinyl
  assert.match(html,/<li class="is-done"><label><input type="checkbox" data-todo="t:aircon" checked>/);assert.match(html,/<span data-todo-done>1<\/span> of \d+ done/);
  assert.ok(buyKeys().has('t:sp'));assert.ok(validBuyValue(buyKeys().get('t:sp'),'1'));assert.ok(!validBuyValue(buyKeys().get('t:sp'),'yes'));
  assert.match(html,/<a class="buy-file" href="\/files\/iniche-quotation-2026-11-23\.pdf" target="_blank"[^>]*><span class="buy-file-icon"[^>]*>PDF<\/span>[\s\S]*?Open ↗/);
- assert.match(html,/id="buy-quote"[\s\S]*?F Paint, vinyl, bathrooms[\s\S]*?S\$7,540/);
+ assert.match(html,/id="buy-quote"[\s\S]*?F Paint, vinyl, grout, cleaning[\s\S]*?S\$7,970/);
  assert.ok(!items.some(i=>/exhaust|false ceiling/i.test(i.name)),'no window exhaust fan or false ceiling items');
  for(const t of BUY.todo){if(t.date)assert.match(t.date,/^2026-1[12]-\d\d$/);if(t.href?.startsWith("#"))assert.ok(html.includes(`id="${t.href.slice(1)}"`),t.href);else if(t.href)assert.match(t.href,/^\/(?:research#r-|look#look-|pay$|day$|bathrooms$|check$)/);}
 });

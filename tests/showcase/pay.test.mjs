@@ -33,11 +33,11 @@ test('payments: orders, instalments and next to pay (2 Dec)', () => {
  assert.deepEqual(st.inst, {n: 4, paid: 1, each: 271});
  assert.equal(st.total, 1084); assert.equal(st.left, 813);
  const ini = o.find(x => x.to === 'I-Niche Design');
- assert.equal(ini.total, 19035);
+ assert.equal(ini.total, 20487);
  assert.equal(o.find(x => x.to.startsWith('Dreame')).left, 0);
  const html = payPage({}, false, '2026-12-02');
  assert.match(html, /1 of 4 paid/);
- assert.match(html, /Next payment<\/small><b>S\$1,903.50<\/b><span>Thu 3 Dec/);
+ assert.match(html, /Next payment<\/small><b>S\$2,048.70<\/b><span>Thu 3 Dec/);
  assert.doesNotMatch(html, /overdue/);
  assert.ok(!validPayLog(JSON.stringify([{...PAY_SEED[0], part: 'x'}])));
 });

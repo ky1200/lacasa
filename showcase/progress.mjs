@@ -22,7 +22,7 @@ export const STAGES = [
   {t: 'Sign the final quote, pay 10% (3 Dec evening)', date: '2026-12-03', todo: 'sign'},
   {t: 'Site check on 3 Dec, results to I-Niche', date: '2026-12-04', todo: 'tell-iniche'},
   {t: 'Hacking (4, 7, 8 Dec)', date: '2026-12-08', auto: true},
-  {t: 'Works finished by 31 Dec (end of the management permit), defects checked', date: '2026-12-31'}]},
+  {t: 'Works finished and defects checked before move-in (30 Dec; permit ends 31 Dec)', date: '2026-12-29'}]},
  {id: 'choose', n: 'Choices for John (by 4 Dec)', steps: [
   {t: 'Kitchen glass sliding door', date: '2026-12-04', todo: 'kitchen-door'},
   {t: 'Common bathroom half-wall tiles + grout colour', date: '2026-12-04', todo: 'pick-tiles'},
@@ -52,7 +52,7 @@ export const STAGES = [
  {id: 'movein', n: 'Moving in', steps: [
   {t: 'Electricity and water on', date: '2026-12-05', todo: 'sp'},
   {t: 'Fibre broadband: sign up at COURTS (free eGift card), install before move-in', todo: 'fibre'},
-  {t: 'Move in', tbc: MOVE_IN_LABEL}]},
+  {t: 'Move in', date: '2026-12-30'}]},
 ];
 
 export function stepState(s, v = {}, today = sgToday()) {
