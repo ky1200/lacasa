@@ -13,7 +13,7 @@ import {schList, entriesOn, daysOf, PARTIES} from './schedule.mjs';
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const sgd = n => 'S$' + Math.round(n).toLocaleString('en-SG');
 const money = e => (e.cur === 'MYR' ? 'RM' : 'S$') + Number(e.amt).toLocaleString('en-SG', Number.isInteger(Number(e.amt)) ? {} : {minimumFractionDigits: 2, maximumFractionDigits: 2});
-const KEYS = '2026-12-03', MOVE_IN = 'January 2027';
+const KEYS = '2026-12-03', MOVE_IN = 'Wed 30 Dec 2026';
 const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
 
 const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -22,9 +22,9 @@ const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toI
 export const MILESTONES = [
  {t: 'Bought', d: 'Done', to: '2026-11-30'},
  {t: 'Keys', d: 'Thu 3 Dec', to: '2026-12-03'},
- {t: 'Reno', d: '4–31 Dec', to: '2026-12-31'},
- {t: 'Furniture', d: 'Dec–Jan', to: '2027-01-20'},
- {t: 'Move in', d: 'January', to: '2027-01-31'},
+ {t: 'Reno', d: '4–29 Dec', to: '2026-12-29'},
+ {t: 'Furniture', d: 'By 29 Dec (dining set Jan)', to: '2026-12-29'},
+ {t: 'Move in', d: 'Wed 30 Dec', to: '2026-12-30'},
 ];
 // Short names for the "Choose with John" to-dos, so the grouped step lists only what is really left.
 const CHOICE_NAMES = {'kitchen-door': 'kitchen door', 'pick-tiles': 'tiles + grout', 'pick-bath-door': 'bathroom door', 'pick-glass': 'shower glass', 'pick-paint': 'paint', 'pick-vinyl': 'vinyl', 'pick-lights': 'lights'};

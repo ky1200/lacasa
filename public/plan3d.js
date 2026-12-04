@@ -47,6 +47,7 @@ const C = {door: '#6a2a20', main: '#4a2a1c', steel: '#9aa0a3', fabric: '#cdbca5'
 // ---- XingFloors vinyl (colours sampled from XingFloors' own swatch photos, Nov 2026: [mid, dark, light]) ----
 // FLOORLUX vinyl click: 5 mm, 0.3 mm wear layer, planks 1220 × 180 mm (the range in the I-Niche quote, F2).
 export const VINYL = [
+ {id: 'haro-h852', n: 'Haro Floor H852 (chosen)', r: 'Chosen', c: ['#a5a19b', '#8f8b86', '#bdbab3'], note: 'Chosen 4 Dec (quote F2: Haro Floor H852, 5 mm, skirting in a similar colour). Light grey oak with fine grain; colours from K’s sample and room photos.'},
  {id: 'camel-brown', n: 'Camel Brown (XFV1085)', r: 'Floorlux', c: ['#c6a67c', '#ae8c65', '#d4b489'], note: 'Light natural oak with real grain. Our pick: bright, hides dust, not orange next to the red-brown doors.'},
  {id: 'satin-wood', n: 'Satin Wood', r: 'Floorlux', c: ['#c9a47a', '#be986e', '#d4af85'], note: 'Warm honey oak, smooth grain. Cosy; a little warmer than Camel Brown.'},
  {id: 'wheat-oak', n: 'Wheat Oak', r: 'Floorlux', c: ['#b9ab9d', '#b0a293', '#c1b3a6'], note: 'Greige oak. Modern and calm; hides dust and scratches best.'},
@@ -69,6 +70,8 @@ export const VINYL = [
 ];
 // Nippon Paint whites from the mood board (screen colours are approximate).
 const PAINT = [
+ {n: 'Light warm greige (suggested)', c: '#e8e2d8', note: 'Suggested with the grey H852 vinyl: a soft white with a little grey-beige. Ties the grey floor to the red-brown doors and the cream living tiles. Ceiling white.'},
+ {n: 'Greige + sage bed wall (idea)', c: '#dcdfd2', note: 'Idea for one wall behind a bed: a pale grey-green. Shown here on all walls; use only on one wall.'},
  {n: 'Nippon Apple White (1140)', c: '#f1ead9', note: 'Warm off-white. Mood board pick: best with walnut and oak.'},
  {n: 'Nippon Sail White', c: '#f2efe6', note: 'Soft, popular white; turns slightly warm at night.'},
  {n: 'Nippon Foamy Cream', c: '#f1e6cf', note: 'Creamier and cosier; close to the inspiration picture.'},
@@ -222,6 +225,21 @@ function kdkFan(g, top) {
  for (let a = 0; a < 3; a++) {
   const b = new T.Mesh(bg, brown); b.position.y = y0 - 0.13; b.rotation.set(0, a * 2.0944, 0); b.rotateX(0.12); b.castShadow = true; g.add(b);
  }
+ return g;
+}
+// Living room fan (K's shop photo, 4 Dec): 7 long dark wood-look blades, wood-grain motor, round warm LED in the middle.
+// About 140 cm across (estimate until the model is known).
+function bigFan(g, top) {
+ const wood = mat('#4a3426', {rough: 0.65, metal: 0.05}), y0 = top - 0.03;
+ cyl(g, 0.08, 0.03, 0, y0, 0, wood, 32);
+ cyl(g, 0.02, 0.12, 0, y0 - 0.12, 0, wood, 12);
+ cyl(g, 0.13, 0.1, 0, y0 - 0.22, 0, wood, 40, 0.15);
+ cyl(g, 0.11, 0.015, 0, y0 - 0.235, 0, mat('#fff6e4', {glow: '#ffe9c8', glowI: 1, rough: 0.4}), 40).castShadow = false;
+ const sh = new T.Shape();
+ sh.moveTo(0.12, -0.02); sh.bezierCurveTo(0.3, -0.06, 0.55, -0.075, 0.7, -0.05); sh.bezierCurveTo(0.72, -0.02, 0.72, 0.02, 0.7, 0.04); sh.bezierCurveTo(0.55, 0.06, 0.3, 0.05, 0.12, 0.02); sh.lineTo(0.12, -0.02);
+ const bg = new T.ExtrudeGeometry(sh, {depth: 0.012, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.004, bevelSegments: 2, curveSegments: 24});
+ bg.rotateX(Math.PI / 2);
+ for (let a = 0; a < 7; a++) {const b = new T.Mesh(bg, wood); b.position.y = y0 - 0.19; b.rotation.set(0, a * 2 * Math.PI / 7, 0); b.rotateX(0.08); b.castShadow = true; g.add(b);}
  return g;
 }
 function legs(g, w, d, h, inset, r, material) {
@@ -473,6 +491,14 @@ function build(it, s, colour) {
   box(g, w - 0.02, 0.1, 0.004, 0, top + 0.26, d / 2 + 0.002, mat('#1c1d20', {rough: 0.1}), false);
   box(g, 0.04, 0.04, 0.12, 0, top + 0.2, d / 2 + 0.06, sil);
   box(g, w * 0.8, 0.01, 0.16, 0, top, d / 2 - 0.08, mat('#9a9a98', {metal: 0.6}), false);
+ } else if (k === 'tower') {
+  // Dyson AM07 tower fan (bladeless): round base, tall slim oval loop. About 100 cm high.
+  const grey = mat('#a7aaad', {metal: 0.5, rough: 0.35}), blk = mat('#2a2a2c', {rough: 0.5});
+  cyl(g, 0.095, 0.1, 0, 0, 0, grey, 32);
+  cyl(g, 0.06, 0.06, 0, 0.1, 0, blk, 24);
+  box(g, 0.035, 0.84, 0.09, -0.05, 0.16, 0, grey, true, 0.015);
+  box(g, 0.035, 0.84, 0.09, 0.05, 0.16, 0, grey, true, 0.015);
+  box(g, 0.135, 0.03, 0.09, 0, 0.98, 0, grey, true, 0.015);
  } else if (k === 'cfan') {
   // Fanco DC Dono 16" (photo): black mount + motor, three wood-grain blades, tilted down from high on the wall.
   const blk = mat('#151515', {rough: 0.4}), wood = mat('#6e4a32', {rough: 0.6}), y = 2.25;
@@ -540,14 +566,14 @@ export function open(D, items) {
  box3.setAttribute('aria-modal', 'true');
  box3.setAttribute('aria-label', '3D view of the home');
  const sw = (v, i, on) => `<button type="button" class="p3d-sw" data-vinyl="${i}" aria-pressed="${on}" title="${v.n}"><i style="background:linear-gradient(90deg,${v.c[1]},${v.c[0]} 45%,${v.c[2]})"></i><span>${v.n}</span></button>`;
- const groups = ['Floorlux', 'Ultraclick', 'Waterproof'];
+ const groups = ['Chosen', 'Floorlux', 'Ultraclick', 'Waterproof'];
  box3.innerHTML = `<div class="p3d-bar"><b>3D view</b><span class="p3d-bar-r"><button type="button" class="p3d-close" data-photo aria-label="Save a photo of this view">Photo</button><button type="button" class="p3d-close" data-x aria-label="Close the 3D view">Close</button></span></div>
 <div class="p3d-stage"><canvas class="p3d-canvas"></canvas><div class="p3d-labels" data-labels aria-hidden="true">${Object.entries(ROOM_LABEL).map(([id, n]) => `<span data-lab="${id}">${n}</span>`).join('')}</div><div class="p3d-card" data-card hidden></div><p class="p3d-tag" data-tag></p>
 <div class="p3d-move" data-move hidden><button type="button" data-step="1" aria-label="Walk forward">▲</button><button type="button" data-step="-1" aria-label="Walk back">▼</button></div>
 <div class="p3d-sheet" data-sheet hidden>
 <section><h3>Lights</h3><div class="p3d-row p3d-wrap">${SCENES.map((s, i) => `<button type="button" data-scene="${i}">${s.n}</button>`).join('')}</div><p class="p3d-note" data-scene-tip></p>
 <details><summary>How to light this home (6 tips)</summary><ol class="p3d-tips">${LIGHT_TIPS.map(t => `<li>${t}</li>`).join('')}</ol></details></section>
-<section><h3>Bedroom floor: XingFloors vinyl</h3><p class="p3d-note">The quote (F2) is XingFloors 5 mm. Floorlux vinyl click: 5 mm, 0.3 mm wear layer, 122 × 18 cm planks. Colours are from XingFloors' photos: check the real sample in daylight.</p>
+<section><h3>Bedroom floor: vinyl</h3><p class="p3d-note">Chosen: Haro Floor H852, 5 mm (quote F2). The other colours are the earlier XingFloors options, kept to compare.</p>
 ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) => v.r === gname ? sw(v, i, false) : '').join('')}</div>`).join('')}<p class="p3d-note" data-vinyl-note></p></section>
 <section><h3>Wall paint (all walls)</h3><div class="p3d-sws">${PAINT.map((p, i) => `<button type="button" class="p3d-sw" data-paint="${i}" aria-pressed="false"><i style="background:${p.c}"></i><span>${p.n}</span></button>`).join('')}</div><p class="p3d-note" data-paint-note></p></section>
 <section><h3>Window seats (KY and KS)</h3><div class="p3d-row"><button type="button" data-cushion aria-pressed="true">Custom cushions on the ledge</button></div><p class="p3d-note">The bay ledge is about 56 cm deep and 50 cm high: a seat. A 6 to 8 cm cushion made to measure, with a removable, washable cover, plus 2 or 3 back pillows against the side walls.</p></section>
@@ -603,7 +629,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
  }
  // Floors
  const tileMap = tileTex(), bathMap = bathTex();
- let vinylPick = Math.max(0, VINYL.findIndex(v => v.id === store.get('vinyl', 'camel-brown')));
+ let vinylPick = Math.max(0, VINYL.findIndex(v => v.id === store.get('vinyl2', 'haro-h852')));
  let vinylMap = vinylTex(VINYL[vinylPick]);
  const vinylMat = new T.MeshStandardMaterial({map: vinylMap, roughness: 0.55});
  const tileMat = new T.MeshStandardMaterial({map: tileMap, roughness: 0.13});
@@ -660,7 +686,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
   }
  }
  for (const [x, y] of D.points?.fan ?? []) {
-  const f = kdkFan(new T.Group(), 0);
+  const f = roomAt(x, y) === 'living' ? bigFan(new T.Group(), 0) : kdkFan(new T.Group(), 0);
   f.position.set(m(x), ceil, m(y));
   fans.add(f); // fans stay visible in every view (the ceiling itself only shows when walking)
  }
@@ -686,9 +712,9 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
  // Walls with window and door openings, dark skirting along the bottom
  const walls = new T.Group();
  scene.add(walls);
- let paintPick = Math.min(PAINT.length - 1, +store.get('paint', 0) || 0);
+ let paintPick = Math.min(PAINT.length - 1, +store.get('paint2', 0) || 0);
  const wallMat = new T.MeshStandardMaterial({color: PAINT[paintPick].c, roughness: 0.92});
- const glassMat = mat(C.glass, {opacity: 0.16, rough: 0.02}), fluted = mat('#e3eaea', {opacity: 0.55, rough: 0.35}), frameMat = mat('#2b2b2b', {metal: 0.3, rough: 0.45}), sillMat = mat('#e9e4da', {rough: 0.4}), skirt = mat(C.skirting, {rough: 0.5});
+ const glassMat = mat(C.glass, {opacity: 0.16, rough: 0.02}), fluted = mat('#dfe9e6', {opacity: 0.7, rough: 0.5}), frameMat = mat('#2b2b2b', {metal: 0.3, rough: 0.45}), sillMat = mat('#e9e4da', {rough: 0.4}), skirt = mat(C.skirting, {rough: 0.5});
  const segBox = (horiz, fixed, from, to, yb, yt, material, th, shadow = true) => {
   const len = m(to - from), mid = m((from + to) / 2);
   return box(walls, horiz ? len : th, yt - yb, horiz ? th : len, horiz ? mid : m(fixed), yb, horiz ? m(fixed) : mid, material, shadow);
@@ -699,10 +725,10 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
   const fixed = horiz ? (y1 + y2) / 2 : (x1 + x2) / 2, thick = m(t === 'p' ? 75 : t === 'g' ? 50 : 120);
   const cuts = [...WINDOWS.filter(w => w[0] === idx).map(w => ({from: w[1], to: w[2], sill: w[3], head: w[4], frost: w[5] === 'frost'})), ...BAYS.filter(b => b[0] === idx).map(b => ({from: b[1], to: b[2], bay: true})), ...GAPS.filter(g => g[0] === idx).map(g => ({from: g[1], to: g[2], sill: 0, head: DOOR_H}))].sort((p, q) => p.from - q.from);
   const seg = (from, to, yb, yt, material, th = thick, shadow = true) => segBox(horiz, fixed, from, to, yb, yt, material, th, shadow);
-  if (t === 'g') { // the new kitchen glass sliding door: black slim frame, fluted glass
-   seg(a0, a1, 0, ceil - 0.04, fluted, 0.02, false);
-   const n = Math.max(1, Math.round((a1 - a0) / 450)); for (let i = 0; i <= n; i++) {const p = a0 + (a1 - a0) * i / n; seg(p - 15, p + 15, 0, ceil, frameMat, 0.05);}
-   seg(a0, a1, ceil - 0.04, ceil, frameMat, 0.05);
+  if (t === 'g') { // the new kitchen door (quote E2, John's example photo): frameless 10 mm frosted tempered glass, top hung, aluminium pelmet
+   const pel = mat('#c9ccce', {metal: 0.6, rough: 0.35});
+   seg(a0, a1, 0.01, ceil - 0.12, fluted, 0.012, false);
+   seg(a0 - 40, a1 + 40, ceil - 0.12, ceil, pel, 0.08);
    return;
   }
   const ga = GLASS_ABOVE.find(x => x[0] === idx);
@@ -970,7 +996,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
   vinylMat.map = vinylMap; vinylMat.needsUpdate = true;
   $$('[data-vinyl]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.vinyl === i)));
   $('[data-vinyl-note]').textContent = `${VINYL[i].n} · XingFloors ${VINYL[i].r}: ${VINYL[i].note}`;
-  store.set('vinyl', VINYL[i].id);
+  store.set('vinyl2', VINYL[i].id);
   tagLine();
   draw();
  };
@@ -979,7 +1005,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
   wallMat.color.set(PAINT[i].c);
   $$('[data-paint]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.paint === i)));
   $('[data-paint-note]').textContent = PAINT[i].note;
-  store.set('paint', i);
+  store.set('paint2', i);
   tagLine();
   draw();
  };

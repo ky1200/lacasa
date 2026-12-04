@@ -71,7 +71,7 @@ export const PLAN = {
    {n: 'IKEA KLEPPSTAD 2-door 79 × 55', w: 790, d: 550, price: 'S$149', href: 'https://www.ikea.com/sg/en/p/kleppstad-wardrobe-with-2-doors-white-10437237/', img: '/images/research/ikea-kleppstad-2-door.webp', note: '176 cm tall. Some owners say it feels cheap; fix it to the wall.'},
   ], research: 'rooms', note: 'Small wardrobe because the room is tight. Doors need about 50 cm in front to open.', buy: ['ky-wardrobe']},
   // ---------- KS room (bedroom 2) ----------
-  {id: 'ks-bed', name: 'KS bed', room: 'ks', mattress: 380, kind: 'bed', x: 7620, y: 2500, r: 90, sizes: [{n: 'Queen mattress 152 × 190.5', w: 1520, d: 1905}, {n: 'Queen storage frame, about 160 × 200 (estimate)', w: 1600, d: 2000}], buy: ['ks-bed', 'ks-mattress'], research: 'beds', note: 'Dunlopillo Richmond 38 cm on a Dunlopillo storage frame with KHJ44 headboard (delivery 22 Dec). Frame outside size not confirmed yet. The I-Niche platform bed (D3, on hold, likely dropped) would be 110 × 282.5 cm along the window wall.'},
+  {id: 'ks-bed', name: 'KS bed', room: 'ks', mattress: 380, kind: 'bed', x: 7620, y: 2500, r: 90, sizes: [{n: 'Queen mattress 152 × 190.5', w: 1520, d: 1905}, {n: 'Queen storage frame, about 160 × 200 (estimate)', w: 1600, d: 2000}], buy: ['ks-bed', 'ks-mattress'], research: 'beds', note: 'Dunlopillo Richmond 38 cm on a Dunlopillo storage frame with KHJ44 headboard (delivery 22 Dec). Frame outside size not confirmed yet.'},
   {id: 'ks-desk', name: 'KS study desk', room: 'ks', kind: 'desk', x: 8320, y: 3800, r: 90, s: 1, sizes: [
    {n: 'IKEA ALEX 100 × 48', w: 1000, d: 480, price: 'S$179', href: 'https://www.ikea.com/sg/en/p/alex-desk-white-30473559/', img: '/images/research/ikea-alex-desk-100.webp'},
    {n: 'IKEA LAGKAPTEN/ALEX 120 × 60', w: 1200, d: 600, price: 'S$178.90', href: 'https://www.ikea.com/sg/en/p/lagkapten-alex-desk-white-stained-oak-effect-white-s89416963/', img: '/images/research/ikea-lagkapten-alex-120.webp'},
@@ -97,7 +97,7 @@ export const PLAN = {
    {n: 'RIGEL two-piece rimless R-WC9030F (S$380): about 70 × 38 cm', w: 380, d: 700},
    {n: 'Short one-piece (compact models): about 62 × 36 cm', w: 360, d: 620},
    {n: 'Wall-hung bowl + concealed cistern R-WH9030BP (S$885): bowl about 52 × 36 cm, frame needs a boxed-out wall', w: 360, d: 520},
-  ], buy: ['common-bath-rigel-gallant-one-piece'], research: 'bathroom', note: 'Same spot as now (floor outlet stays). Keep at least 60 cm clear in front (dashed) and about 20 cm from the bowl to each side wall. The setting-out (wall to outlet centre) is measured on 3 Dec; the model must fit that number. Size is an estimate (RIGEL does not publish drawings online): check the spec sheet at the showroom on Wed 25 Nov.'},
+  ], buy: ['common-bath-rigel-gallant-one-piece'], research: 'bathroom', note: 'Same spot as now (floor outlet stays). Keep at least 60 cm clear in front (dashed) and about 20 cm from the bowl to each side wall. Setting-out (wall to outlet centre): about 100 mm (John, 4 Dec). Bowl size is an estimate.'},
   {id: 'common-vanity', name: 'Common bathroom vanity', room: 'common-bath', rim: 890, kind: 'basin', x: 6450, y: 7745, r: 180, sizes: [
    {n: 'RIGEL R-BC7437, 70 cm, 2 drawers (pick, S$760): 70 × 50 cm', w: 700, d: 500},
    {n: 'RIGEL R-BC0201, 70 cm, 2 drawers (S$620): 70 × 45 cm', w: 700, d: 450},
@@ -111,7 +111,7 @@ export const PLAN = {
    {n: 'RIGEL two-piece rimless R-WC9030F (S$380): about 70 × 38 cm', w: 380, d: 700},
    {n: 'Short one-piece (compact models): about 62 × 36 cm', w: 360, d: 620},
    {n: 'Wall-hung bowl + concealed cistern R-WH9030BP (S$885): bowl about 52 × 36 cm, frame needs a boxed-out wall', w: 360, d: 520},
-  ], buy: ['master-bath-rigel-gallant-one-piece'], research: 'bathroom', note: 'Same spot as now. The door swings in near the basin, so a shorter toilet leaves more room. Keep 60 cm clear in front (dashed). Setting-out measured on 3 Dec. Size is an estimate (RIGEL does not publish drawings online): check the spec sheet at the showroom on Wed 25 Nov.'},
+  ], buy: ['master-bath-rigel-gallant-one-piece'], research: 'bathroom', note: 'Same spot as now. The door swings in near the basin, so a shorter toilet leaves more room. Keep 60 cm clear in front (dashed). Setting-out: about 240 mm (John, 4 Dec). Bowl size is an estimate.'},
   {id: 'master-basin', name: 'Master bathroom vanity', room: 'master-bath', rim: 800, kind: 'basin', x: 806, y: 3574, r: 270, sizes: [
    {n: 'RIGEL R-BC1260, 60 cm, dark brown (pick, S$500): 60 × 45 cm', w: 600, d: 450},
    {n: 'RIGEL R-BC1407, 60 cm (S$560): 59 × 44.5 cm', w: 590, d: 445},
@@ -174,13 +174,14 @@ export const PLAN = {
    {n: 'Wider shelf, 268 × 25 cm', w: 2680, d: 250, h: 1000, note: 'Room for a lamp or plant; the sofa moves out 5 cm more.'},
   ], note: 'The sofa has to come about 22 cm off the wall for this (table + 2 cm gap): about 22 cm less room in front, and the sofa is that much closer to the TV. Tap "Make room" below to see it.'},
   {id: 'dining-table', name: 'LINO dining table + 4 chairs', room: 'dining', kind: 'table', x: 10500, y: 7400, r: 90, sizes: [{n: 'Table 160 × 90 cm', w: 1600, d: 900}], buy: ['dining-v-haus-lino-dining'], research: 'vhaus', note: 'LINO table 160 × 90 cm, 6 C9060 walnut chairs (ordered 22 Nov; chair size to check). With chairs pulled out it needs about 240 × 230 cm.'},
-  {id: 'dining-fan', name: 'Dining corner wall fan (Fanco Dono)', room: 'dining', kind: 'cfan', free: true, x: 11250, y: 6400, r: 225, est: true, sweep: 90, reach: 4000, sizes: [{n: '16" corner fan (about 45 cm)', w: 450, d: 450, img: '/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp'}], buy: ['dining-corner-fan'], note: 'K, 4 Dec: corner wall fan at the side; pendant bar drawn on the table.'},
+  {id: 'dining-fan', name: 'Dining: Fanco wall/ceiling fan', room: 'dining', kind: 'cfan', free: true, x: 11250, y: 6400, r: 225, est: true, sweep: 90, reach: 4000, sizes: [{n: '16" corner fan (about 45 cm)', w: 450, d: 450, img: '/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp'}], buy: ['dining-corner-fan'], note: 'Pendant bar drawn on the table.'},
+  {id: 'kx-dyson', name: 'KX: Dyson AM07 tower fan (on the floor)', room: 'kx', kind: 'tower', x: 4550, y: 5950, r: 0, sizes: [{n: 'AM07, 19 cm base, 100 cm high', w: 190, d: 190}], note: 'Nothing above KX bed (K). Needs a socket.'},
   // ---------- Kitchen and yard ----------
   {id: 'kitchen-fridge', name: 'Fridge: Panasonic NR-BX471HWKS (bought)', room: 'kitchen', kind: 'fridge', x: 10020, y: 10400, r: 180, sizes: [
    {n: 'Panasonic NR-BX471HWKS 416 L (bought 2 Dec)', w: 686, d: 695, h: 1790, img: '/images/buy/panasonic-nr-bx471hwks-416l-black.webp', note: '68.6 × 69.5 × 179 cm, matte black steel, freezer at the bottom, auto ice maker.'},
   ], buy: ['fridge'], research: 'tv-kitchen', note: 'Bought 2 Dec at Audio House. The space is 75 W × 75 D × 183 H cm, so about 4 cm is left above it: check the top gap in the Panasonic manual.'},
   {id: 'kitchen-water', name: 'LG PuriCare WD518AN water dispenser (bought)', room: 'kitchen', kind: 'dispenser', x: 9300, y: 10470, r: 180, sizes: [{n: 'WD518AN 16.8 × 48.5', w: 168, d: 485, img: '/images/research/lg-wd518an.webp', note: 'On the countertop. 16.8 cm wide, 41.8 cm tall, 48.5 cm deep with the drip tray (COURTS); LG lists 40 cm deep without it. Needs a water inlet and a power point nearby.'}], research: 'tv-kitchen'},
-  {id: 'kitchen-fan', name: 'Fanco Dono corner fan', room: 'kitchen', kind: 'cfan', free: true, x: 7650, y: 9200, r: 315, est: true, sweep: 90, reach: 4000, sizes: [{n: '16" corner fan (about 45 cm)', w: 450, d: 450, img: '/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp', note: 'Mounted high in a corner (wall or ceiling). Size not listed by the shop; drawn as the 16" blade.'}], buy: ['kitchen-fan'], research: 'tv-kitchen', note: 'Swings 90° side to side (Electromart listing). The shop does not give how far the air reaches; the fan-shaped area is drawn to about 4 m as an estimate. Use Aim to point it.'},
+  {id: 'kitchen-fan', name: 'Kitchen: Fanco wall/ceiling fan', room: 'kitchen', kind: 'cfan', free: true, x: 7650, y: 9200, r: 315, est: true, sweep: 90, reach: 4000, sizes: [{n: '16" corner fan (about 45 cm)', w: 450, d: 450, img: '/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp', note: 'Mounted high in a corner (wall or ceiling). Size not listed by the shop; drawn as the 16" blade.'}], buy: ['kitchen-fan'], research: 'tv-kitchen', note: 'Swings 90° side to side (Electromart listing). The shop does not give how far the air reaches; the fan-shaped area is drawn to about 4 m as an estimate. Use Aim to point it.'},
   {id: 'yard-washer', name: 'Washer: Panasonic 12 kg (bought)', room: 'yard', kind: 'washer', x: 7045, y: 10470, r: 180, sizes: [{n: 'Panasonic NA-24VDW1 12 kg, 59.6 × 58.5 × 84.5 cm', w: 596, d: 585, h: 845, img: '/images/buy/panasonic-12-kg-with-autodose-and-auto-clean-3f0960.webp'}], buy: ['washer'], note: 'Bought 2 Dec at Audio House. The W/M spot on the I-Niche plan, beside the yard counter. Front-load: leave about 60 cm in front to open the door.'},
   {id: 'robot-dock', name: 'Robot dock: Dreame X50 Ultra (bought)', room: 'yard', kind: 'dock', x: 6290, y: 10530, r: 180, sizes: [{n: 'Dreame X50 Ultra dock 34 × 45.7 × 59 cm', w: 340, d: 457, h: 590, img: '/images/buy/dreame-x50-ultra-robot-vacuum-mop-water-kit.webp'}], buy: ['kitchen-robot-vacuum-mop'], note: 'Bought 2 Dec. The water kit needs the yard water point and floor drain; Dreame installs it after the final clean.'},
   // Bought 2 Dec: Steigen Halo Mini, fixed to the concrete ceiling after painting. Size drawn about right (approx.).
@@ -195,7 +196,7 @@ export const PLAN = {
  // Points: draft positions to show the idea. Set the real ones on 3 Dec.
  pointTypes: [
   {id: 'light', name: 'Downlight', layer: 'lights', spec: {model: 'Philips Meson 5" 13W (on the to-buy list)', lm: '900 lm (3000K) or 960 lm (4000K)', beam: 110, src: 'Philips / Signify spec sheets'}},
-  {id: 'fan', name: 'Ceiling fan', layer: 'lights', spec: {model: 'KDK F40GP 100 cm DC fan with LED light (on the to-buy list)', sweep: 1000, air: '155 m³/min, air speed 220 m/min, 10 speeds', light: 'LED light; KDK does not publish its brightness. 31 W fan only, 50 W with the light.', beam: 120, src: 'KDK Singapore product page'}},
+  {id: 'fan', name: 'Ceiling fan', layer: 'lights', spec: {model: 'KY: KDK F40GP 100 cm. Living: 7-blade fan with light (model TBC)', sweep: 1000, air: '155 m³/min, air speed 220 m/min, 10 speeds', light: 'LED light; KDK does not publish its brightness. 31 W fan only, 50 W with the light.', beam: 120, src: 'KDK Singapore product page'}},
   {id: 'socket', name: 'Socket', layer: 'power'},
   {id: 'switch', name: 'Switch', layer: 'power'},
   {id: 'lan', name: 'LAN port', layer: 'net'},
@@ -203,7 +204,7 @@ export const PLAN = {
  ],
  points: {
   light: [[9500,2700],[11500,2700],[9500,3800],[11500,3800],[9500,4900],[11500,4900],[9500,5900],[11500,5900],[3000,2000],[4900,2000],[3950,3700],[1500,4800],[3600,4700],[3630,7750],[5400,7550]],
-  fan: [[3930,2780],[3630,6700],[10650,7400]],
+  fan: [[3930,2780],[10650,3450]], // K, 4 Dec: KY = the KDK F40GP, living = a big 7-blade fan; KX + KS + dining have no ceiling fan
   socket: [], switch: [], lan: [], tp: [[12250, 4250]],
  },
   // Ceiling height used for light pools (estimate until measured on 3 Dec; the living room has a false ceiling).
@@ -255,7 +256,7 @@ export const DESIGNER = {
  },
  points: {
   light: '10100,2800;11650,2800;10100,4150;11650,4150;10100,5450;11650,5450;9500,7250;11500,7250;5900,5650;7700,5650;11700,9600;8300,10000;9300,10000;10300,10000;6700,9700;5400,7550;1300,2200;1300,3300;2850,3150;4300,3700;3200,2000;5950,3400;7300,3750;1800,4700;3700,4850;3700,5950',
-  fan: '4150,2400;7200,2410;3300,6970;10650,3450;10500,7250',
+  fan: '4150,2400;10650,3450',
   socket: '2340,2600;2340,3700;5520,3270;5620,3150;8580,3270;4730,7830;4730,6100;3700,4160;12420,3000;12420,3850;8680,4900;8680,2150;12420,7400;8400,10790;9750,10790;10020,10810;6450,10800;6000,9300;11500,9250',
   switch: '4790,3980;5540,3340;6320,5000;8580,3340;4720,5200;4730,7900;8700,5700;11050,11300;8600,9100',
   lan: '2340,3200;12420,3450',

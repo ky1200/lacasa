@@ -462,6 +462,9 @@ export const CHECK=[
   {id:'c-ms-windows',t:'Living room windows face north',n:'Little direct sun in Singapore, mostly mid-year. Blackout still blocks the bright daylight fully.'},
   {id:'c-ms-decided',t:'Decided 3 Dec: tiles, vinyl colour, common bathroom = half wall + glass on top, KY room = new wooden door, other doors kept',n:'Still open: grout colour, electrician\'s quote, aircon quote.'},
   {id:'c-ms-net',t:'Internet: fibre point at the living room TV wall; one Cat6 cable to KY\'s desk (the only LAN cable)',n:'Old wall ports are telephone, not LAN. Plan: main HB615 at the TV wall, second HB615 at KY\'s desk on the Cat6 (wired), PC into that HB615.'},
+  {id:'c-ms-wc',t:'Toilet setting-out (wall to outlet centre, John 4 Dec): common bathroom 4 in (about 100 mm), master 9.5 in (about 240 mm)',n:'Both are S-trap. RIGEL Gallant (S-trap 75 to 250 mm) fits both; master is close to its top limit. Check the GROHE Bau spec sheet before buying.'},
+  {id:'c-ms-move',t:'Move-in date: Wed 30 Dec 2026 (Wong family, chosen by the parents)',n:'All works, cleaning and deliveries before then. Permit ends 31 Dec.'},
+  {id:'c-ms-fans',t:'Fans decided 4 Dec: living = big 7-blade fan with light; KY = KDK F40GP; kitchen + dining = Fanco wall/ceiling fans; KX = Dyson AM07 floor fan (nothing above the bed); common bath = KDK window ventilation fan',n:'Vinyl in the 3 bedrooms: Haro Floor H852 (grey oak). Kitchen door: frameless frosted glass, top hung.'},
   {id:'c-ms-more',t:'Other measurements: send them in the chat and they go here'},
  ]},
  {id:'lights',time:'Lights',title:'Lights plan: colour and type per room',info:true,fold:true,items:[

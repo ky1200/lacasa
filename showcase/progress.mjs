@@ -8,7 +8,7 @@ import {sgToday, dayLabel} from './buy.mjs';
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 export const PROG_KEY = 'prog:log';
 export const PROG_WHO = ['KY', 'KX', 'KS', 'Mum'];
-export const MOVE_IN_LABEL = 'January 2027';
+export const MOVE_IN_LABEL = 'Wed 30 Dec 2026';
 
 // done: true = already finished. todo = ticks with that /buy to-do. date without todo = finished once the date passes.
 export const STAGES = [
