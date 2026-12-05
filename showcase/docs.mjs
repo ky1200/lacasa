@@ -11,6 +11,9 @@ export const DOCS_INDEX = 'https://docs.google.com/document/d/1ZSXglr_SOP7K8WQii
 const D = id => `https://drive.google.com/file/d/${id}/view`;
 
 export const DOCS = [
+ {g: 'Purchase (lawyer)', items: [
+  {date: '2026-12-03', t: 'Completion letter + notice of transfer (Pertinent Law)', s: 'Purchase completed 3 Dec 2026 (Ka Xuann, sole owner); management and IRAS told of the transfer. Next: property tax due 1 Jan 2027; owner-occupier tax rate to apply in myTax Portal once IRAS sends its letter; CPF for the mortgage on cpf.gov.sg by the 19th of the month before the first instalment; title is kept digitally by SLA. 99-year lease from 13 Sep 2004. Has ID numbers: Drive only.', href: D('1JkcLW-_6xUK1TteLtOYpewqRz2cUNLSA'), kind: 'PDF'},
+ ]},
  {g: 'Management (MCST)', items: [
   {date: '2026-11-25', t: 'Renovation deposit receipt', s: 'S$1,000 cash, official receipt S/N 9071, in Ka Xuann\'s name. Covers works 3 to 31 Dec 2026. Keep it to get the deposit back.', href: D('1C6hg2UMVV-I16hJqJ1yFfUSXWzgU5C_c'), kind: 'Photo'},
   {date: '2026-11-25', t: 'Owner\'s email to management', s: 'The seller confirms the buyer and sends the renovation form on our behalf; we take over the application after completion on 3 Dec.', href: D('1RyeM4PO13AZGalR6CNyU5BOw1Xc7Xqhb'), kind: 'Screenshot'},

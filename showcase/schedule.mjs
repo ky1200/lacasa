@@ -62,6 +62,7 @@ export const SCH_SEED = [
  {id: 'b5', who: 'anz', kind: 'delivery', date: '2026-12-22', end: '', t: '3 beds + mattresses delivered', note: 'Balance RM12,000 paid by 19 Dec.'},
  {id: 'b6', who: 'family', kind: 'due', date: '2026-12-07', end: '', t: 'Choices to John: paint colours, doors (paint or varnish), handles, grout', note: 'Painting starts about 9 Dec.'},
  {id: 'b8', who: 'family', kind: 'other', date: '2026-12-30', end: '', t: 'MOVE-IN DAY: Wong family moves in', note: 'Official move-in date chosen by the parents (Chinese custom). Beds come 22 Dec; works, cleaning and the Audio House delivery must be done before this.'},
+ {id: 'b10', who: 'family', kind: 'due', date: '2027-01-01', end: '', t: 'Property tax due (IRAS)', note: 'From the completion letter. Check the bill in myTax Portal; apply for the owner-occupier rate after the IRAS letter.'},
  {id: 'b7', who: 'mcst', kind: 'due', date: '2026-12-31', end: '', t: 'Renovation permit ends', note: 'Works must finish by 31 Dec.'},
  {id: 'c1', who: 'aircon', kind: 'work', date: '2026-12-07', end: '', t: 'Aircon piping + install (date to confirm)', note: 'Ask Mega for about 7 Dec when buying on 30 Nov: piping must go in before the false ceiling (7–8 Dec) and painting (9 Dec).'},
  {id: 'c2', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Sofa delivery (Dec, date to confirm)', note: ''},
