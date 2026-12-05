@@ -1,4 +1,5 @@
 import {pageHead} from './ui.mjs';
+import {PLAN} from './plan-data.mjs';
 // /sizes: the real sizes of what the family bought, ordered or already owns, in one place (K, 5 Dec:
 // "where can i find the measurements of the things we bought? i want a page just for it").
 // cm = width × depth × height unless the line says otherwise. "Check" = not on the order or receipt yet.
@@ -32,11 +33,21 @@ export const SIZES = [
  ]},
 ];
 
+const cm = mm => { const v = mm / 10; return Number.isInteger(v) ? String(v) : v.toFixed(1); };
+// Every piece on the floor plan with all its size choices (the plan is the source; K, 5 Dec: "more measurements
+// all like KY wardrobe and the choices of the KY table").
+export function planSizeGroups() {
+ return PLAN.rooms.map(r => ({room: r, items: PLAN.items.filter(i => i.room === r.id && i.kind !== 'wifi' && (i.sizes ?? []).length)})).filter(g => g.items.length);
+}
+
 export function sizesPage() {
  const n = SIZES.reduce((a, g) => a + g.items.length, 0);
  const row = d => `<li class="sz-row"><div class="sz-top"><b>${h(d.t)}</b><span class="sz-room">${h(d.room)}</span></div><p class="sz-size">${h(d.size)}</p>${d.n ? `<p class="sz-note">${h(d.n)}</p>` : ''}</li>`;
  return `<section class="sz-page">
 ${pageHead('sizes', {title: 'Sizes', sub: `Real sizes of ${n} things we bought, chose or own. Measurements of the flat are on the <a href="/check">To-do list</a>.`, help: ['cm = width × depth × height unless the line says otherwise.', '"Check" means the size is not on the order or receipt yet.']})}
 ${SIZES.map(g => `<section class="sz-group"><h2>${h(g.g)}</h2><ol class="sz-list">${g.items.map(row).join('')}</ol></section>`).join('')}
+<section class="sz-group" id="plan"><h2>Every piece on the floor plan, with size choices</h2><p class="sz-note">Floor space (width × depth). The same list is on the <a href="/plan">Floor plan</a>: tap a piece to switch its size.</p>
+${planSizeGroups().map(g => `<details class="sz-room-box"><summary>${h(g.room.name)} <small>${g.items.length}</small></summary><ol class="sz-list">${g.items.map(it => `<li class="sz-row"><div class="sz-top"><b>${h(it.name)}</b></div><ul class="sz-opts">${it.sizes.map(z => `<li><span>${h(z.n)}</span><b>${cm(z.w)} × ${cm(z.d)} cm</b>${z.price ? `<small>${h(z.price)}</small>` : ''}${z.note ? `<small>${h(z.note)}</small>` : ''}${z.href ? `<a href="${h(z.href)}" target="_blank" rel="noopener">Shop ↗</a>` : ''}</li>`).join('')}</ul></li>`).join('')}</ol></details>`).join('')}
+</section>
 </section>`;
 }
