@@ -21,6 +21,7 @@ export const SIZES = [
  ]},
  {g: 'Chosen, not bought yet', items: [
   {t: 'Common bathroom vanity: Biene 60WD (second-hand)', room: 'Common bath', size: '61 W × 47 D × 53 H cm', n: 'Wall needs about 65 cm.'},
+  {t: 'Master bathroom vanity: sintered stone basin + cabinet (Heritage, KX to choose)', room: 'Master bath', size: '80 W × 60 D cm', n: 'Check walking space in front and the door swing.'},
   {t: 'Shower sets: RIGEL TSME2031 × 2', room: 'Both bathrooms', size: 'Check the RIGEL spec sheet (rain head height 195–210 cm)', n: ''},
   {t: 'Bathroom fan: Youkain YJ-668H 36"', room: 'Common bath', size: '91 cm across, 26 cm drop', n: 'Room about 1.5 m wide needed.'},
   {t: 'Floor fan: Dyson AM07', room: 'KX', size: '19 cm base, 100 cm high', n: ''},

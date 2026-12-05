@@ -10,7 +10,7 @@ export const SCH_KEY = 'sch:log';
 // Everyone we work with. `c` is the tag colour.
 export const PARTIES = [
  {id: 'iniche', n: 'I-Niche', full: 'I-Niche Design (main contractor)', who: 'John Yong · WhatsApp group "Renovation Lacasa"', c: '#c56a1f', does: 'Hacking, walls, ceiling, tiling, electrical, painting, doors, glass, vinyl, fitting the sanitary ware. Sundays off.'},
- {id: 'aircon', n: 'Aircon', full: 'Aircon: System 3, 3 × 9,000 BTU', who: 'Install Fri 11 – Sat 12 Dec (installer to confirm)', c: '#2f7d8c', does: 'Replaces the 3 old units with new piping, starts 11 Dec and finishes 12 Dec (K, 6 Dec).'},
+ {id: 'aircon', n: 'Aircon', full: 'Aircon: Daikin iSmile Eco+ System 3, 3 × 9,000 BTU', who: 'Uncle William · install Fri 11 – Sat 12 Dec', c: '#2f7d8c', does: 'Replaces the 3 old units with new piping, starts 11 Dec and finishes 12 Dec (K, 6 Dec).'},
  {id: 'vhaus', n: 'V Haus', full: 'V Haus Living (JB), order 03460', who: 'Jason Yee', c: '#6b4f9e', does: 'KX L-shape wardrobe (measure Sat 5 Dec), sofa (Dec), LINO dining set (mid–end Jan).'},
  {id: 'anz', n: 'ANZ', full: 'ANZ Home Furniture (JB) · Dunlopillo', who: 'Sales order 155571', c: '#3d6fb6', does: '3 beds + mattresses: delivery Tue 22 Dec. Balance RM12,000 by 19 Dec.'},
  {id: 'bath', n: 'Bathroom shop', full: 'Bathroom fittings (Heritage / RIGEL)', who: 'Heritage Bathroom Gallery', c: '#3f8f5a', does: 'Toilets, showers, taps, bidets. Delivered to site by 11 Dec so I-Niche can fit them on 15 Dec.'},
@@ -57,7 +57,8 @@ export const SCH_SEED = [
  {id: 'b2', who: 'vhaus', kind: 'measure', date: '2026-12-05', end: '', time: '4–5pm', t: 'V Haus measures the KX wardrobe (Moover Transport)', note: 'Moover Transport comes for V Haus, ETA 4–5pm; the driver calls before arriving; may be late (customs or weather). Management office closes 1pm on Sat: check they may enter. Decide body colour, doors and inside layout by then.'},
  {id: 'b3', who: 'family', kind: 'due', date: '2026-12-10', end: '', t: 'Lights + bathroom fittings bought and delivered', note: 'John needs them on site 11–12 Dec (lights fitted 14 Dec, sanitary 15 Dec).'},
  {id: 'b3f', who: 'family', kind: 'due', date: '2026-12-09', end: '', t: 'Ceiling fans on site', note: 'John installs the fans on 10 Dec.'},
- {id: 'b4', who: 'bath', kind: 'delivery', date: '2026-12-11', end: '', t: 'Bathroom fittings delivered', note: 'Toilets, showers, taps, bidets.'},
+ {id: 'b4', who: 'bath', kind: 'delivery', date: '2026-12-11', end: '', t: 'Bathroom fittings delivered', note: 'Heritage: 2 RIGEL TSME2031 shower sets + master vanity 80 × 60 cm (KX choosing). Taps, valves.'},
+ {id: 'b12', who: 'bath', kind: 'delivery', date: '2026-12-10', end: '2026-12-11', t: 'RIGEL 2 toilets delivery (requested 10–11 Dec)', note: 'Shopee order 6 Dec. RIGEL says 7–10 working days and checks on Mon 7 Dec; K asked for 10–11 Dec so John can fit them.'},
  {id: 'b9', who: 'vhaus', kind: 'delivery', date: '2026-12-21', end: '', t: 'V Haus sofa delivery (requested)', note: 'Moved from 20 Dec (Sunday) by K, 5 Dec; wait for V Haus to confirm. Pay the balance before delivery, check the sofa on arrival (defects within 3 days).'},
  {id: 'b11', who: 'family', kind: 'delivery', date: '2026-12-21', end: '', t: 'Audio House delivery (requested): TV, washer, fridge', note: 'K messaged Audio House on 5 Dec for this day; wait for their confirmation (WhatsApp 8533 5761). LG installs the TV on the wall. Check the fridge top gap and the washer hoses; keep the boxes 7 days.'},
  {id: 'b5', who: 'anz', kind: 'delivery', date: '2026-12-22', end: '', t: '3 beds + mattresses delivered', note: 'Balance RM12,000 paid by 19 Dec.'},
@@ -65,7 +66,7 @@ export const SCH_SEED = [
  {id: 'b8', who: 'family', kind: 'other', date: '2026-12-30', end: '', t: 'MOVE-IN DAY: Wong family moves in', note: 'Official move-in date chosen by the parents (Chinese custom). Beds come 22 Dec; works, cleaning and the Audio House delivery must be done before this.'},
  {id: 'b10', who: 'family', kind: 'due', date: '2027-01-01', end: '', t: 'Property tax due (IRAS)', note: 'From the completion letter. Check the bill in myTax Portal; apply for the owner-occupier rate after the IRAS letter.'},
  {id: 'b7', who: 'mcst', kind: 'due', date: '2026-12-31', end: '', t: 'Renovation permit ends', note: 'Works must finish by 31 Dec.'},
- {id: 'c1', who: 'aircon', kind: 'work', date: '2026-12-11', end: '2026-12-12', t: 'Aircon install: start 11 Dec, done 12 Dec', note: 'K, 6 Dec. 3 new units + new piping. Someone on site: check the KY unit position, trunking neat, drain slope, test all 3 cold before they leave, get the warranty card. Management permit/notice for aircon works. Sat work 9am–1pm only.'},
+ {id: 'c1', who: 'aircon', kind: 'work', date: '2026-12-11', end: '2026-12-12', t: 'Aircon install: start 11 Dec, done 12 Dec', note: 'K, 6 Dec: Uncle William, Daikin iSmile Eco+ System 3, about S$4,000 all done (Daikin top-up TBC). 3 new units + new piping. Someone on site: check the KY unit position, trunking neat, drain slope, test all 3 cold before they leave, get the warranty card. Management permit/notice for aircon works. Sat work 9am–1pm only.'},
  {id: 'c2', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Sofa delivery (Dec, date to confirm)', note: ''},
  {id: 'c3', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Dining set delivery (mid–end Jan)', note: ''},
  {id: 'c4', who: 'starhub', kind: 'work', date: '', end: '', t: 'Fibre install (about a week before move-in)', note: ''},

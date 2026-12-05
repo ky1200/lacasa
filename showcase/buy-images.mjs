@@ -15,7 +15,7 @@ export const IMG = {
  "kitchen-fan#0": {"ex": true, "src": "/images/buy/fanco-wall-ceiling-fan-rm659-k-photo.webp"},
  "kitchen-fan#1": {"ex": true, "src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
  "dining-light#0": {"src": "/images/buy/dining-linear-pendant-drawing.webp"},
- "common-bidet#0": {"src": "/images/buy/sorento-srt62-gm-bidet.webp"},
+ "common-bidet-valve#0": {"ex": true, "src": "/images/buy/two-way-angle-valve-drawing.webp"},
  "master-bidet#0": {"ex": true, "src": "/images/buy/sorento-srt62-gm-bidet.webp"},
  "common-bath-ceiling-light-wet-area#0": {"src": "/images/buy/youkain-yj-668h-light-wood.webp"},
  "master-bath-vanity#0": {"ex": true, "src": "/images/buy/rigel-bc7437-heritage.webp"},
@@ -25,18 +25,9 @@ export const IMG = {
  "entrance-u400#0": {"src": "/images/buy/aqara-u400-with-installation-24-month-onsite-warranty-999186.webp"},
  "entrance-u400#1": {"ex": true, "src": "/images/buy/aqara-u200-retrofit-euro-cylinder-installed.webp"},
  "kx-dyson-am07#0": {"src": "/images/buy/dyson-am07-tower-fan.webp"},
- "aircon-mitsubishi-starmex-system-3#0": {
-  "src": "/images/buy/mitsubishi-starmex-system-3-3-9-000-btu-5-ticks-installed-wi-9a5998.webp"
- },
- "aircon-mitsubishi-starmex-system-3#1": {
-  "src": "/images/buy/mitsubishi-starmex-system-3-3-9-000-btu-5-ticks-installed-wi-9a5998.webp"
- },
- "aircon-mitsubishi-starmex-system-3#2": {
-  "src": "/images/buy/same-mitsubishi-set-no-installation-shown-add545.webp"
- },
- "aircon-mitsubishi-starmex-system-3#3": {
-  "src": "/images/buy/daikin-ismile-eco-system-3-3-9-000-btu-5-ticks-3edca9.webp"
- },
+ "aircon-daikin-ismile-system-3#0": {"src": "/images/buy/daikin-ismile-eco-system-3-3-9-000-btu-5-ticks-3edca9.webp"},
+ "aircon-daikin-ismile-system-3#1": {"src": "/images/buy/mitsubishi-starmex-system-3-3-9-000-btu-5-ticks-installed-wi-9a5998.webp"},
+ "aircon-daikin-ismile-system-3#2": {"src": "/images/buy/daikin-ismile-eco-system-3-3-9-000-btu-5-ticks-3edca9.webp"},
  "common-bath-basin-mixer-tap#4": {
   "src": "/images/buy/grohe-eurosmart-23922003.webp"
  },
