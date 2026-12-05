@@ -1836,12 +1836,12 @@ details.pay-block>summary h2{margin:8px 0}
    Status colours: done = green, due soon = amber, late = red. Kept to two weights (400/700). */
 :root{
  --c-home:#2b2925;--c-schedule:#b3412c;--c-plan:#2e6a4e;--c-buy:#2c4b80;--c-pay:#93600f;--c-progress:#17707a;
- --c-check:#a23b6b;--c-bath:#3f6f9a;--c-docs:#5b6370;--c-research:#6d4a80;--c-look:#8b5e3c;--c-earlier:#77736b;
+ --c-check:#a23b6b;--c-bath:#3f6f9a;--c-docs:#5b6370;--c-sizes:#3d7a6e;--c-research:#6d4a80;--c-look:#8b5e3c;--c-earlier:#77736b;
  --ok:#2f7a3d;--ok-soft:#e6f2e8;--warn:#94600b;--warn-soft:#fbf1dc;--late:#b3261e;--late-soft:#fbe9e7;
  --sec:var(--c-home);
 }
 .sec-home{--sec:var(--c-home)}.sec-schedule{--sec:var(--c-schedule)}.sec-plan{--sec:var(--c-plan)}.sec-buy{--sec:var(--c-buy)}.sec-pay{--sec:var(--c-pay)}
-.sec-progress{--sec:var(--c-progress)}.sec-check{--sec:var(--c-check)}.sec-bath{--sec:var(--c-bath)}.sec-docs{--sec:var(--c-docs)}.sec-research{--sec:var(--c-research)}
+.sec-progress{--sec:var(--c-progress)}.sec-check{--sec:var(--c-check)}.sec-bath{--sec:var(--c-bath)}.sec-docs{--sec:var(--c-docs)}.sec-sizes{--sec:var(--c-sizes)}.sec-research{--sec:var(--c-research)}
 .sec-look{--sec:var(--c-look)}.sec-earlier,.sec-day,.sec-compare,.sec-admin{--sec:var(--c-earlier)}
 [class*="sec-"]{--sec-soft:color-mix(in srgb,var(--sec) 9%,#fff);--sec-line:color-mix(in srgb,var(--sec) 28%,#fff)}
 
@@ -2102,3 +2102,12 @@ details.pay-block>summary h2{margin:8px 0}
 .dchip b{font-size:20px;padding:4px 0 5px;color:var(--sumi)}
 .dchip.m12{--mc:#c0392b}.dchip.m1{--mc:#2563a8}.dchip.m2{--mc:#2f7a3d}.dchip.m3{--mc:#8a4fb3}.dchip.m4{--mc:#b7791f}.dchip.m5{--mc:#0f7c86}.dchip.m6{--mc:#b4532a}.dchip.m7{--mc:#4a5a8a}.dchip.m8{--mc:#6f7d1e}.dchip.m9{--mc:#9b3c7d}.dchip.m10{--mc:#56607a}.dchip.m11{--mc:#a0522d}.dchip.m0{--mc:#8a8378}
 .po2-next-top .dchip{margin-right:4px}
+
+/* /sizes */
+.sz-group{margin:18px 0}.sz-group h2{font-size:17px;margin:0 0 8px}
+.sz-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sz-row{padding:12px;border-radius:14px;background:var(--linen);border:1px solid var(--line)}
+.sz-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sz-top b{font-size:15px}.sz-room{font-size:12px;font-weight:700;color:var(--c-sizes);white-space:nowrap}
+.sz-size{margin:6px 0 0;font-size:16px;font-weight:700;color:var(--sumi)}
+.sz-note{margin:4px 0 0;font-size:13px;color:#5f5a52}

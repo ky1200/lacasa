@@ -30,13 +30,14 @@ export const SECTIONS = [
  {key: 'progress', href: '/progress', name: 'Progress', sub: 'Every step from keys to move-in'},
  {key: 'check', href: '/check', name: 'To-do list', sub: 'What to do next, measurements, lights plan, where to buy'},
  {key: 'bath', href: '/bathrooms', name: 'Bathrooms', sub: 'Fittings for both bathrooms, where to buy'},
+ {key: 'sizes', href: '/sizes', name: 'Sizes', sub: 'Real sizes of what we bought, chose or own'},
  {key: 'docs', href: '/docs', name: 'Documents', sub: 'Receipts, orders, quotes, reno rules'},
  {key: 'research', href: '/research', name: 'Research', sub: 'Options we compared, picks first'},
  {key: 'look', href: '/look', name: 'Mood board', sub: 'Colours, floor, sofa, curtains'},
  {key: 'earlier', href: '/earlier', name: 'Archive', sub: 'Old voting pages and past day plans'},
 ];
 export const section = key => SECTIONS.find(s => s.key === key) ?? SECTIONS[0];
-const ICON_OF = {schedule: 'schedule', plan: 'plan', buy: 'buy', pay: 'pay', progress: 'progress', check: 'check', bath: 'bath', docs: 'docs', research: 'research', look: 'look', earlier: 'earlier', home: 'home'};
+const ICON_OF = {schedule: 'schedule', plan: 'plan', buy: 'buy', pay: 'pay', progress: 'progress', check: 'check', bath: 'bath', docs: 'docs', sizes: 'plan', research: 'research', look: 'look', earlier: 'earlier', home: 'home'};
 export const iconOf = key => ICON_OF[key] ?? 'home';
 
 // Page header: colour chip with the page icon, the title, one line on what the page is for.
