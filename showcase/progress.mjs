@@ -48,7 +48,7 @@ export const STAGES = [
  {id: 'appliances', n: 'Appliances', steps: [
   {t: 'Robot (Dreame X50 Ultra) + drying rack (Steigen Halo Mini): bought 2 Dec', date: '2026-12-02', todo: 'black-friday'},
   {t: 'TV LG 75" QNED86, washer Panasonic 12 kg, fridge Panasonic 416 L: bought 2 Dec at Audio House', date: '2026-12-02', todo: 'tv-decide'},
-  {t: 'Order the aircon (book piping for about 7 Dec)', date: '2026-12-04', todo: 'aircon'}]},
+  {t: 'Aircon installed (11–12 Dec)', date: '2026-12-12', todo: 'aircon'}]},
  {id: 'movein', n: 'Moving in', steps: [
   {t: 'Electricity and water on', date: '2026-12-05', todo: 'sp'},
   {t: 'Fibre broadband: sign up at COURTS (free eGift card), install before move-in', todo: 'fibre'},

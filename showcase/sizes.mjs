@@ -16,12 +16,12 @@ export const SIZES = [
   {t: 'Dining table: V Haus LINO T160', room: 'Dining', size: '160 × 90 cm', n: '6 chairs C9060. January stock.'},
   {t: 'Wardrobe: V Haus ALTO L-shape (KX)', room: 'KX', size: '6 ft + 6 ft long (about 183 + 183 cm), 9 ft high (about 274 cm)', n: 'Measured on site 5 Dec. KX left wall about 163 cm.'},
   {t: 'Beds: 3 × Dunlopillo queen mattress + storage frame', room: 'KY, KX, KS', size: 'Mattress 152 × 190 cm. Frame about 160 × 200 cm, 41 cm high (check with ANZ)', n: 'Mattress thickness: KY Carlton 30 cm, KX + KS Richmond 38 cm. Bed top about 71 cm (KY) / 79 cm (KX, KS). Delivery Tue 22 Dec.'},
+  {t: 'Toilets: 2 × RIGEL rimless one-piece, S-trap (ordered 6 Dec, one with a bidet seat)', room: 'Both bathrooms', size: 'Check the listing / spec sheet', n: 'Setting-out: common about 100 mm, master about 240 mm.'},
   {t: 'Water dispenser: LG PuriCare WD518AN', room: 'Kitchen counter', size: 'Check the size in the manual', n: 'Needs a socket on the counter and a water point under the sink.'},
  ]},
  {g: 'Chosen, not bought yet', items: [
   {t: 'Common bathroom vanity: Biene 60WD (second-hand)', room: 'Common bath', size: '61 W × 47 D × 53 H cm', n: 'Wall needs about 65 cm.'},
   {t: 'Shower sets: RIGEL TSME2031 × 2', room: 'Both bathrooms', size: 'Check the RIGEL spec sheet (rain head height 195–210 cm)', n: ''},
-  {t: 'Toilets: RIGEL Gallant × 2', room: 'Both bathrooms', size: '65 L × 37 W × 75 H cm, S-trap 75–250 mm', n: 'Setting-out: common about 100 mm, master about 240 mm.'},
   {t: 'Bathroom fan: Youkain YJ-668H 36"', room: 'Common bath', size: '91 cm across, 26 cm drop', n: 'Room about 1.5 m wide needed.'},
   {t: 'Floor fan: Dyson AM07', room: 'KX', size: '19 cm base, 100 cm high', n: ''},
   {t: 'Corner fans: Fanco 16" × 2', room: 'Kitchen, dining', size: '16" = 41 cm across', n: ''},

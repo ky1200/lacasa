@@ -10,7 +10,7 @@ export const SCH_KEY = 'sch:log';
 // Everyone we work with. `c` is the tag colour.
 export const PARTIES = [
  {id: 'iniche', n: 'I-Niche', full: 'I-Niche Design (main contractor)', who: 'John Yong · WhatsApp group "Renovation Lacasa"', c: '#c56a1f', does: 'Hacking, walls, ceiling, tiling, electrical, painting, doors, glass, vinyl, fitting the sanitary ware. Sundays off.'},
- {id: 'aircon', n: 'Aircon', full: 'Aircon: Mega · Mitsubishi Starmex System 3', who: 'Mega installer (date to book)', c: '#2f7d8c', does: 'Buy by 30 Nov (7NV0 code). Piping and trunking should go in before the false ceiling (7–8 Dec) and painting (from 9 Dec).'},
+ {id: 'aircon', n: 'Aircon', full: 'Aircon: System 3, 3 × 9,000 BTU', who: 'Install Fri 11 – Sat 12 Dec (installer to confirm)', c: '#2f7d8c', does: 'Replaces the 3 old units with new piping, starts 11 Dec and finishes 12 Dec (K, 6 Dec).'},
  {id: 'vhaus', n: 'V Haus', full: 'V Haus Living (JB), order 03460', who: 'Jason Yee', c: '#6b4f9e', does: 'KX L-shape wardrobe (measure Sat 5 Dec), sofa (Dec), LINO dining set (mid–end Jan).'},
  {id: 'anz', n: 'ANZ', full: 'ANZ Home Furniture (JB) · Dunlopillo', who: 'Sales order 155571', c: '#3d6fb6', does: '3 beds + mattresses: delivery Tue 22 Dec. Balance RM12,000 by 19 Dec.'},
  {id: 'bath', n: 'Bathroom shop', full: 'Bathroom fittings (Heritage / RIGEL)', who: 'Heritage Bathroom Gallery', c: '#3f8f5a', does: 'Toilets, showers, taps, bidets. Delivered to site by 11 Dec so I-Niche can fit them on 15 Dec.'},
@@ -65,7 +65,7 @@ export const SCH_SEED = [
  {id: 'b8', who: 'family', kind: 'other', date: '2026-12-30', end: '', t: 'MOVE-IN DAY: Wong family moves in', note: 'Official move-in date chosen by the parents (Chinese custom). Beds come 22 Dec; works, cleaning and the Audio House delivery must be done before this.'},
  {id: 'b10', who: 'family', kind: 'due', date: '2027-01-01', end: '', t: 'Property tax due (IRAS)', note: 'From the completion letter. Check the bill in myTax Portal; apply for the owner-occupier rate after the IRAS letter.'},
  {id: 'b7', who: 'mcst', kind: 'due', date: '2026-12-31', end: '', t: 'Renovation permit ends', note: 'Works must finish by 31 Dec.'},
- {id: 'c1', who: 'aircon', kind: 'work', date: '2026-12-07', end: '', t: 'Aircon piping + install (date to confirm)', note: 'Ask Mega for about 7 Dec when buying on 30 Nov: piping must go in before the false ceiling (7–8 Dec) and painting (9 Dec).'},
+ {id: 'c1', who: 'aircon', kind: 'work', date: '2026-12-11', end: '2026-12-12', t: 'Aircon install: start 11 Dec, done 12 Dec', note: 'K, 6 Dec. 3 new units + new piping. Someone on site: check the KY unit position, trunking neat, drain slope, test all 3 cold before they leave, get the warranty card. Management permit/notice for aircon works. Sat work 9am–1pm only.'},
  {id: 'c2', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Sofa delivery (Dec, date to confirm)', note: ''},
  {id: 'c3', who: 'vhaus', kind: 'delivery', date: '', end: '', t: 'Dining set delivery (mid–end Jan)', note: ''},
  {id: 'c4', who: 'starhub', kind: 'work', date: '', end: '', t: 'Fibre install (about a week before move-in)', note: ''},

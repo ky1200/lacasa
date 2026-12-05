@@ -1,6 +1,8 @@
 // Product photos for /buy, saved on this site (taken from each shop or brand page, 19 Nov 2026).
 // Key: "<item id>#<option index>". The contractor room has no photos. ex: true means a general example photo, not the exact model.
 export const IMG = {
+ "common-bath-rigel-gallant-one-piece#0": {"src": "/images/buy/rigel-rimless-strap-bidet-shopee.webp"},
+ "master-bath-rigel-gallant-one-piece#0": {"src": "/images/buy/rigel-rimless-strap-shopee.webp"},
  "common-bath-basin-cabinet-304-stainless#0": {"src": "/images/buy/biene-60wd-vanity-k-photo.webp"},
  "common-bath-basin-cabinet-304-stainless#1": {"src": "/images/buy/biene-60wd-vanity.webp"},
  "common-bath-basin-cabinet-304-stainless#2": {"ex": true, "src": "/images/buy/rigel-bc1260.webp"},
@@ -70,19 +72,6 @@ export const IMG = {
  },
  "common-bath-rigel-3-in-1#4": {
   "src": "/images/buy/grohe-tempesta-250-thermostat.webp"
- },
- "common-bath-rigel-gallant-one-piece#0": {
-  "src": "/images/buy/rigel-gallant-one-piece-rimless-toilet-with-whirlwash-cd2f69.webp"
- },
- "common-bath-rigel-gallant-one-piece#1": {
-  "src": "/images/buy/rigel-one-piece-rimless-slim-tank-3b3179.webp"
- },
- "common-bath-rigel-gallant-one-piece#2": {
-  "ex": true,
-  "src": "/images/buy/rigel-two-piece-rimless-double-whirlwash-759207.webp"
- },
- "common-bath-rigel-gallant-one-piece#3": {
-  "src": "/images/buy/rigel-gallant-one-piece-rimless-toilet-with-whirlwash-cd2f69.webp"
  },
  "common-mirror#0": {
   "src": "/images/buy/ikea-enhet-mirror-cabinet-2-doors-60-17-75-cm-no-light-no-po-96a5ae.webp"
@@ -308,9 +297,6 @@ export const IMG = {
  },
  "master-bath-basin-mixer-tap#1": {
   "src": "/images/buy/rigel-mxb2003.webp"
- },
- "master-bath-rigel-gallant-one-piece#0": {
-  "src": "/images/buy/rigel-gallant-one-piece-rimless-toilet-with-whirlwash-cd2f69.webp"
  },
  "master-mirror#0": {
   "src": "/images/buy/ikea-enhet-mirror-cabinet-2-doors-60-17-75-cm-no-light-no-po-96a5ae.webp"
