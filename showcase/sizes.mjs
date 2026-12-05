@@ -12,7 +12,7 @@ export const SIZES = [
   {t: 'Washer: Panasonic NA-24VDW1 (12 kg)', room: 'Yard', size: '59.6 W × 58.5 D × 84.5 H cm', n: 'Add room behind for the hoses and in front for the door.'},
   {t: 'Robot vacuum dock: Dreame X50 Ultra', room: 'Yard', size: '34 W × 45.7 D × 59 H cm', n: 'Leave about 5 cm each side and a clear path in front.'},
   {t: 'Drying rack: Steigen Halo Mini', room: 'Yard ceiling', size: 'About 120 × 40 cm (estimate)', n: 'Holds 35 kg. Check the real size at the install (31 Dec).'},
-  {t: 'Sofa: V Haus 2233A, RU002 Almond + extra armrest', room: 'Living', size: '270 L × 130 D × 107 H cm (order sheet); drawn 268 × 135 on the plan', n: 'Delivery requested Sun 20 Dec.'},
+  {t: 'Sofa: V Haus 2233A, RU002 Almond + extra armrest', room: 'Living', size: '270 L × 130 D × 107 H cm (order sheet); drawn 268 × 135 on the plan', n: 'Delivery requested Mon 21 Dec.'},
   {t: 'Dining table: V Haus LINO T160', room: 'Dining', size: '160 × 90 cm', n: '6 chairs C9060. January stock.'},
   {t: 'Wardrobe: V Haus ALTO L-shape (KX)', room: 'KX', size: '6 ft + 6 ft long (about 183 + 183 cm), 9 ft high (about 274 cm)', n: 'Measured on site 5 Dec. KX left wall about 163 cm.'},
   {t: 'Beds: 3 × Dunlopillo queen mattress + storage frame', room: 'KY, KX, KS', size: 'Mattress 152 × 190 cm. Frame about 160 × 200 cm, 41 cm high (check with ANZ)', n: 'Mattress thickness: KY Carlton 30 cm, KX + KS Richmond 38 cm. Bed top about 71 cm (KY) / 79 cm (KX, KS). Delivery Tue 22 Dec.'},

@@ -23,7 +23,7 @@ export const MILESTONES = [
  {t: 'Bought', d: 'Done', to: '2026-11-30'},
  {t: 'Keys', d: 'Thu 3 Dec', to: '2026-12-03'},
  {t: 'Reno', d: '4–18 Dec', to: '2026-12-18'},
- {t: 'Furniture', d: '20 Dec (dining set Jan)', to: '2026-12-22'},
+ {t: 'Deliveries', d: '21–22 Dec (dining set Jan)', to: '2026-12-22'},
  {t: 'Move in', d: 'Wed 30 Dec', to: '2026-12-30'},
 ];
 // Short names for the "Choose with John" to-dos, so the grouped step lists only what is really left.
