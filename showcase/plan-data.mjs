@@ -174,7 +174,6 @@ export const PLAN = {
    {n: 'Wider shelf, 268 × 25 cm', w: 2680, d: 250, h: 1000, note: 'Room for a lamp or plant; the sofa moves out 5 cm more.'},
   ], note: 'The sofa has to come about 22 cm off the wall for this (table + 2 cm gap): about 22 cm less room in front, and the sofa is that much closer to the TV. Tap "Make room" below to see it.'},
   {id: 'dining-table', name: 'LINO dining table + 4 chairs', room: 'dining', kind: 'table', x: 10500, y: 7400, r: 90, sizes: [{n: 'Table 160 × 90 cm', w: 1600, d: 900}], buy: ['dining-v-haus-lino-dining'], research: 'vhaus', note: 'LINO table 160 × 90 cm, 6 C9060 walnut chairs (ordered 22 Nov; chair size to check). With chairs pulled out it needs about 240 × 230 cm.'},
-  {id: 'dining-fan', name: 'Dining: Fanco wall/ceiling fan', room: 'dining', kind: 'cfan', free: true, x: 11250, y: 6400, r: 225, est: true, sweep: 90, reach: 4000, sizes: [{n: '16" corner fan (about 45 cm)', w: 450, d: 450, img: '/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp'}], buy: ['dining-corner-fan'], note: 'Pendant bar drawn on the table.'},
   {id: 'kx-dyson', name: 'KX: Dyson AM07 tower fan (on the floor)', room: 'kx', kind: 'tower', x: 4550, y: 5950, r: 0, sizes: [{n: 'AM07, 19 cm base, 100 cm high', w: 190, d: 190}], note: 'Nothing above KX bed (K). Needs a socket.'},
   // ---------- Kitchen and yard ----------
   {id: 'kitchen-fridge', name: 'Fridge: Panasonic NR-BX471HWKS (bought)', room: 'kitchen', kind: 'fridge', x: 10020, y: 10400, r: 180, sizes: [

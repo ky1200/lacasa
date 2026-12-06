@@ -25,7 +25,7 @@ export const SIZES = [
   {t: 'Shower sets: RIGEL TSME2031 × 2 (Heritage, ordered 6 Dec)', room: 'Both bathrooms', size: 'Check the RIGEL spec sheet (rain head height 195–210 cm)', n: ''},
   {t: 'Bathroom fan: Youkain YJ-668H 36"', room: 'Common bath', size: '91 cm across, 26 cm drop', n: 'Room about 1.5 m wide needed.'},
   {t: 'Floor fan: Dyson AM07', room: 'KX', size: '19 cm base, 100 cm high', n: ''},
-  {t: 'Corner fans: Fanco 16" × 2', room: 'Kitchen, dining', size: '16" = 41 cm across', n: ''},
+  {t: 'Corner fan: Fanco 16" (kitchen only)', room: 'Kitchen', size: '16" = 41 cm across', n: ''},
  ]},
  {g: 'Already owned, moving in', items: [
   {t: 'KY desk', room: 'KY', size: '177 × 80 cm', n: 'Check if the legs come off for the delivery route.'},

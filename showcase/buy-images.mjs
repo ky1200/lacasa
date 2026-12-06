@@ -14,8 +14,6 @@ export const IMG = {
  "living-big-fan#1": {"ex": true, "src": "/images/buy/kdk-e48gp-ceiling-fan.webp"},
  "living-curtains#0": {"src": "/images/buy/curtain-swatches-plus-beauty.webp"},
  "living-tv-eyeball-spots#0": {"src": "/images/buy/philips-eyeball-2in-l55.webp"},
- "dining-corner-fan#0": {"src": "/images/buy/fanco-wall-ceiling-fan-rm659-k-photo.webp"},
- "dining-corner-fan#1": {"src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
  "kitchen-fan#0": {"ex": true, "src": "/images/buy/fanco-wall-ceiling-fan-rm659-k-photo.webp"},
  "kitchen-fan#1": {"ex": true, "src": "/images/buy/fanco-dc-dono-16-corner-fan-wall-or-ceiling-mount-remote-837335.webp"},
  "dining-light#0": {"src": "/images/buy/dining-linear-pendant-drawing.webp"},
