@@ -8,17 +8,19 @@ const sgd = n => 'S$' + Math.round(n).toLocaleString('en-SG');
 
 // Singapore = everything that connects to water (PUB WELS / SS 636 rules), best gunmetal prices seen 25 Nov.
 export const BATH_SG = [
- ['Toilets ×2', 'RIGEL Gallant one-piece (eStore S$525 each)', 1050],
- ['Common shower', 'RIGEL TSME14418T 3-in-1 gunmetal', 660],
- ['Master shower', 'RIGEL TSME3200055 2-in-1 set gunmetal', 485],
- ['Basin taps ×2', 'RIGEL MXB721101 gunmetal (Heritage S$188 each)', 376],
- ['Bidet sprays ×2', 'RIGEL SA8200 gunmetal, valve included (S$195 each)', 390],
+ ['Toilets ×2', 'RIGEL R-WO9030F one-piece rimless: master S$499, common with manual bidet seat S$667 (Heritage, ordered 6 Dec)', 1166],
+ ['Showers ×2', 'RIGEL TSME2031 thermostatic, gunmetal (Heritage S$758 each, ordered 6 Dec)', 1516],
+ ['Basin taps ×2', 'RIGEL MXB8614 short mixer, gunmetal (Heritage S$198 each, ordered 6 Dec)', 396],
+ ['Vanities ×2', 'RIGEL BC1260 60 cm (common, S$488) + BC7437 70 cm (master, S$718), dark brown (Heritage, ordered 6 Dec)', 1206],
+ ['Stoppers, bottle traps', 'Gunmetal mushroom stoppers ×2 (S$28 each), bottle traps free', 56],
 ];
-// Malaysia is fine for items that do not connect to the water supply (bring in, declare, pay 9% GST).
+// Still to buy (Malaysia or SG): items that do not come from Heritage.
 export const BATH_MY = [
- ['Vanities ×2 (basin + cabinet)', 'Must fit the wall widths measured on 3 Dec', 1249],
- ['Mirror cabinets ×2', 'No light, no power point needed', 798],
- ['Towel bar, roll holder, hook ×2', 'Compare the gunmetal shade with a RIGEL sample', 766],
+ ['2-way angle valve (common toilet)', 'Cistern + bidet seat from one water point', 19],
+ ['Master hand bidet + 2-way valve', 'Sorento SRT62-GM gunmetal (JB), estimate', 57],
+ ['Mirror cabinets ×2', 'IKEA ENHET, no light, no power point', 340],
+ ['Towel bar, roll holder, hook ×2', 'Sorento gunmetal (JB); compare the shade with the RIGEL taps', 158],
+ ['Common bathroom fan + light', 'Youkain YJ-668H 36" (Heritage S$168)', 168],
 ];
 export const bathSum = rows => rows.reduce((a, r) => a + r[2], 0);
 // Malaysia prices checked 26 Nov 2026 (RIGEL Malaysia eStore rigel-estore.com, IKEA Malaysia), at RM3.17 = S$1.
@@ -54,13 +56,14 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 <p class="bath-total-line">All in Singapore would be about <b>${sgd(cmpTarget())}</b> + mirror cabinets ≈ S$800; buying the small fittings in JB saves about S$600.</p>
 </section>
 
-<details class="bath-card sec-fold" id="split"><summary><h2>Buy where: Singapore or JB</h2><small>checked 26 Nov</small></summary>
+<details class="bath-card sec-fold" id="split"><summary><h2>Bought and still to buy</h2><small>updated 6 Dec</small></summary>
+<p><b>Bought 6 Dec at Heritage (invoice SO58096): S$4,340 with GST, paid in full on delivery.</b> Shopee toilet order cancelled.</p>
 <p class="muted"><b>K's plan (26 Nov):</b> buy the toilets, shower sets, bidet sprays and basin mixers in Singapore (all need PUB WELS), and the vanity/basin, mirror cabinets, towel bars, roll holders and hooks from a real brand in Johor Bahru. Checked 26 Nov: the same RIGEL items are <b>not</b> cheaper in Malaysia, but a Malaysian brand (Sorento) and IKEA Malaysia are.</p>
 <div class="bath-cols">
-<div><h3>Singapore: connects to water</h3><p class="muted">Taps, toilets, showers and bidet sprays need PUB WELS approval; a bidet spray next to a toilet also needs a check valve (SS 636).</p>
+<div><h3>Bought at Heritage</h3><p class="muted">Taps, toilets, showers and bidet sprays need PUB WELS approval; a bidet spray next to a toilet also needs a check valve (SS 636).</p>
 <table class="bath-table"><tbody>${BATH_SG.map(row).join('')}<tr class="bath-total"><td>Total</td><td>${sgd(bathSum(BATH_SG))}</td></tr></tbody></table></div>
-<div><h3>Malaysia: no water connection</h3><p class="muted">Singapore value shown (RIGEL prices). A Sorento gunmetal set (towel bar + roll holder + hook) is about S$88 per bathroom against S$383 for RIGEL.</p>
-<table class="bath-table"><tbody>${BATH_MY.map(row).join('')}<tr class="bath-total"><td>Singapore value</td><td>${sgd(bathSum(BATH_MY))}</td></tr></tbody></table></div>
+<div><h3>Still to buy</h3><p class="muted">Estimates in S$. Bidet line needs a check valve (SS 636).</p>
+<table class="bath-table"><tbody>${BATH_MY.map(row).join('')}<tr class="bath-total"><td>Estimate</td><td>${sgd(bathSum(BATH_MY))}</td></tr></tbody></table></div>
 </div>
 <h3>Johor Bahru prices (checked 26 Nov)</h3>
 <p class="muted">RIGEL Malaysia eStore and IKEA Malaysia, at RM3.17 = S$1, before the 9% GST owed at the checkpoint.</p>
@@ -99,7 +102,7 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 <li><b>Shower:</b> mixer 105–110 cm common, about 100 cm master. Rain head at least 210 cm common, 195–200 cm master (check the ceiling on 3 Dec).</li>
 <li>Mirror centre about 155 cm common, 145 cm master. Towel bar about 115 cm. Roll holder about 65 cm high.</li></ul></details>
 <details><summary>Budget</summary>
-<p>Gunmetal at RIGEL eStore prices: <b>${sgd(cmpTarget())}</b> for both bathrooms, plus mirror cabinets about S$800, so S$5,100–5,900 if all bought in Singapore (chrome would be about S$1,000 less). The split plan keeps about ${sgd(bathSum(BATH_SG))} in Singapore. Heritage's 25 Nov quote: S$3,651 for its lines (fan not included); install fees on the note: toilet S$130, shower S$80, cabinet S$120 each (check what the I-Niche plumbing line C1 already covers).</p></details>
+<p>Gunmetal at RIGEL eStore prices: <b>${sgd(cmpTarget())}</b> for both bathrooms, plus mirror cabinets about S$800, so S$5,100–5,900 if all bought in Singapore (chrome would be about S$1,000 less). Bought at Heritage: ${sgd(bathSum(BATH_SG))}, about S$170 below RIGEL eStore gunmetal prices. Heritage's 25 Nov quote: S$3,651 for its lines (fan not included); install fees on the note: toilet S$130, shower S$80, cabinet S$120 each (check what the I-Niche plumbing line C1 already covers).</p></details>
 <details><summary>What Singapore owners regret</summary>
 <ul><li><b>No waterproofing needed</b>: the half-height wall (F4) is built on top of the existing tiled floor, which is not touched (K, 2 Dec). Ask for silicone where the wall meets the floor and in the niche corners.</li>
 <li><b>Glass screens</b> need wiping after every shower: squeegee in each bathroom; ask about a nano coating.</li>

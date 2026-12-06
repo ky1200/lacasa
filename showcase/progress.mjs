@@ -35,7 +35,7 @@ export const STAGES = [
  {id: 'bath', n: 'Bathrooms', steps: [
   {t: 'See and price fittings at RIGEL, COURTS and Heritage (25 Nov; gunmetal chosen)', done: true},
   {t: 'Heritage written quote: showers, basin mixers, bidet sprays', date: '2026-12-04', todo: 'bath-quote'},
-  {t: 'Buy the sanitary fittings', date: '2026-12-05', todo: 'sanitary'},
+  {t: 'Sanitary fittings bought at Heritage (6 Dec, S$4,340, pay on delivery)', date: '2026-12-06', todo: 'sanitary'},
   {t: 'Buy switches and sockets', date: '2026-12-05', todo: 'switches'}]},
  {id: 'furniture', n: 'Furniture', steps: [
   {t: 'Dunlopillo beds ordered (deposit paid)', done: true},

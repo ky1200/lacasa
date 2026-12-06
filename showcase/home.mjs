@@ -81,7 +81,7 @@ export function homePage(v = {}, today = sgToday(), {isOwner = false, audit = fa
  ${tile('pay', sgd(left), `left to pay${nextPay ? ` · next ${h(money(nextPay))} ${h(dayLabel(nextPay.date))}` : ''}`)}
  ${tile('buy', sgd(t.left), `left to buy (${t.leftN} items) · ${t.boughtN} bought`)}
  ${tile('progress', `${prog.done} of ${prog.total}`, 'steps done', `<span class="hq-bar" aria-hidden="true"><i style="width:${prog.pct}%"></i></span>`)}
- ${tile('bath', 'Gunmetal', 'RIGEL toilets after measuring; showers + taps from Heritage')}
+ ${tile('bath', 'Bought', 'RIGEL toilets, showers, taps, vanities from Heritage (6 Dec)')}
  ${tile('docs', `${DOCS.reduce((n, g) => n + g.items.length, 0)} files`, 'Receipts, orders, quotes, renovation rules')}
  ${tile('research', `${RESEARCH.length} topics`, 'Options compared, picks first')}
  ${tile('look', '', 'Colours, floor, sofa, curtains', palette(v))}

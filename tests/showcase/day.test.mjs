@@ -55,7 +55,7 @@ test('bathrooms page: split plan, price check, guide, neutral wording', async ()
  assert.match(html, /id="price-check"/);
  assert.match(html, /id="bathroom-guide"/);
  assert.match(html, /id="split"/);
- assert.equal(bathSum(BATH_SG), 2961);
+ assert.equal(bathSum(BATH_SG), 4340);
  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
  assert.doesNotMatch(text, /\byou\b|\byour\b|perfect|amazing/i);
  assert.doesNotMatch(bathroomsPage({}, true), /Add a shop price/);
