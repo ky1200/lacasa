@@ -17,7 +17,7 @@ export const PAY_SEED = [
  {id: 's4', date: '', status: 'due', to: 'V Haus Living (JB), order 03460', what: 'Balance before delivery (ask if per delivery)', amt: 10388.62, cur: 'MYR', by: '', how: '', back: false, note: 'Order updated 27 Nov to RM14,843.62 (extra armrest).'},
  {id: 's7', date: '2026-11-27', status: 'paid', to: 'V Haus Living (JB), order 03460', what: 'Deposit for the extra free-standing armrest (RM300 + GST added; order now RM14,843.62)', amt: 100, cur: 'MYR', by: '', how: 'Bank transfer', back: false, note: 'Public Bank transfer 27 Nov 11:17am, ref 335558. Receipt in Drive (3 Furniture orders).'},
  {id: 's5', date: '2026-11-25', status: 'paid', to: 'La Casa management (MCST)', what: 'Renovation deposit, cash at the office', amt: 1000, cur: 'SGD', by: '', how: 'Cash', back: true, note: 'Official receipt S/N 9071. Covers works 3 to 31 Dec 2026. Refunded after the works pass inspection.'},
- {id: 's6', date: '2026-12-06', status: 'paid', to: 'I-Niche Design', what: 'Payment to John towards the quote (S$20,487, 4 Dec)', amt: 10000, cur: 'SGD', by: '', how: 'Bank transfer', back: false, note: 'Paid 6 Dec by bank transfer. Balance S$10,487.'},
+ {id: 's6', date: '2026-12-06', status: 'paid', to: 'I-Niche Design', what: 'Payment to John towards the final price S$20,000 (quote S$20,487 less S$487)', amt: 10000, cur: 'SGD', by: '', how: 'Bank transfer', back: false, note: 'Paid 6 Dec by bank transfer. Balance S$10,000.'},
  {id: 'd1', date: '2026-12-02', status: 'paid', to: 'Dreame Singapore (X50 Ultra robot)', what: 'Dreame X50 Ultra + water kit with installation, paid in full', amt: 1224, cur: 'SGD', by: '', how: '', back: false, note: 'S$1,289 less Black Friday code S$65. Dock installed in the yard after the final clean.'},
  {id: 'st1', date: '2026-12-02', status: 'paid', part: '1/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 1 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: 'Total S$1,084 in 4 monthly payments. Install after painting.'},
  {id: 'st2', date: '2027-01-02', status: 'due', part: '2/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 2 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: 'Date to check in the Grab app.'},
@@ -37,7 +37,7 @@ export const PAY_SEED = [
  {id: "ah12", date: "2027-11-02", status: "due", part: "12/12", to: "Friend's OCBC card (Audio House TV, washer, fridge)", what: "Repayment 12 of 12", amt: 412.41, cur: "SGD", by: "", how: "", back: false, note: ""},
 ];
 // Known order totals, where the list only holds part of the money (e.g. the contractor's 10% before signing).
-export const ORDER_TOTALS = [{to: 'I-Niche Design', total: 20487, cur: 'SGD', note: 'Quote S$20,487 (4 Dec); S$10,000 paid 6 Dec'}];
+export const ORDER_TOTALS = [{to: 'I-Niche Design', total: 20000, cur: 'SGD', note: 'Final S$20,000 (quote S$20,487, S$487 discount); S$10,000 paid 6 Dec'}];
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const str = (x, n) => typeof x === 'string' && x.length <= n;

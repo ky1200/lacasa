@@ -40,12 +40,14 @@ export const LOOK = {
     {name: 'Wrap in warm white', short: 'White wrap', note: 'Brightest and most modern; extra cost per door and frame.', sw: ['#efe9de', '#e2d6c6']},
     {name: 'Wrap in light oak', short: 'Oak wrap', note: 'Softer wood look; matches light oak vinyl; extra cost.', sw: ['#d4b48a', '#e2d6c6']},
    ]},
-  {id: 'walls', title: 'Wall paint (living and dining)', room: 'Living room', rec: 0, why: 'Apple White is a warm off-white that Nippon itself suggests for rooms with wood furniture: it picks up the walnut without looking yellow.',
+  {id: 'walls', title: 'Wall paint: chosen 6 Dec', room: 'Living room', rec: 3, why: 'Chosen 6 Dec (Nippon Odourless All-in-1): living, dining, kitchen and corridor Hush White NP OW 1003P; KY Tranquil Moment NP OW 2274P; KX Ash White NP OW 1082P; KS Bonito Flakes NP N 3208P. Ceiling: Odourless Anti-Mould Ceiling White.',
    note: 'Nippon Paint names. I-Niche paints (F1). Ask for a sample pot or look at the fan deck on the wall in daylight and at night: the cove lights make whites look warmer.',
    options: [
     {name: 'Nippon Apple White (1140)', note: 'Warm off-white. Best with wood furniture.', sw: ['#f1ead9']},
     {name: 'Nippon Sail White', note: 'Soft, popular white; slightly warm under warm lights.', sw: ['#f2efe6']},
     {name: 'Nippon Foamy Cream (NP OW 2226 P)', note: 'Creamier and cosier; close to the inspiration picture.', sw: ['#f1e6cf']},
+    {name: 'Nippon Hush White NP OW 1003P (chosen: living, dining, kitchen)', note: 'Warm off-white.', sw: ['#eee8dc']},
+    {name: 'Bedrooms: Tranquil Moment (KY), Ash White (KX), Bonito Flakes (KS)', note: 'Chosen 6 Dec.', sw: ['#e6e8e5', '#e3e1d7', '#ede9dc']},
    ]},
   {id: 'curtains', title: 'Living room curtains', room: 'Living room', rec: 0, why: 'Same as the inspiration picture: white sheers for daytime light and privacy, a warm oatmeal day curtain that ties the cream floor to the sofa.',
    options: [

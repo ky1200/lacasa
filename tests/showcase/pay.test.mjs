@@ -33,7 +33,7 @@ test('payments: orders, instalments and next to pay (2 Dec)', () => {
  assert.deepEqual(st.inst, {n: 4, paid: 1, each: 271});
  assert.equal(st.total, 1084); assert.equal(st.left, 813);
  const ini = o.find(x => x.to === 'I-Niche Design');
- assert.equal(ini.total, 20487);
+ assert.equal(ini.total, 20000);
  assert.equal(o.find(x => x.to.startsWith('Dreame')).left, 0);
  const html = payPage({}, false, '2026-12-02');
  assert.match(html, /1 of 4 paid/);

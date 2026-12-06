@@ -68,13 +68,13 @@ export const VINYL = [
  {id: 'pastel-grey', n: 'Pastel Grey', r: 'Waterproof', c: ['#c2c2c2', '#bfbfbf', '#c6c6c6'], note: 'Plain light grey. Waterproof range.'},
  {id: 'dove-grey', n: 'Dove Grey', r: 'Waterproof', c: ['#7f8085', '#77787d', '#88898e'], note: 'Mid blue-grey. Waterproof range.'},
 ];
-// Nippon Paint whites from the mood board (screen colours are approximate).
+// Nippon Paint colours chosen 6 Dec (screen colours are approximate, hex from paintdb).
 const PAINT = [
- {n: 'Light warm greige (suggested)', c: '#e8e2d8', note: 'Suggested with the grey H852 vinyl: a soft white with a little grey-beige. Ties the grey floor to the red-brown doors and the cream living tiles. Ceiling white.'},
- {n: 'Greige + sage bed wall (idea)', c: '#dcdfd2', note: 'Idea for one wall behind a bed: a pale grey-green. Shown here on all walls; use only on one wall.'},
- {n: 'Nippon Apple White (1140)', c: '#f1ead9', note: 'Warm off-white. Mood board pick: best with walnut and oak.'},
- {n: 'Nippon Sail White', c: '#f2efe6', note: 'Soft, popular white; turns slightly warm at night.'},
- {n: 'Nippon Foamy Cream', c: '#f1e6cf', note: 'Creamier and cosier; close to the inspiration picture.'},
+ {n: 'Chosen: Hush White NP OW 1003P (living, dining, kitchen, corridor)', c: '#eee8dc', note: 'Chosen 6 Dec (Nippon Odourless All-in-1). Living, dining, kitchen, corridor and yard. Bedrooms: KY Tranquil Moment, KX Ash White, KS Bonito Flakes (pick them below to see each on all walls). Ceiling: Odourless Anti-Mould Ceiling White.'},
+ {n: 'KY room: Tranquil Moment NP OW 2274P', c: '#e6e8e5', note: 'Chosen 6 Dec for KY (bedroom 3): a soft neutral white with a slight cool tint. Shown here on all walls.'},
+ {n: 'KX room: Ash White NP OW 1082P', c: '#e3e1d7', note: 'Chosen 6 Dec for KX (main bedroom): a light warm grey-white. Shown here on all walls.'},
+ {n: 'KS room: Bonito Flakes NP N 3208P', c: '#ede9dc', note: 'Chosen 6 Dec for KS (bedroom 2): a light warm beige. Shown here on all walls.'},
+ {n: 'Light warm greige (earlier idea)', c: '#e8e2d8', note: 'Earlier suggestion, before the colours were chosen.'},
  {n: 'Plain bright white', c: '#f7f7f5', note: 'For comparison: the usual rental white. Cooler and flatter.'},
 ];
 // Light scenes. Colour of each white is a softened blackbody colour.
@@ -712,7 +712,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
  // Walls with window and door openings, dark skirting along the bottom
  const walls = new T.Group();
  scene.add(walls);
- let paintPick = Math.min(PAINT.length - 1, +store.get('paint2', 0) || 0);
+ let paintPick = Math.min(PAINT.length - 1, +store.get('paint3', 0) || 0);
  const wallMat = new T.MeshStandardMaterial({color: PAINT[paintPick].c, roughness: 0.92});
  const glassMat = mat(C.glass, {opacity: 0.16, rough: 0.02}), fluted = mat('#dfe9e6', {opacity: 0.7, rough: 0.5}), frameMat = mat('#2b2b2b', {metal: 0.3, rough: 0.45}), sillMat = mat('#e9e4da', {rough: 0.4}), skirt = mat(C.skirting, {rough: 0.5});
  const segBox = (horiz, fixed, from, to, yb, yt, material, th, shadow = true) => {
@@ -1005,7 +1005,7 @@ ${groups.map(gname => `<h4>${gname}</h4><div class="p3d-sws">${VINYL.map((v, i) 
   wallMat.color.set(PAINT[i].c);
   $$('[data-paint]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.paint === i)));
   $('[data-paint-note]').textContent = PAINT[i].note;
-  store.set('paint2', i);
+  store.set('paint3', i);
   tagLine();
   draw();
  };
