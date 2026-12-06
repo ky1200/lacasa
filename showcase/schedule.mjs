@@ -73,7 +73,8 @@ export const SCH_SEED = [
  {id: 'c5', who: 'shops', kind: 'delivery', date: '', end: '', t: 'Audio House delivery: TV, washer, fridge (bought 2 Dec)', note: 'After the cleaning on 18 Dec. Fix the dates with Audio House (WhatsApp 8533 5761); late date changes cost a fee. TV installed by LG after the TV wall. Keep boxes 7 days.'},
  {id: 'c6', who: 'shops', kind: 'work', date: '', end: '', t: 'Dreame X50 Ultra robot: install the dock in the yard (bought 2 Dec)', note: 'Book by scanning the QR code (box or manual). After the Be Mitey clean on 22 Dec (book 23 Dec or later). After the final clean (from 19 Dec). Needs the yard water inlet + drain.'},
  {id: 'c8', who: 'shops', kind: 'work', date: '2026-12-22', end: '', time: '3pm', t: 'Post-renovation cleaning (Be Mitey Clean, S$416.93, confirmed)', note: 'K, 6 Dec: confirmed Tue 22 Dec 3pm (moved from 19 Dec). 980 sq ft; S$425 less 10% = S$382.50 + GST. Same day as the beds (morning); someone on site to let them in and check the work before paying.'},
- {id: 'c7', who: 'shops', kind: 'work', date: '2026-12-31', end: '', t: 'Steigen Halo Mini: install the drying rack', note: 'Booked 31 Dec. Ask Steigen for an earlier slot (painting ends about 12 Dec) and where it goes so the storeroom door can still open.'},
+ {id: 'c7s', who: 'shops', kind: 'meet', date: '2026-12-20', end: '', t: 'Steigen site check at La Casa', note: 'K, 6 Dec: Steigen comes to check the yard ceiling on Sun 20 Dec. Show them the spot; ask how and where it is fixed so the storeroom door and window can open, and the hanging height.'},
+ {id: 'c7', who: 'shops', kind: 'work', date: '2026-12-31', end: '', t: 'Steigen Halo Mini: install the drying rack (earliest slot)', note: 'K, 6 Dec: 31 Dec is still the earliest install date (asked for earlier). Site check on 20 Dec first.'},
 ];
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

@@ -279,7 +279,7 @@ export const BUY = {
   {id: 'steigen', name: 'Steigen Halo Mini drying rack (Steigen)', what: 'Halo Mini, installed', total: 1084, cur: 'SGD', href: '#it-kitchen-steigen-solar-mini-drying',
    paid: [{date: '2026-12-02', amount: 271, t: 'GrabPayLater 1 of 4'}],
    due: [{date: '2027-01-02', amount: 271, t: 'GrabPayLater 2 of 4'}, {date: '2027-02-02', amount: 271, t: 'GrabPayLater 3 of 4'}, {date: '2027-03-02', amount: 271, t: 'GrabPayLater 4 of 4'}],
-   steps: [{date: null, est: true, label: 'After painting', s: 'Installed', t: 'Book the Steigen install after painting (from about 13 Dec)'}]},
+   steps: [{date: '2026-12-20', label: 'Sun 20 Dec', s: 'Site check', t: 'Steigen checks the yard ceiling on site'}, {date: '2026-12-31', label: 'Thu 31 Dec', s: 'Installed', t: 'Install (earliest slot Steigen has)'}]},
   {id: 'audiohouse', name: 'Audio House: TV, washer, fridge', what: 'LG 75QNED86BSA (S$2,939) + Panasonic NA-24VDW1BSG washer + NR-BX471HWKS fridge (S$2,010). Paid in full by a friend\'s OCBC card on 12 months 0 per cent; the family repays the friend S$412.49 then S$412.41 a month', total: 4949, cur: 'SGD', href: '#it-living-lg-oled-evo-c6',
    paid: [{date: '2026-12-02', amount: 412.49, t: 'Repay friend 1 of 12'}],
    due: [{date: '2027-01-02', amount: 412.41, t: 'Repay friend 2 of 12'}, {date: '2027-02-02', amount: 412.41, t: 'Repay friend 3 of 12'}, {date: '2027-03-02', amount: 412.41, t: 'Repay friend 4 of 12'}, {date: '2027-04-02', amount: 412.41, t: 'Repay friend 5 of 12'}, {date: '2027-05-02', amount: 412.41, t: 'Repay friend 6 of 12'}, {date: '2027-06-02', amount: 412.41, t: 'Repay friend 7 of 12'}, {date: '2027-07-02', amount: 412.41, t: 'Repay friend 8 of 12'}, {date: '2027-08-02', amount: 412.41, t: 'Repay friend 9 of 12'}, {date: '2027-09-02', amount: 412.41, t: 'Repay friend 10 of 12'}, {date: '2027-10-02', amount: 412.41, t: 'Repay friend 11 of 12'}, {date: '2027-11-02', amount: 412.41, t: 'Repay friend 12 of 12'}],
@@ -410,7 +410,7 @@ export const CHECK=[
   {id:'c-f-sanitary',t:'Choose and buy the bathroom fittings',n:'Shower sets, toilet bowls, basins + cabinets, mirror cabinets, bidet sprays, towel bars, roll holders. Must be on site by 11–12 Dec (fitted 15 Dec). Where to buy: "Shopping by shop" below.'},
   {id:'c-f-mgmt',t:'Management: send the email + KX fills in the new-owner forms',n:'Door: fire-rated? Can it be drilled for the Aqara U400? Aircon: is a permit needed to replace the units? Office Mon–Fri 9–6, Sat 9–1, info@la-casa.com.sg, 6469 7405.'},
   {id:'c-f-dreame',t:'Dreame: book the install (scan the QR code)',n:'After the Be Mitey clean on Tue 22 Dec 3pm, so from 23 Dec.'},
-  {id:'c-f-steigen',t:'Steigen: ask for an install date earlier than 31 Dec',n:'Painting ends about 12 Dec, so any day after. Ask how and where it is fixed, so the storeroom door can open without hitting it.'},
+  {id:'c-f-steigen',t:'Steigen: site check Sun 20 Dec, install 31 Dec (earliest)',n:'K, 6 Dec: asked for earlier, 31 Dec is still the earliest. At the 20 Dec check ask how and where it is fixed, so the storeroom door can open without hitting it.'},
  ]},
  {id:'second',time:'Later',title:'Later (before 18 Dec)',items:[
   {id:'c-s-elec',t:'Wait for the electrician\'s quote and his list of what to buy',n:'Switches, plates, lights. Ask the price per point.'},
