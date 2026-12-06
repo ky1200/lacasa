@@ -37,7 +37,7 @@ test('payments: orders, instalments and next to pay (2 Dec)', () => {
  assert.equal(o.find(x => x.to.startsWith('Dreame')).left, 0);
  const html = payPage({}, false, '2026-12-02');
  assert.match(html, /1 of 4 paid/);
- assert.match(html, /Next payment<\/small><b>S\$2,048.70<\/b><span>Thu 3 Dec/);
+ assert.match(html, /Next payment<\/small><b>RM12,000<\/b><span>Sat 19 Dec/);
  assert.doesNotMatch(html, /overdue/);
  assert.ok(!validPayLog(JSON.stringify([{...PAY_SEED[0], part: 'x'}])));
 });

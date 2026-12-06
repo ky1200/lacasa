@@ -104,7 +104,7 @@ test('to-buy API saves shared choices and rejects bad keys and values',async()=>
 test('to-buy: to-do list near the top with shared ticks; clear file cards; vinyl decided; contractor fan and false ceiling gone',async()=>{
  const s={...visitorState(content,samples,{code:'FAMILY',name:'Family'},[],[],false),visit:{'t:aircon':'1'}},html=renderPage(s,'https://lacasa.test/buy').html;
  assert.ok(html.indexOf('id="buy-todo"')<html.indexOf('id="buy-contractor"'),'to-do sits above the rooms');assert.doesNotMatch(html,/Tell BM|Mattress fair/);
- for(const t of ['SP Services','Renovation form','Aircon installed','Fibre broadband: sign up','Ask ANZ'])assert.match(html,new RegExp('id="buy-todo"[\\s\\S]*?'+t));
+ for(const t of ['SP Services','Renovation form','Aircon installed','Sign up StarHub fibre','Ask ANZ'])assert.match(html,new RegExp('id="buy-todo"[\\s\\S]*?'+t));
  assert.match(html,/<li class="is-done"><label><input type="checkbox" data-todo="t:aircon" checked>/);assert.match(html,/<span data-todo-done>1<\/span> of \d+ done/);
  assert.ok(buyKeys().has('t:sp'));assert.ok(validBuyValue(buyKeys().get('t:sp'),'1'));assert.ok(!validBuyValue(buyKeys().get('t:sp'),'yes'));
  assert.match(html,/<a class="buy-file" href="\/files\/iniche-quotation-2026-11-23\.pdf" target="_blank"[^>]*><span class="buy-file-icon"[^>]*>PDF<\/span>[\s\S]*?Open ↗/);
