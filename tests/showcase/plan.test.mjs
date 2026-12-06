@@ -171,7 +171,7 @@ test('floor plan: free angles for the recliner and corner fan; toilets and basin
  assert.equal(planState({'p:i:living-recliner':'10700,5450,37,0,1'}).items.find(i=>i.id==='living-recliner').r,37);
  for(const id of ['common-toilet','common-vanity','master-toilet','master-basin']){const i=it(id);assert.ok(i&&/bath/.test(i.room)&&i.sizes.length>=4,id);}
  assert.ok(it('common-toilet').buy.includes('common-bath-rigel-gallant-one-piece')&&it('common-vanity').buy.includes('common-bath-basin-cabinet-304-stainless'));
- assert.equal(it('common-vanity').sizes[0].w,700);assert.equal(it('common-vanity').sizes[0].d,500);
+ assert.equal(it('common-vanity').sizes[0].w,600);assert.equal(it('common-vanity').sizes[0].d,450);assert.equal(it('master-basin').sizes[0].w,700);
  assert.match(it('common-toilet').note,/estimate/);
 });
 

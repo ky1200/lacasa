@@ -45,7 +45,7 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 
 <section class="bath-plan" aria-labelledby="bath-plan-h"><h2 id="bath-plan-h">The plan (2 Dec)</h2>
 <ol class="bath-steps">
-<li><b>Toilets</b><span>RIGEL one-piece (Gallant) from the RIGEL Shopee or eStore. Setting-out (John, 4 Dec): common about 100 mm, master about 240 mm, both S-trap; Gallant takes 75–250 mm.</span></li>
+<li><b>Toilets</b><span>RIGEL R-WO9030F one-piece rimless, bought at Heritage 6 Dec (common one with a manual bidet seat). Setting-out (John, 4 Dec): common about 100 mm, master about 240 mm, both S-trap; Gallant takes 75–250 mm.</span></li>
 <li><b>Showers + basin taps</b><span>Gunmetal shower sets and basin mixers from Heritage Bathroom Gallery, in one written quote.</span></li>
 <li><b>Bidet sprays</b><span>Bought in Singapore: they need PUB WELS and a check valve.</span></li>
 <li><b>Small fittings</b><span>Towel bars, roll holders and hooks from JB (Sorento): compare the gunmetal shade first.</span></li>

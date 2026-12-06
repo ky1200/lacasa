@@ -99,7 +99,7 @@ export const PLAN = {
    {n: 'Wall-hung bowl + concealed cistern R-WH9030BP (S$885): bowl about 52 × 36 cm, frame needs a boxed-out wall', w: 360, d: 520},
   ], buy: ['common-bath-rigel-gallant-one-piece'], research: 'bathroom', note: 'Same spot as now (floor outlet stays). Keep at least 60 cm clear in front (dashed) and about 20 cm from the bowl to each side wall. Setting-out (wall to outlet centre): about 100 mm (John, 4 Dec). Bowl size is an estimate.'},
   {id: 'common-vanity', name: 'Common bathroom vanity', room: 'common-bath', rim: 890, kind: 'basin', x: 6450, y: 7745, r: 180, sizes: [
-   {n: 'RIGEL R-BC7437, 70 cm, 2 drawers (pick, S$760): 70 × 50 cm', w: 700, d: 500},
+   {n: 'RIGEL R-BC1260 dark brown + LV2613 basin, 60 cm (bought 6 Dec, Heritage S$488): 60 × 45 cm', w: 600, d: 450},
    {n: 'RIGEL R-BC0201, 70 cm, 2 drawers (S$620): 70 × 45 cm', w: 700, d: 450},
    {n: 'RIGEL R-BC1260, 60 cm, 1 drawer (S$500): 60 × 45 cm', w: 600, d: 450},
    {n: 'RIGEL R-BC1407, 60 cm (S$560): 60 × 45 cm', w: 600, d: 450},
@@ -113,7 +113,7 @@ export const PLAN = {
    {n: 'Wall-hung bowl + concealed cistern R-WH9030BP (S$885): bowl about 52 × 36 cm, frame needs a boxed-out wall', w: 360, d: 520},
   ], buy: ['master-bath-rigel-gallant-one-piece'], research: 'bathroom', note: 'Same spot as now. The door swings in near the basin, so a shorter toilet leaves more room. Keep 60 cm clear in front (dashed). Setting-out: about 240 mm (John, 4 Dec). Bowl size is an estimate.'},
   {id: 'master-basin', name: 'Master bathroom vanity', room: 'master-bath', rim: 800, kind: 'basin', x: 806, y: 3574, r: 270, sizes: [
-   {n: 'RIGEL R-BC1260, 60 cm, dark brown (pick, S$500): 60 × 45 cm', w: 600, d: 450},
+   {n: 'RIGEL R-BC7437 dark brown + LV7035 basin, 70 cm (bought 6 Dec, Heritage S$718): 70 × 50 cm, check the door swing', w: 700, d: 500},
    {n: 'RIGEL R-BC1407, 60 cm (S$560): 59 × 44.5 cm', w: 590, d: 445},
    {n: 'RIGEL R-BC0201, 60 cm, 2 drawers (S$620): 59 × 44.5 cm', w: 590, d: 445},
    {n: 'RIGEL R-BC7437, 70 cm (S$760): 70 × 50 cm, check the door swing', w: 700, d: 500},

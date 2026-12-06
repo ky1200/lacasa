@@ -3,9 +3,13 @@
 export const IMG = {
  "common-bath-rigel-gallant-one-piece#0": {"src": "/images/buy/rigel-rimless-strap-bidet-shopee.webp"},
  "master-bath-rigel-gallant-one-piece#0": {"src": "/images/buy/rigel-rimless-strap-shopee.webp"},
- "common-bath-basin-cabinet-304-stainless#0": {"src": "/images/buy/biene-60wd-vanity-k-photo.webp"},
+ "common-bath-basin-cabinet-304-stainless#0": {"src": "/images/buy/rigel-bc1260.webp"},
  "common-bath-basin-cabinet-304-stainless#1": {"src": "/images/buy/biene-60wd-vanity.webp"},
- "common-bath-basin-cabinet-304-stainless#2": {"ex": true, "src": "/images/buy/rigel-bc1260.webp"},
+ "master-bath-vanity#0": {"src": "/images/buy/rigel-bc7437-dbr-showroom.webp"},
+ "common-bath-basin-mixer-tap#0": {"src": "/images/buy/rigel-mxb8614-gun-showroom.webp"},
+ "master-bath-basin-mixer-tap#0": {"src": "/images/buy/rigel-mxb8614-gun-showroom.webp"},
+ "common-bath-rigel-3-in-1#0": {"src": "/images/buy/rigel-tsme2031-gunmetal.webp"},
+ "master-shower#0": {"src": "/images/buy/rigel-tsme2031-gun-showroom.webp"},
  "living-big-fan#0": {"src": "/images/buy/living-big-fan-7-blade-k-photo.webp"},
  "living-big-fan#1": {"ex": true, "src": "/images/buy/kdk-e48gp-ceiling-fan.webp"},
  "living-curtains#0": {"src": "/images/buy/curtain-swatches-plus-beauty.webp"},
@@ -18,8 +22,6 @@ export const IMG = {
  "common-bidet-valve#0": {"ex": true, "src": "/images/buy/two-way-angle-valve-drawing.webp"},
  "master-bidet#0": {"ex": true, "src": "/images/buy/sorento-srt62-gm-bidet.webp"},
  "common-bath-ceiling-light-wet-area#0": {"src": "/images/buy/youkain-yj-668h-light-wood.webp"},
- "master-bath-vanity#0": {"ex": true, "src": "/images/buy/rigel-bc7437-heritage.webp"},
- "master-shower#0": {"src": "/images/buy/rigel-tsme2031-gunmetal.webp"},
  "bath-accessories#0": {"ex": true, "src": "/images/buy/rigel-tb6908.webp"},
  "ky-kdk-f40gp-100-cm#0": {"src": "/images/buy/kdk-f40gp-100-cm-wi-fi-dc-ceiling-fan-with-led-light-ee007e.webp"},
  "entrance-u400#0": {"src": "/images/buy/aqara-u400-with-installation-24-month-onsite-warranty-999186.webp"},
@@ -28,42 +30,6 @@ export const IMG = {
  "aircon-daikin-ismile-system-3#0": {"src": "/images/buy/daikin-ismile-eco-system-3-3-9-000-btu-5-ticks-3edca9.webp"},
  "aircon-daikin-ismile-system-3#1": {"src": "/images/buy/mitsubishi-starmex-system-3-3-9-000-btu-5-ticks-installed-wi-9a5998.webp"},
  "aircon-daikin-ismile-system-3#2": {"src": "/images/buy/daikin-ismile-eco-system-3-3-9-000-btu-5-ticks-3edca9.webp"},
- "common-bath-basin-mixer-tap#4": {
-  "src": "/images/buy/grohe-eurosmart-23922003.webp"
- },
- "master-bath-basin-mixer-tap#2": {
-  "src": "/images/buy/grohe-eurosmart-23922003.webp"
- },
- "common-bath-rigel-3-in-1#5": {
-  "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
- },
- "common-bath-basin-mixer-tap#0": {
-  "src": "/images/buy/rigel-mxb721101-gun-showroom.webp"
- },
- "common-bath-basin-mixer-tap#1": {
-  "src": "/images/buy/rigel-mxb2003.webp"
- },
- "common-bath-basin-mixer-tap#2": {
-  "src": "/images/buy/grohe-bauedge-32858000.webp"
- },
- "common-bath-basin-mixer-tap#3": {
-  "src": "/images/buy/hansgrohe-rebris-s-110.webp"
- },
- "common-bath-rigel-3-in-1#0": {"ex": true, "src": "/images/buy/rigel-tsme2031-gunmetal.webp"},
- "common-bath-rigel-3-in-1#1": {
-  "ex": true,
-  "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
- },
- "common-bath-rigel-3-in-1#2": {
-  "ex": true,
-  "src": "/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp"
- },
- "common-bath-rigel-3-in-1#3": {
-  "src": "/images/buy/rigel-quatre.webp"
- },
- "common-bath-rigel-3-in-1#4": {
-  "src": "/images/buy/grohe-tempesta-250-thermostat.webp"
- },
  "common-mirror#0": {
   "src": "/images/buy/ikea-enhet-mirror-cabinet-2-doors-60-17-75-cm-no-light-no-po-96a5ae.webp"
  },
@@ -282,12 +248,6 @@ export const IMG = {
  },
  "living-philips-meson-5-13w#1": {
   "src": "/images/buy/philips-eridani-sceneswitch-downlight.webp"
- },
- "master-bath-basin-mixer-tap#0": {
-  "src": "/images/buy/rigel-mxb721101-gun-showroom.webp"
- },
- "master-bath-basin-mixer-tap#1": {
-  "src": "/images/buy/rigel-mxb2003.webp"
  },
  "master-mirror#0": {
   "src": "/images/buy/ikea-enhet-mirror-cabinet-2-doors-60-17-75-cm-no-light-no-po-96a5ae.webp"
