@@ -39,6 +39,7 @@ export const SCH_SEED = [
  {id: 'a8', who: 'iniche', kind: 'work', date: '2026-12-07', end: '2026-12-08', t: 'False ceiling / partition wall', note: ''},
  {id: 'a9', who: 'iniche', kind: 'measure', date: '2026-12-07', end: '', t: 'Measure veneer door', note: 'Our amendment list asks to remove E1: check with John.'},
  {id: 'a9w', who: 'iniche', kind: 'work', date: '2026-12-08', end: '', t: 'Electrician: wiring', note: 'K, 6 Dec. After this John sends the updated list of what to buy (switches, sockets, lights, etc).'},
+ {id: 'c-u400', who: 'shops', kind: 'work', date: '2026-12-09', end: '2026-12-10', t: 'Aqara U400 lock install (HomeSmart, slot to pick)', note: 'Slots offered: Wed 9 Dec 9am / 11am / 1pm / 3pm or Thu 10 Dec 9am / 11am. Pay S$577.61 by PayNow first. Someone on site; set up the lock in the Aqara app + Apple Home, test the keys and UWB unlock before they leave.'},
  {id: 'a10', who: 'iniche', kind: 'work', date: '2026-12-08', end: '2026-12-09', t: 'Replace window film', note: ''},
  {id: 'a11', who: 'iniche', kind: 'work', date: '2026-12-09', end: '2026-12-12', t: 'Painting', note: ''},
  {id: 'a12', who: 'iniche', kind: 'work', date: '2026-12-10', end: '', t: 'Polish master bathroom floor', note: ''},
