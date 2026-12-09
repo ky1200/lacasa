@@ -1,6 +1,12 @@
 // /pay: add, edit, mark paid and delete payments. The whole list is saved as one value (PUT /api/pay/log), then the page reloads.
 (() => {
 const root = document.querySelector('[data-pay-page]');
+// 10 Dec (K): breakdown rows open their itemised detail (works for everyone, also read-only).
+root?.querySelectorAll('[data-bd]').forEach(tr => {
+ const x = root.querySelector('#' + tr.dataset.bd), flip = () => {const open = x.hidden; x.hidden = !open; tr.setAttribute('aria-expanded', String(open)); tr.classList.toggle('is-open', open);};
+ tr.addEventListener('click', flip);
+ tr.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); flip();}});
+});
 if (!root || root.hasAttribute('data-ro')) return;
 const D = JSON.parse(root.querySelector('#pay-data').textContent), list = D.list.map(e => ({...e}));
 const form = root.querySelector('[data-pay-form]'), status = root.querySelector('[data-pay-status]'), err = root.querySelector('[data-pay-err]');

@@ -108,6 +108,23 @@ export function payBreakdown(orders, rate = BUY.rate) {
  return {groups: out, t: sum('t'), p: sum('p'), l: sum('l'), back: out.flatMap(g => g.rows).filter(r => r.back).reduce((a, r) => a + r.p, 0)};
 }
 
+// 10 Dec (K): tap a breakdown row to see what makes up the price. Items come from the to-buy list (shop match),
+// the I-Niche quote sections, and every payment line with its receipt note.
+export const PAY_ITEM_SHOPS = [[/Dunlopillo|ANZ/i, /ANZ|Dunlopillo/i], [/V Haus/i, /V Haus/i], [/Heritage Bathroom/i, /Heritage Bathroom/i], [/Heritage Lighting/i, /Heritage Lighting/i], [/HomeSmart/i, /HomeSmart/i], [/Dreame/i, /Dreame/i]];
+export function payItems(to, cur, rate = BUY.rate) {
+ const conv = (x, c) => c === cur ? x : c === 'MYR' ? x / rate : x * rate;
+ if (/I-Niche/i.test(to)) {
+  const q = BUY.rooms.flatMap(r => r.items ?? []).find(i => i.id === 'contractor-i-niche-renovation-quote');
+  const lines = (q?.parts ?? []).map(([code, t, amt, why]) => ({name: `${code}. ${t}`, sub: why ?? '', amt: conv(amt, q.cur)}));
+  if (lines.length && q) {const sum = lines.reduce((a, l) => a + l.amt, 0); if (Math.abs(q.price - sum) >= 1) lines.push({name: sum > q.price ? 'Discount' : 'Other', sub: q.model ?? '', amt: conv(q.price - sum, q.cur)});}
+  return lines;
+ }
+ const m = PAY_ITEM_SHOPS.find(([re]) => re.test(to));
+ if (!m) return [];
+ return BUY.rooms.flatMap(r => (r.items ?? []).map(i => ({...i, room: r.name ?? r.id}))).filter(i => m[1].test(i.shop ?? '') && i.ordered !== false && i.price)
+  .map(i => ({name: i.name, sub: `${i.room}${(i.qty ?? 1) > 1 ? ` · ${i.qty} × ${money(i.price, i.cur)}` : ''}`, amt: conv(i.price * (i.qty ?? 1), i.cur)}));
+}
+
 // Everything still to pay in S$, using known order totals (e.g. the full contractor quote).
 export function payLeft(orders, rate = BUY.rate) {return orders.reduce((a, o) => a + (o.cur === 'MYR' ? o.left / rate : o.left), 0);}
 
@@ -137,8 +154,13 @@ export function payPage(v = {}, ro = false, today = sgToday()) {
  const card = o => {const pct = o.total ? Math.min(100, Math.round(o.paid / o.total * 100)) : 0, done = o.left < 0.5 || !o.next;
   return `<li class="po2 is-${done ? 'done' : urg(o.next)}"><div class="po2-head"><b>${h(o.to)}</b><span class="po-left">${done ? 'Fully paid' : `${h(money(r0(o.left), o.cur))} left`}</span></div><span class="po-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="po-sub">${h(money(r0(o.paid), o.cur))} paid of ${h(money(r0(o.total), o.cur))}${o.inst ? ` · ${o.inst.paid} of ${o.inst.n} instalments paid` : ''}</span>${dots(o)}${o.note ? `<span class="po-sub">${h(o.note)}</span>` : ''}${done ? '' : nextBox(o)}<details class="po2-all"><summary>All payments (${o.rows.length})</summary><ul class="pay-list">${o.rows.slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1).map(e => row(e, false)).join('')}</ul></details></li>`;};
  const bd = payBreakdown(orders), sg = n => money(Math.round(n), 'SGD').replace('S$', '');
- const bdRow = r => `<tr><th scope="row">${h(r.to.replace(/ \(.*\)$/, ''))}${r.cur === 'MYR' ? `<small>${h(money(r0(r.total), 'MYR'))}</small>` : ''}${r.back ? '<small>refundable</small>' : ''}</th><td>${h(sg(r.t))}</td><td>${h(sg(r.p))}</td><td class="${r.l >= 0.5 ? 'is-left' : 'is-zero'}">${r.l >= 0.5 ? h(sg(r.l)) : '–'}</td></tr>`;
- const breakdown = `<section class="pay-block pay-bd"><h2>Breakdown <small>all orders in S$</small></h2><div class="pay-bd-wrap"><table class="pay-bd-t"><thead><tr><th scope="col">Item</th><th scope="col">Total</th><th scope="col">Paid</th><th scope="col">Left</th></tr></thead>${bd.groups.map(g => `<tbody><tr class="pay-bd-g"><th scope="rowgroup">${h(g.name)}</th><td>${h(sg(g.t))}</td><td>${h(sg(g.p))}</td><td>${h(sg(g.l))}</td></tr>${g.rows.map(bdRow).join('')}</tbody>`).join('')}<tfoot><tr><th scope="row">All orders</th><td>${h(sg(bd.t))}</td><td>${h(sg(bd.p))}</td><td>${h(sg(bd.l))}</td></tr></tfoot></table></div><p class="pay-bd-note">RM converted at ${BUY.rate} RM per S$. ${bd.back ? `Includes the S$${h(sg(bd.back))} renovation deposit, refunded after inspection, so the real cost is about S$${h(sg(bd.t - bd.back))}. ` : ''}MCST charges are maintenance + sinking fund, paid every 3 months (S$961.38 each); only Dec–Feb (paid) and Mar–May are listed. Monthly plans not in the totals: StarHub S$35.55 × 24 months (from 16 Dec); LG PuriCare RM35 a month for year 1, then RM70 a month for 6 years (RM5,460 over 7 years).</p></section>`;
+ const bdDetail = (r, k) => {const o = orders.find(x => x.to === r.to), items = payItems(r.to, r.cur), isum = items.reduce((a, l) => a + l.amt, 0);
+  if (items.length && Math.abs(r.total - isum) >= 1) items.push({name: 'Not itemised (difference to the order total)', sub: '', amt: r.total - isum});
+  const pays = (o?.rows ?? []).slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1);
+  return `<tr class="pay-bd-x" id="bd-${k}" hidden><td colspan="4">${items.length ? `<h4>What makes up ${h(money(r0(r.total), r.cur))}</h4><ul class="pay-bd-items">${items.map(l => `<li><span><b>${h(l.name)}</b>${l.sub ? `<small>${h(l.sub)}</small>` : ''}</span><em>${h(money(r0(l.amt), r.cur))}</em></li>`).join('')}<li class="pay-bd-sum"><span><b>Total</b></span><em>${h(money(r0(r.total), r.cur))}</em></li></ul>` : ''}<h4>Payments</h4><ul class="pay-bd-items">${pays.map(e => `<li><span><b>${h(e.what || e.to)}</b><small>${e.date ? h(dayLabel(e.date)) : 'Date to confirm'} · ${e.status === 'paid' ? 'Paid' : 'To pay'}${e.how ? ` · ${h(e.how)}` : ''}</small>${e.note ? `<small class="pay-bd-n">${h(e.note)}</small>` : ''}</span><em class="${e.status === 'paid' ? 'is-paid' : 'is-due'}">${h(money(e.amt, e.cur))}</em></li>`).join('')}</ul></td></tr>`;};
+ let bdK = 0;
+ const bdRow = r => {const k = bdK++; return `<tr class="pay-bd-r" data-bd="bd-${k}" tabindex="0" role="button" aria-expanded="false" aria-controls="bd-${k}"><th scope="row"><span class="pay-bd-chev" aria-hidden="true">›</span>${h(r.to.replace(/ \(.*\)$/, ''))}${r.cur === 'MYR' ? `<small>${h(money(r0(r.total), 'MYR'))}</small>` : ''}${r.back ? '<small>refundable</small>' : ''}</th><td>${h(sg(r.t))}</td><td>${h(sg(r.p))}</td><td class="${r.l >= 0.5 ? 'is-left' : 'is-zero'}">${r.l >= 0.5 ? h(sg(r.l)) : '–'}</td></tr>${bdDetail(r, k)}`;};
+ const breakdown = `<section class="pay-block pay-bd"><h2>Breakdown <small>all orders in S$ · tap a row for details</small></h2><div class="pay-bd-wrap"><table class="pay-bd-t"><thead><tr><th scope="col">Item</th><th scope="col">Total</th><th scope="col">Paid</th><th scope="col">Left</th></tr></thead>${bd.groups.map(g => `<tbody><tr class="pay-bd-g"><th scope="rowgroup">${h(g.name)}</th><td>${h(sg(g.t))}</td><td>${h(sg(g.p))}</td><td>${h(sg(g.l))}</td></tr>${g.rows.map(bdRow).join('')}</tbody>`).join('')}<tfoot><tr><th scope="row">All orders</th><td>${h(sg(bd.t))}</td><td>${h(sg(bd.p))}</td><td>${h(sg(bd.l))}</td></tr></tfoot></table></div><p class="pay-bd-note">RM converted at ${BUY.rate} RM per S$. ${bd.back ? `Includes the S$${h(sg(bd.back))} renovation deposit, refunded after inspection, so the real cost is about S$${h(sg(bd.t - bd.back))}. ` : ''}MCST charges are maintenance + sinking fund, paid every 3 months (S$961.38 each); only Dec–Feb (paid) and Mar–May are listed. Monthly plans not in the totals: StarHub S$35.55 × 24 months (from 16 Dec); LG PuriCare RM35 a month for year 1, then RM70 a month for 6 years (RM5,460 over 7 years).</p></section>`;
  // 9 Dec (K): fully paid orders show as open cards with a full green bar (not folded).
  const open = orders.filter(o => o.left >= 0.5 && o.next), closed = orders.filter(o => !(o.left >= 0.5 && o.next));
  return `<section class="pay-page" data-pay-page${ro ? ' data-ro' : ''}>
