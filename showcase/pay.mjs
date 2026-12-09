@@ -88,6 +88,26 @@ export function payOrders(list, rate = BUY.rate) {
  }).sort((a, b) => (a.left > 0 ? 0 : 1) - (b.left > 0 ? 0 : 1) || (a.next?.date || '9') .localeCompare(b.next?.date || '9'));
 }
 
+// 9 Dec (K): breakdown table: every order in S$ (RM converted), grouped, with group subtotals and a grand total.
+export const PAY_GROUPS = [
+ ['Renovation work', /I-Niche|Aircon|Window|Be Mitey/i],
+ ['Furniture', /Dunlopillo|V Haus/i],
+ ['Appliances', /Audio House|OCBC|Dreame|Steigen|City Energy|HomeSmart|\bLG\b/i],
+ ['Bathroom, lights, switches', /Heritage|Tampoi|Yako|Zhin Heng|Sorento|Lighting|Hardware/i],
+ ['Management (MCST)', /MCST|management/i],
+];
+export function payBreakdown(orders, rate = BUY.rate) {
+ const S = (x, c) => c === 'MYR' ? x / rate : x;
+ const groups = PAY_GROUPS.map(([name]) => ({name, rows: []})), other = {name: 'Other', rows: []};
+ for (const o of orders) {
+  const k = PAY_GROUPS.findIndex(([, re]) => re.test(o.to));
+  (k < 0 ? other : groups[k]).rows.push({to: o.to, cur: o.cur, total: o.total, t: S(o.total, o.cur), p: S(o.paid, o.cur), l: S(o.left, o.cur), back: o.back});
+ }
+ const out = [...groups, other].filter(g => g.rows.length).map(g => {g.rows.sort((a, b) => b.t - a.t); for (const f of ['t', 'p', 'l']) g[f] = g.rows.reduce((a, r) => a + r[f], 0); return g;});
+ const sum = f => out.reduce((a, g) => a + g[f], 0);
+ return {groups: out, t: sum('t'), p: sum('p'), l: sum('l'), back: out.flatMap(g => g.rows).filter(r => r.back).reduce((a, r) => a + r.p, 0)};
+}
+
 // Everything still to pay in S$, using known order totals (e.g. the full contractor quote).
 export function payLeft(orders, rate = BUY.rate) {return orders.reduce((a, o) => a + (o.cur === 'MYR' ? o.left / rate : o.left), 0);}
 
@@ -116,6 +136,9 @@ export function payPage(v = {}, ro = false, today = sgToday()) {
  const dots = o => o.inst ? `<span class="pi-dots" aria-label="${o.inst.paid} of ${o.inst.n} paid">${Array.from({length: o.inst.n}, (_, k) => `<i class="${k < o.inst.paid ? 'is-paid' : ''}"></i>`).join('')}</span>` : '';
  const card = o => {const pct = o.total ? Math.min(100, Math.round(o.paid / o.total * 100)) : 0, done = o.left < 0.5 || !o.next;
   return `<li class="po2 is-${done ? 'done' : urg(o.next)}"><div class="po2-head"><b>${h(o.to)}</b><span class="po-left">${done ? 'Fully paid' : `${h(money(r0(o.left), o.cur))} left`}</span></div><span class="po-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="po-sub">${h(money(r0(o.paid), o.cur))} paid of ${h(money(r0(o.total), o.cur))}${o.inst ? ` · ${o.inst.paid} of ${o.inst.n} instalments paid` : ''}</span>${dots(o)}${o.note ? `<span class="po-sub">${h(o.note)}</span>` : ''}${done ? '' : nextBox(o)}<details class="po2-all"><summary>All payments (${o.rows.length})</summary><ul class="pay-list">${o.rows.slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1).map(e => row(e, false)).join('')}</ul></details></li>`;};
+ const bd = payBreakdown(orders), sg = n => money(Math.round(n), 'SGD').replace('S$', '');
+ const bdRow = r => `<tr><th scope="row">${h(r.to.replace(/ \(.*\)$/, ''))}${r.cur === 'MYR' ? `<small>${h(money(r0(r.total), 'MYR'))}</small>` : ''}${r.back ? '<small>refundable</small>' : ''}</th><td>${h(sg(r.t))}</td><td>${h(sg(r.p))}</td><td class="${r.l >= 0.5 ? 'is-left' : 'is-zero'}">${r.l >= 0.5 ? h(sg(r.l)) : '–'}</td></tr>`;
+ const breakdown = `<section class="pay-block pay-bd"><h2>Breakdown <small>all orders in S$</small></h2><div class="pay-bd-wrap"><table class="pay-bd-t"><thead><tr><th scope="col">Item</th><th scope="col">Total</th><th scope="col">Paid</th><th scope="col">Left</th></tr></thead>${bd.groups.map(g => `<tbody><tr class="pay-bd-g"><th scope="rowgroup">${h(g.name)}</th><td>${h(sg(g.t))}</td><td>${h(sg(g.p))}</td><td>${h(sg(g.l))}</td></tr>${g.rows.map(bdRow).join('')}</tbody>`).join('')}<tfoot><tr><th scope="row">All orders</th><td>${h(sg(bd.t))}</td><td>${h(sg(bd.p))}</td><td>${h(sg(bd.l))}</td></tr></tfoot></table></div><p class="pay-bd-note">RM converted at ${BUY.rate} RM per S$. ${bd.back ? `Includes the S$${h(sg(bd.back))} renovation deposit, refunded after inspection, so the real cost is about S$${h(sg(bd.t - bd.back))}. ` : ''}MCST charges are maintenance + sinking fund, paid every 3 months (S$961.38 each); only Dec–Feb (paid) and Mar–May are listed. Not listed yet: Sorento fittings, LG PuriCare amount, customs GST, StarHub S$35.55 a month.</p></section>`;
  // 9 Dec (K): fully paid orders show as open cards with a full green bar (not folded).
  const open = orders.filter(o => o.left >= 0.5 && o.next), closed = orders.filter(o => !(o.left >= 0.5 && o.next));
  return `<section class="pay-page" data-pay-page${ro ? ' data-ro' : ''}>
@@ -123,6 +146,7 @@ ${pageHead('pay',{title:'Payments',sub:'Every order: what is left, and the next 
 <div class="pay-sum"><div><small>Paid so far</small><b data-sum="paid">${h(money(Math.round(t.paid), 'SGD'))}</b></div><div><small>Still to pay</small><b data-sum="due">${h(money(Math.round(left), 'SGD'))}</b></div><div class="pay-sum-next"><small>Next payment</small>${nx ? `<b>${h(money(nx.amt, nx.cur))}</b><span>${h(dayLabel(nx.date))} · ${h(nx.to.split(' (')[0])}</span>` : '<b>None dated</b>'}</div></div>
 <section class="pay-block"><h2>Orders <small>${open.length} still to pay</small></h2><ul class="pay-orders po2-list">${open.map(card).join('')}</ul>
 ${closed.length ? `<h3 class="po2-paid-h">Fully paid <small>${closed.length}</small></h3><ul class="pay-orders po2-list po2-paid-list">${closed.map(card).join('')}</ul>` : ''}</section>
+${breakdown}
 <details class="pay-block sec-fold"><summary><h2>Payment history <small>${paid.length}</small></h2></summary>${paid.length ? `<ul class="pay-list" data-list="paid">${paid.map(e => row(e)).join('')}</ul>` : '<p class="muted">No payments yet.</p>'}</details>
 ${ro ? '' : `<div class="pay-tools"><button type="button" class="pay-add" data-add>+ Add a payment</button><span class="pay-status" data-pay-status>${saved ? 'Saved for everyone' : 'Edits save for everyone'}</span></div>`}
 ${ro ? '' : `<form class="pay-form" data-pay-form hidden>

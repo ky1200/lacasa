@@ -2122,3 +2122,15 @@ details.pay-block>summary h2{margin:8px 0}
 .po2-paid-h{margin:18px 0 8px;font-size:16px;color:#2f7a3d;display:flex;gap:8px;align-items:baseline}.po2-paid-h small{color:#6b6157;font-weight:500}
 .po2.is-done .po-left{color:#2f7a3d;font-weight:700}
 .po2.is-done .po-bar{height:10px;background:#d6ead9}.po2.is-done .po-bar i{width:100%!important;background:#2f7a3d}
+
+/* 9 Dec (K): breakdown table on /pay */
+.pay-bd-wrap{overflow-x:auto}
+.pay-bd-t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.pay-bd-t th,.pay-bd-t td{padding:7px 4px;border-bottom:1px solid #eee5d8;text-align:right;vertical-align:top}
+.pay-bd-t th[scope=row],.pay-bd-t th[scope=rowgroup],.pay-bd-t thead th:first-child{text-align:left;font-weight:500}
+.pay-bd-t th[scope=row] small{display:block;color:#6b6157;font-size:11px;font-weight:400}
+.pay-bd-t thead th{font-size:12px;color:#6b6157;font-weight:600}
+.pay-bd-t .pay-bd-g th,.pay-bd-t .pay-bd-g td{font-weight:700;background:#f6f1e9;padding-top:9px}
+.pay-bd-t td.is-left{color:#a5541a;font-weight:600}.pay-bd-t td.is-zero{color:#2f7a3d}
+.pay-bd-t tfoot th,.pay-bd-t tfoot td{font-weight:800;border-top:2px solid #3b342c;border-bottom:0;font-size:14px}
+.pay-bd-note{font-size:12px;color:#6b6157;margin:8px 0 0;line-height:1.45}
