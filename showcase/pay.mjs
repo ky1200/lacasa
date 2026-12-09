@@ -108,6 +108,24 @@ export function payBreakdown(orders, rate = BUY.rate) {
  return {groups: out, t: sum('t'), p: sum('p'), l: sum('l'), back: out.flatMap(g => g.rows).filter(r => r.back).reduce((a, r) => a + r.p, 0)};
 }
 
+// 10 Dec (K): itemised lines from receipts/quotes for orders that are not on the to-buy list. Amounts in the order currency;
+// amt null = included in the price above (no separate price on the receipt). extra: true = added after the to-buy items.
+export const PAY_MANUAL = [
+ [/Heritage Bathroom/i, true, [['PUW-GM.1006 mushroom stopper, gunmetal, no overflow', '2 × S$28 (invoice SO58096)', 56], ['FT-0103 1¼" PVC bottle trap (basin)', '2 pcs, no charge', 0]]],
+ [/Audio House|OCBC/i, false, [['LG 75" QNED TV 75QNED86BSA', 'Audio House, 2 Dec', 2939], ['Panasonic washer NA-24VDW1BSG + fridge NR-BX471HWKS', 'One price for both', 2010]]],
+ [/^City Energy \(Rinnai/i, false, [['Rinnai REU-2008W-RS gas water heater', 'City Energy, receipt #7-8693', 1487]]],
+ [/City Energy installer/i, false, [['Installation by the City Energy agent', 'Replace the old Paloma', 600], ['GST 9%', '', 54]]],
+ [/Steigen/i, false, [['Steigen Halo Mini drying rack, installed', '4 × S$271 by GrabPayLater', 1084]]],
+ [/Be Mitey/i, false, [['Post-renovation cleaning, whole flat (980 sq ft)', 'Tue 22 Dec 3pm', 425], ['10% discount', '', -42.5], ['GST 9%', '', 34.43]]],
+ [/Aircon/i, false, [['Daikin iSmile Eco+ System 3, 5 ticks', 'MKM75ZVMG condenser + 3 × CTKM25ZVMG fan coils (9,000 BTU)', null], ['Supply + install, new piping, 11–12 Dec', 'One price from Uncle William', 4500]]],
+ [/Window/i, false, [['Replace rubber seals, about 15 casement window panels', 'Quoted S$150 per panel; agreed S$2,500 total', 2500]]],
+ [/MCST 3424/i, false, [['Dec 2026 – Feb 2027: maintenance', 'Invoice IN261200344', 774], ['Dec – Feb: sinking fund', '', 108], ['Dec – Feb: GST 9%', '', 79.38], ['Mar – May 2027: maintenance', 'Due 1 Mar', 774], ['Mar – May: sinking fund', '', 108], ['Mar – May: GST 9%', '', 79.38]]],
+ [/La Casa management \(MCST\)/i, false, [['Renovation deposit (refunded after inspection)', 'Receipt S/N 9071, covers works 3–31 Dec', 1000]]],
+ [/Sorento/i, false, [['Sorento hook bar, gunmetal', 'SRT3342-5-GM', 61], ['Sorento stainless steel paper holder, gunmetal', '2 × RM111 (SRT320-GM)', 222], ['Sorento double towel bar, gunmetal', 'SRT756-32-GM', 213], ['Cabana 2-way hose bib tap, gunmetal', '2 × RM87 (CB-89-GM)', 174]]],
+ [/Zhin Heng/i, false, [['7 Dec: Sorento floor traps SRT6534, 6536, 6538, 6531', 'RM38 + 63 + 63 + 66', 230], ['7 Dec: Sorento SRT92 bidet spray, gunmetal', '2 × RM175', 350], ['7 Dec: Armor ATL-8200 entrance lever handle set', '3 × RM60', 180], ['7 Dec: ST Guchi SGCD-3610 privacy lock', '2 × RM32', 64], ['9 Dec: ITTO IT-VK-G833 foot-pedal floor waste', 'Master sunken area', 98], ['9 Dec: Sorento SRTWT2225 hose bib tap', 'Washer point', 69], ['9 Dec: Sinor 1/4" RO connector WFA-13', 'Tee for the LG dispenser', 9.5], ['9 Dec: Sinor 1/4" filter valve WFA-6H6T', 'LG dispenser shut-off', 11]]],
+ [/Yako/i, false, [['Legrand Mallia Senses switches', '1G1W × 4, 2G1W × 2, 3G1W × 2, 4G1W × 1, 3G2W × 2', null], ['Legrand Mallia Senses sockets', '13A double × 19, 13A single × 7, 20A DP × 1', null], ['Legrand Mallia Senses Cat6 data points', '× 2', null], ['Whole set (one price on receipt CS-46642)', 'Champagne living areas, dark silver bedrooms, 2 white', 1670]]],
+];
+
 // 10 Dec (K): tap a breakdown row to see what makes up the price. Items come from the to-buy list (shop match),
 // the I-Niche quote sections, and every payment line with its receipt note.
 export const PAY_ITEM_SHOPS = [[/Dunlopillo|ANZ/i, /ANZ|Dunlopillo/i], [/V Haus/i, /V Haus/i], [/Heritage Bathroom/i, /Heritage Bathroom/i], [/Heritage Lighting/i, /Heritage Lighting/i], [/HomeSmart/i, /HomeSmart/i], [/Dreame/i, /Dreame/i]];
@@ -119,10 +137,12 @@ export function payItems(to, cur, rate = BUY.rate) {
   if (lines.length && q) {const sum = lines.reduce((a, l) => a + l.amt, 0); if (Math.abs(q.price - sum) >= 1) lines.push({name: sum > q.price ? 'Discount' : 'Other', sub: q.model ?? '', amt: conv(q.price - sum, q.cur)});}
   return lines;
  }
+ const man = PAY_MANUAL.find(([re]) => re.test(to)), manLines = (man?.[2] ?? []).map(([name, sub, amt]) => ({name, sub, amt}));
+ if (man && !man[1]) return manLines;
  const m = PAY_ITEM_SHOPS.find(([re]) => re.test(to));
- if (!m) return [];
- return BUY.rooms.flatMap(r => (r.items ?? []).map(i => ({...i, room: r.name ?? r.id}))).filter(i => m[1].test(i.shop ?? '') && i.ordered !== false && i.price)
-  .map(i => ({name: i.name, sub: `${i.room}${(i.qty ?? 1) > 1 ? ` · ${i.qty} × ${money(i.price, i.cur)}` : ''}`, amt: conv(i.price * (i.qty ?? 1), i.cur)}));
+ if (!m) return manLines;
+ return [...BUY.rooms.flatMap(r => (r.items ?? []).map(i => ({...i, room: r.name ?? r.id}))).filter(i => m[1].test(i.shop ?? '') && i.ordered !== false && i.price)
+  .map(i => ({name: i.name, sub: `${i.room}${(i.qty ?? 1) > 1 ? ` · ${i.qty} × ${money(i.price, i.cur)}` : ''}`, amt: conv(i.price * (i.qty ?? 1), i.cur)})), ...manLines];
 }
 
 // Everything still to pay in S$, using known order totals (e.g. the full contractor quote).
@@ -154,10 +174,10 @@ export function payPage(v = {}, ro = false, today = sgToday()) {
  const card = o => {const pct = o.total ? Math.min(100, Math.round(o.paid / o.total * 100)) : 0, done = o.left < 0.5 || !o.next;
   return `<li class="po2 is-${done ? 'done' : urg(o.next)}"><div class="po2-head"><b>${h(o.to)}</b><span class="po-left">${done ? 'Fully paid' : `${h(money(r0(o.left), o.cur))} left`}</span></div><span class="po-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="po-sub">${h(money(r0(o.paid), o.cur))} paid of ${h(money(r0(o.total), o.cur))}${o.inst ? ` · ${o.inst.paid} of ${o.inst.n} instalments paid` : ''}</span>${dots(o)}${o.note ? `<span class="po-sub">${h(o.note)}</span>` : ''}${done ? '' : nextBox(o)}<details class="po2-all"><summary>All payments (${o.rows.length})</summary><ul class="pay-list">${o.rows.slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1).map(e => row(e, false)).join('')}</ul></details></li>`;};
  const bd = payBreakdown(orders), sg = n => money(Math.round(n), 'SGD').replace('S$', '');
- const bdDetail = (r, k) => {const o = orders.find(x => x.to === r.to), items = payItems(r.to, r.cur), isum = items.reduce((a, l) => a + l.amt, 0);
+ const bdDetail = (r, k) => {const o = orders.find(x => x.to === r.to), items = payItems(r.to, r.cur), isum = items.reduce((a, l) => a + (l.amt ?? 0), 0);
   if (items.length && Math.abs(r.total - isum) >= 1) items.push({name: 'Not itemised (difference to the order total)', sub: '', amt: r.total - isum});
   const pays = (o?.rows ?? []).slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1);
-  return `<tr class="pay-bd-x" id="bd-${k}" hidden><td colspan="4">${items.length ? `<h4>What makes up ${h(money(r0(r.total), r.cur))}</h4><ul class="pay-bd-items">${items.map(l => `<li><span><b>${h(l.name)}</b>${l.sub ? `<small>${h(l.sub)}</small>` : ''}</span><em>${h(money(r0(l.amt), r.cur))}</em></li>`).join('')}<li class="pay-bd-sum"><span><b>Total</b></span><em>${h(money(r0(r.total), r.cur))}</em></li></ul>` : ''}<h4>Payments</h4><ul class="pay-bd-items">${pays.map(e => `<li><span><b>${h(e.what || e.to)}</b><small>${e.date ? h(dayLabel(e.date)) : 'Date to confirm'} · ${e.status === 'paid' ? 'Paid' : 'To pay'}${e.how ? ` · ${h(e.how)}` : ''}</small>${e.note ? `<small class="pay-bd-n">${h(e.note)}</small>` : ''}</span><em class="${e.status === 'paid' ? 'is-paid' : 'is-due'}">${h(money(e.amt, e.cur))}</em></li>`).join('')}</ul></td></tr>`;};
+  return `<tr class="pay-bd-x" id="bd-${k}" hidden><td colspan="4">${items.length ? `<h4>What makes up ${h(money(r0(r.total), r.cur))}</h4><ul class="pay-bd-items">${items.map(l => `<li><span><b>${h(l.name)}</b>${l.sub ? `<small>${h(l.sub)}</small>` : ''}</span><em>${l.amt == null ? 'incl.' : h(money(r0(l.amt), r.cur))}</em></li>`).join('')}<li class="pay-bd-sum"><span><b>Total</b></span><em>${h(money(r0(r.total), r.cur))}</em></li></ul>` : ''}<h4>Payments</h4><ul class="pay-bd-items">${pays.map(e => `<li><span><b>${h(e.what || e.to)}</b><small>${e.date ? h(dayLabel(e.date)) : 'Date to confirm'} · ${e.status === 'paid' ? 'Paid' : 'To pay'}${e.how ? ` · ${h(e.how)}` : ''}</small>${e.note ? `<small class="pay-bd-n">${h(e.note)}</small>` : ''}</span><em class="${e.status === 'paid' ? 'is-paid' : 'is-due'}">${h(money(e.amt, e.cur))}</em></li>`).join('')}</ul></td></tr>`;};
  let bdK = 0;
  const bdRow = r => {const k = bdK++; return `<tr class="pay-bd-r" data-bd="bd-${k}" tabindex="0" role="button" aria-expanded="false" aria-controls="bd-${k}"><th scope="row"><span class="pay-bd-chev" aria-hidden="true">›</span>${h(r.to.replace(/ \(.*\)$/, ''))}${r.cur === 'MYR' ? `<small>${h(money(r0(r.total), 'MYR'))}</small>` : ''}${r.back ? '<small>refundable</small>' : ''}</th><td>${h(sg(r.t))}</td><td>${h(sg(r.p))}</td><td class="${r.l >= 0.5 ? 'is-left' : 'is-zero'}">${r.l >= 0.5 ? h(sg(r.l)) : '–'}</td></tr>${bdDetail(r, k)}`;};
  const breakdown = `<section class="pay-block pay-bd"><h2>Breakdown <small>all orders in S$ · tap a row for details</small></h2><div class="pay-bd-wrap"><table class="pay-bd-t"><thead><tr><th scope="col">Item</th><th scope="col">Total</th><th scope="col">Paid</th><th scope="col">Left</th></tr></thead>${bd.groups.map(g => `<tbody><tr class="pay-bd-g"><th scope="rowgroup">${h(g.name)}</th><td>${h(sg(g.t))}</td><td>${h(sg(g.p))}</td><td>${h(sg(g.l))}</td></tr>${g.rows.map(bdRow).join('')}</tbody>`).join('')}<tfoot><tr><th scope="row">All orders</th><td>${h(sg(bd.t))}</td><td>${h(sg(bd.p))}</td><td>${h(sg(bd.l))}</td></tr></tfoot></table></div><p class="pay-bd-note">RM converted at ${BUY.rate} RM per S$. ${bd.back ? `Includes the S$${h(sg(bd.back))} renovation deposit, refunded after inspection, so the real cost is about S$${h(sg(bd.t - bd.back))}. ` : ''}MCST charges are maintenance + sinking fund, paid every 3 months (S$961.38 each); only Dec–Feb (paid) and Mar–May are listed. Monthly plans not in the totals: StarHub S$35.55 × 24 months (from 16 Dec); LG PuriCare RM35 a month for year 1, then RM70 a month for 6 years (RM5,460 over 7 years).</p></section>`;
