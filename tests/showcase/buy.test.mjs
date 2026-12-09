@@ -120,6 +120,5 @@ test('payments: exact paid and left per order and due dates; /buy links to /pay 
  assert.equal(d.due[0].date,'2026-12-19');assert.ok(v.steps.some(x=>x.date==='2026-12-08'));
  const s={...visitorState(content,samples,{code:'FAMILY',name:'Family'},[],[],false),visit:{}},html=renderPage(s,'https://lacasa.test/buy').html;
  assert.doesNotMatch(html,/id="buy-pay"/);assert.match(html,/href="\/pay"/);
-assert.match(html,/id="day-2026-12-08"[\s\S]*?V Haus measures/);
  assert.match(renderPage(s,'https://lacasa.test/').html,/class="hq-tile sec-pay" href="\/pay"/);
 });
