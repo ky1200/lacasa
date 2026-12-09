@@ -164,7 +164,8 @@ export const BUY = {
     {name: 'Philips 3-colour downlight, 120 mm (warm, neutral, daylight from the wall switch)', price: 35, cur: 'MYR', shop: 'Tampoi Lighting Centre (JB)', type: 'Shop', note: 'Tampoi price. Flick the switch to change colour. Match the hole size: measure the old cut-outs on 3 Dec.'},
     {name: 'Philips 3-colour downlight, 150 mm (warm, neutral, daylight from the wall switch)', price: 39, cur: 'MYR', shop: 'Tampoi Lighting Centre (JB)', type: 'Shop', note: 'Tampoi price. Brighter, needs a bigger hole. Buy with the fans in one trip.'},
    ]},
-   {id: 'ky-wardrobe', name: 'IKEA GURSKEN wardrobe, 49 × 55 cm (same size as the old one)', qty: 1, price: 89.9, cur: 'SGD', tag: 'maybe', shop: 'IKEA Singapore', type: 'Shop + online', href: 'https://www.ikea.com/sg/en/p/gursken-wardrobe-light-beige-50503292/', date: '2026-12-20', when: 'Only if the old one is not reused', note: 'KY may reuse the old GURSKEN. Bigger choices are on the floor plan.', alts: [
+   {id: 'ky-wardrobe', name: 'IKEA KLEPPSTAD wardrobe with sliding doors, white, 117 × 55 × 176 cm', qty: 1, price: 239, cur: 'SGD', tag: 'maybe', shop: 'IKEA Singapore', type: 'Shop + online', href: 'https://www.ikea.com/sg/en/p/kleppstad-wardrobe-with-sliding-doors-white-30437241/', date: '2026-12-20', when: 'K picked it 9 Dec; check the wall space first', note: 'K, 9 Dec: sliding doors need no space in front to open. 117 cm wide: on the left wall it takes about 35 cm of the 177 cm desk space (wall is about 259 cm), so either move the desk to the bottom wall or pick a wardrobe 80 cm or narrower. Rail holds about 10-12 shirts; must be fixed to the wall. Some owners say the doors do not always close well; 3 boxes, 2 people to build.', alts: [
+    {name: 'IKEA GURSKEN wardrobe, 49 × 55 cm (same size as the old one)', price: 89.9, cur: 'SGD', shop: 'IKEA Singapore', type: 'Shop + online', href: 'https://www.ikea.com/sg/en/p/gursken-wardrobe-light-beige-50503292/'},
     {name: 'IKEA KLEPPSTAD wardrobe, 2 doors, 79 × 55 cm', price: 149, cur: 'SGD', shop: 'IKEA Singapore', type: 'Shop + online', href: 'https://www.ikea.com/sg/en/p/kleppstad-wardrobe-with-2-doors-white-10437237/'},
     {name: 'IKEA BRIMNES wardrobe, 2 doors, 78 × 50 cm', price: 199, cur: 'SGD', shop: 'IKEA Singapore', type: 'Shop + online', href: 'https://www.ikea.com/sg/en/p/brimnes-wardrobe-with-2-doors-white-20400479/'},
    ]},
@@ -466,7 +467,7 @@ export const CHECK=[
   {id:'c-tp-kxward',t:'KX: V Haus L-wardrobe 183 + 183 × 60 deep',n:'Leave about 90 cm clear in front for the doors.'},
   {id:'c-tp-kybed',t:'KY: bed about 160 × 200, top 71 cm high'},
   {id:'c-tp-kydesk',t:'KY: desk 177 × 80, chair 60 × 60'},
-  {id:'c-tp-kyward',t:'KY: wardrobe (GURSKEN) 49 × 55'},
+  {id:'c-tp-kyward',t:'KY: wardrobe KLEPPSTAD sliding 117 × 55 (or 80 cm or narrower if the desk stays on the left wall)'},
   {id:'c-tp-ksbed',t:'KS: bed about 160 × 200, top 79 cm high'},
   {id:'c-tp-ksward',t:'KS: old built-in wardrobe stays (not hacked)'},
   {id:'c-tp-toilet',t:'Bathrooms: toilet (RIGEL Gallant) 38 wide × 70 out from the wall'},

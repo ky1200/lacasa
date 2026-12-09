@@ -420,15 +420,23 @@ function build(it, s, colour) {
   const seat = cyl(g, r, 0.025, 0, 0.43, 0, birch, 3); seat.geometry = new T.CylinderGeometry(r, r, 0.025, 48); seat.scale.set(1, 1, 0.92);
   for (let a = 0; a < 3; a++) {const l = box(g, 0.04, 0.44, 0.03, Math.cos(a * 2.094 + 0.5) * r * 0.62, 0, Math.sin(a * 2.094 + 0.5) * r * 0.62, birch); l.rotation.y = -(a * 2.094 + 0.5); l.rotation.z = 0.08;}
  } else if (k === 'wardrobe') {
-  if (it.id === 'ky-wardrobe') { // IKEA GURSKEN (photo): one beige door, small round knob, low legs
+  if (/sliding/i.test(s.n || '')) { // IKEA KLEPPSTAD sliding (photo, K 9 Dec): white, 176 cm, two overlapping sliding doors, small round knobs, plinth
+   const white = mat('#f3f2ee', {rough: 0.5}), hh = (s.h ?? 1760) / 1000;
+   soft(g, w, hh, d - 0.03, 0, 0, -0.015, white, 0.004);
+   box(g, w / 2 + 0.01, hh - 0.11, 0.018, -w / 4, 0.07, d / 2 - 0.02, white);
+   box(g, w / 2 + 0.01, hh - 0.11, 0.018, w / 4, 0.07, d / 2 + 0.002, mat('#f6f5f1', {rough: 0.5}));
+   box(g, 0.004, hh - 0.11, 0.004, -0.005, 0.07, d / 2 + 0.012, mat('#d4d3cf'), false);
+   for (const x of [-w / 2 + 0.03, w / 2 - 0.03]) cyl(g, 0.009, 0.012, x, 1.0, d / 2 + 0.016, mat('#dddcd8'), 16).rotation.x = Math.PI / 2;
+  } else if (it.id === 'ky-wardrobe' && /GURSKEN/.test(s.n || '')) { // IKEA GURSKEN (photo): one beige door, small round knob, low legs
    const beige = mat('#e6e0d0', {rough: 0.55});
    soft(g, w, 1.84, d, 0, 0.05, 0, beige, 0.006);
    legs(g, w, d, 0.05, 0.04, 0.012, mat('#d8d2c2'));
    cyl(g, 0.012, 0.02, w / 2 - 0.06, 1.05, d / 2 + 0.008, mat('#cfc9b9'), 16).rotation.x = Math.PI / 2;
-  } else { // IKEA PAX / FORSAND (photo): white, 201 cm, flat doors without handles (push-open)
-   soft(g, w, 2.01, d, 0, 0, 0, mat('#f5f5f2', {rough: 0.5}), 0.004);
+  } else { // IKEA PAX / FORSAND (photo): white, 201 cm, flat doors without handles (push-open); KLEPPSTAD / BRIMNES use their own height
+   const hh = (s.h ?? (/KLEPPSTAD/.test(s.n || '') ? 1760 : /BRIMNES/.test(s.n || '') ? 1900 : /SM.STAD/.test(s.n || '') ? 1810 : 2010)) / 1000;
+   soft(g, w, hh, d, 0, 0, 0, mat('#f5f5f2', {rough: 0.5}), 0.004);
    const doors = Math.max(1, Math.round(w / 0.375 / 2) * 2) || 2;
-   for (let i = 1; i < doors; i++) box(g, 0.003, 1.99, 0.003, -w / 2 + w * i / doors, 0.01, d / 2 + 0.002, mat('#d6d6d2'), false);
+   for (let i = 1; i < doors; i++) box(g, 0.003, hh - 0.02, 0.003, -w / 2 + w * i / doors, 0.01, d / 2 + 0.002, mat('#d6d6d2'), false);
   }
  } else if (k === 'lwardrobe') {
   const t = m(s.t ?? 600), body = mat('#cfc8bc', {rough: 0.5}), hgt = 2.7, n = Math.max(2, Math.round((w - t) / 0.5));

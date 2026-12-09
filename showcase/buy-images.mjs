@@ -204,12 +204,15 @@ export const IMG = {
   "src": "/images/buy/philips-meson-5-13w-recessed-downlight-3000k-or-4000k-e758b1.webp"
  },
  "ky-wardrobe#0": {
-  "src": "/images/buy/ikea-gursken-wardrobe.webp"
+  "src": "/images/buy/ikea-kleppstad-sliding-117.webp"
  },
  "ky-wardrobe#1": {
-  "src": "/images/buy/ikea-kleppstad-2-door.webp"
+  "src": "/images/buy/ikea-gursken-wardrobe.webp"
  },
  "ky-wardrobe#2": {
+  "src": "/images/buy/ikea-kleppstad-2-door.webp"
+ },
+ "ky-wardrobe#3": {
   "src": "/images/buy/ikea-brimnes-wardrobe-2-door.webp"
  },
  "living-apple-tv-4k-4th#0": {
