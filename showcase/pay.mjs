@@ -93,7 +93,7 @@ export const PAY_GROUPS = [
  ['Renovation work', /I-Niche|Aircon|Window|Be Mitey/i],
  ['Furniture', /Dunlopillo|V Haus/i],
  ['Appliances', /Audio House|OCBC|Dreame|Steigen|City Energy|HomeSmart|\bLG\b/i],
- ['Bathroom, lights, switches', /Heritage|Tampoi|Yako|Zhin Heng|Sorento|Lighting|Hardware/i],
+ ['Bathroom, lights, switches', /Heritage|Tampoi|Yako|Zhin Heng|Sorento|Lighting|Hardware|Shopee/i],
  ['Management (MCST)', /MCST|management/i],
 ];
 export function payBreakdown(orders, rate = BUY.rate) {
