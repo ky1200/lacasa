@@ -1,4 +1,5 @@
 import {pageHead, ico} from './ui.mjs';
+import {roomSizesTable} from './sizes.mjs';
 // /plan (interactive floor plan) and /research pages. Drawing and dragging happen in public/plan.js.
 import {PLAN, planState, buyItemById, LAYOUTS, DESIGNER, PEOPLE, layoutOf, prefixOf, serialLayout} from './plan-data.mjs';
 import {RESEARCH} from './research.mjs';
@@ -71,6 +72,7 @@ ${data.items.some(i => i.add) ? `<details class="plan-addbox plan-drop" data-add
 <ul class="plan-legend">${PLAN.wifi.levels.map((l, i) => `<li><i style="background:${l.colour}"></i>${h(l.name)} <small>${i < PLAN.wifi.levels.length - 1 ? `${l.min} dBm or better` : `below ${PLAN.wifi.levels[i - 1].min} dBm`}</small></li>`).join('')}</ul>
 <p class="plan-fine">Estimate only: router power and wall losses are typical values, not measured. Tap the plan to read the signal at a spot. Check with a phone Wi-Fi app after moving in.</p></div>
 <div class="plan-add" data-add-bar hidden><span>Tap the plan to add:</span>${PLAN.pointTypes.map(t => `<label><input type="radio" name="plan-add" value="${t.id}"><span><i class="pt pt-${t.id}"></i>${h(t.name)}</span></label>`).join('')}<label><input type="radio" name="plan-add" value="" checked><span>Nothing</span></label></div>
+<details class="plan-about plan-sizes"><summary>Room sizes (sq ft)</summary>${roomSizesTable('plan-room-sizes')}</details>
 <details class="plan-about"><summary>About this drawing</summary><p class="plan-scale muted">${h(PLAN.source)} Faint beds and chairs underneath are the contractor’s drawing.</p></details>
 <aside class="plan-sheet" data-sheet hidden aria-live="polite"></aside>
 <details class="buy-block buy-panel tone-indigo plan-cart plan-fold" data-cart><summary><h2>On the plan: chosen items</h2></summary><div data-cart-list></div><p class="muted">Picks here and on the <a href="/buy">to-buy list</a> are the same; changing one changes the other.</p></details>

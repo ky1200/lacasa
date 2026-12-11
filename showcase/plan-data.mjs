@@ -385,3 +385,9 @@ export function serialLayout(st) {
  return out;
 }
 export const buyItemById = id => {for (const r of BUY.rooms) for (const i of r.items) if (i.id === id) return {item: i, room: r}; return null;};
+
+// Room floor areas from the room boxes above (inside the walls; plan scale is good to about ±5 cm, so about ±3%).
+// The strata area (980 sq ft) is bigger because it counts the walls, aircon ledge and so on.
+export const SQFT_PER_M2 = 10.7639;
+export const ROOM_SIZES = PLAN.rooms.map(r => {const m2 = r.boxes.reduce((a, b) => a + b[2] * b[3], 0) / 1e6; return {id: r.id, name: r.name, short: r.short, m2: Math.round(m2 * 10) / 10, sqft: Math.round(m2 * SQFT_PER_M2), shape: r.boxes.length > 1 ? 'L-shaped' : `about ${(r.boxes[0][2] / 1000).toFixed(1)} × ${(r.boxes[0][3] / 1000).toFixed(1)} m`};});
+export const ROOM_SIZES_TOTAL = {m2: Math.round(ROOM_SIZES.reduce((a, r) => a + r.m2, 0)), sqft: ROOM_SIZES.reduce((a, r) => a + r.sqft, 0)};

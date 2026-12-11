@@ -2,6 +2,7 @@
 // sizes and management questions folded, keys day (3 Dec) folded at the bottom. Ticks are shared (t:<id>, public/ticks.js).
 import {CHECK} from './buy-plan.mjs';
 import {pageHead} from './ui.mjs';
+import {roomSizesTable} from './sizes.mjs';
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 // Groups that count towards "done": tickable and not keys day.
@@ -25,6 +26,7 @@ ${more.map(folded).join('')}
 <details class="ck-group ck-fold ck-past" id="ck-keys-day"><summary><h2>Keys day, Thu 3 Dec (done) <small>${past.flatMap(g => g.items).filter(x => v[`t:${x.id}`] === '1').length} of ${past.flatMap(g => g.items).length} ticked</small></h2></summary>
 ${past.map(g => `<section class="ck-sub" id="ck-${h(g.id)}" data-tick-group="${h(g.id)}"><h3><span class="ck-time">${h(g.time)}</span>${h(g.title)}${count(g)}</h3>${list(g)}</section>`).join('')}
 </details>
+<details class="ck-group ck-fold" id="ck-room-sizes"><summary><h2>Room sizes (sq ft)</h2></summary>${roomSizesTable('check-room-sizes')}</details>
 <p class="ck-links"><a class="button secondary" href="/schedule">Calendar</a><a class="button secondary" href="/plan">Floor plan</a><a class="button secondary" href="/buy">To-buy list</a></p>
 </section>`;
 }

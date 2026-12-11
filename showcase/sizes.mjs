@@ -1,5 +1,5 @@
 import {pageHead} from './ui.mjs';
-import {PLAN} from './plan-data.mjs';
+import {PLAN, ROOM_SIZES, ROOM_SIZES_TOTAL} from './plan-data.mjs';
 // /sizes: the real sizes of what the family bought, ordered or already owns, in one place (K, 5 Dec:
 // "where can i find the measurements of the things we bought? i want a page just for it").
 // cm = width × depth × height unless the line says otherwise. "Check" = not on the order or receipt yet.
@@ -41,11 +41,20 @@ export function planSizeGroups() {
  return PLAN.rooms.map(r => ({room: r, items: PLAN.items.filter(i => i.room === r.id && i.kind !== 'wifi' && (i.sizes ?? []).length)})).filter(g => g.items.length);
 }
 
+const esc = x => String(x).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+// Room sizes in sq ft and m², shared by /sizes, /plan and /check.
+export function roomSizesTable(id = 'room-sizes') {
+ const order = ['kx', 'ks', 'ky', 'living', 'dining', 'kitchen', 'master-bath', 'common-bath', 'hall', 'entrance', 'hs', 'yard'];
+ const rows = order.map(k => ROOM_SIZES.find(r => r.id === k)).filter(Boolean);
+ return `<section class="room-sizes" id="${esc(id)}"><h2>Room sizes</h2><table class="rs-table"><thead><tr><th scope="col">Room</th><th scope="col">sq ft</th><th scope="col">m²</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r.name)}<small>${esc(r.shape)}</small></th><td><b>${r.sqft}</b></td><td>${r.m2}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">All rooms</th><td><b>${ROOM_SIZES_TOTAL.sqft}</b></td><td>${ROOM_SIZES_TOTAL.m2}</td></tr></tfoot></table><p class="rs-note">Floor space inside the walls, from the floor plan (about ±3%). The flat is 980 sq ft on paper because that counts the walls too.</p></section>`;
+}
+
 export function sizesPage() {
  const n = SIZES.reduce((a, g) => a + g.items.length, 0);
  const row = d => `<li class="sz-row"><div class="sz-top"><b>${h(d.t)}</b><span class="sz-room">${h(d.room)}</span></div><p class="sz-size">${h(d.size)}</p>${d.n ? `<p class="sz-note">${h(d.n)}</p>` : ''}</li>`;
  return `<section class="sz-page">
 ${pageHead('sizes', {title: 'Sizes', sub: `Real sizes of ${n} things we bought, chose or own. Measurements of the flat are on the <a href="/check">To-do list</a>.`, help: ['cm = width × depth × height unless the line says otherwise.', '"Check" means the size is not on the order or receipt yet.']})}
+${roomSizesTable()}
 ${SIZES.map(g => `<section class="sz-group"><h2>${h(g.g)}</h2><ol class="sz-list">${g.items.map(row).join('')}</ol></section>`).join('')}
 <section class="sz-group" id="plan"><h2>Every piece on the floor plan, with size choices</h2><p class="sz-note">Floor space (width × depth). The same list is on the <a href="/plan">Floor plan</a>: tap a piece to switch its size.</p>
 ${planSizeGroups().map(g => `<details class="sz-room-box"><summary>${h(g.room.name)} <small>${g.items.length}</small></summary><ol class="sz-list">${g.items.map(it => `<li class="sz-row"><div class="sz-top"><b>${h(it.name)}</b></div><ul class="sz-opts">${it.sizes.map(z => `<li><span>${h(z.n)}</span><b>${cm(z.w)} × ${cm(z.d)} cm</b>${z.price ? `<small>${h(z.price)}</small>` : ''}${z.note ? `<small>${h(z.note)}</small>` : ''}${z.href ? `<a href="${h(z.href)}" target="_blank" rel="noopener">Shop ↗</a>` : ''}</li>`).join('')}</ul></li>`).join('')}</ol></details>`).join('')}

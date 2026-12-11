@@ -2150,3 +2150,5 @@ details.pay-block>summary h2{margin:8px 0}
 .pay-bd-items em.is-paid{color:#2f7a3d}.pay-bd-items em.is-due{color:#a5541a}
 .pay-bd-items .pay-bd-sum{border-bottom:0;border-top:1px solid #3b342c}
 @media (prefers-reduced-motion:reduce){.pay-bd-chev{transition:none}}
+
+.room-sizes{margin:18px 0}.room-sizes h2{font-size:17px;margin:0 0 8px}.rs-table{width:100%;border-collapse:collapse;font-size:15px}.rs-table th,.rs-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.rs-table td{text-align:right;white-space:nowrap}.rs-table thead th{font-size:13px;color:var(--muted,#666);font-weight:600}.rs-table thead th:not(:first-child){text-align:right}.rs-table tbody th{font-weight:500}.rs-table tbody th small{display:block;font-size:12px;color:var(--muted,#666);font-weight:400}.rs-table tfoot th,.rs-table tfoot td{border-bottom:0;font-weight:600}.rs-note{font-size:13px;color:var(--muted,#666);margin:8px 0 0}.ck-fold .room-sizes h2,.plan-sizes .room-sizes h2{display:none}
