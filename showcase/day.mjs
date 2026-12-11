@@ -111,14 +111,14 @@ const SHOPS = {
 };
 
 // SVG helpers (simple drawings, no photos)
-export const svgHeights = `<svg class="day-svg" viewBox="0 0 360 250" role="img" aria-label="Basin and shower heights for 150, 165 and 190 cm">
+export const svgHeights = `<svg class="day-svg" viewBox="0 0 360 250" role="img" aria-label="Basin and shower heights for 150, 165 and 180 cm">
 <g font-size="11" fill="#45423b">
 <line x1="20" y1="230" x2="350" y2="230" stroke="#77736a"/>
-${[[60, 150, 'KX 150'], [160, 165, 'KY 165'], [260, 190, 'KS 190']].map(([x, cm, n]) => {const top = 230 - cm; return `<circle cx="${x}" cy="${top + 10}" r="10" fill="#cdbca5"/><rect x="${x - 9}" y="${top + 21}" width="18" height="${cm - 21}" rx="8" fill="#cdbca5"/><text x="${x}" y="246" text-anchor="middle">${n}</text>`;}).join('')}
-<rect x="80" y="${230 - 80}" width="44" height="6" fill="#273c66"/><text x="80" y="${230 - 86}">basin 80</text>
-<rect x="182" y="${230 - 89}" width="100" height="6" fill="#273c66"/><text x="186" y="${230 - 95}">common basin 88–90</text>
-<line x1="20" y1="${230 - 210}" x2="350" y2="${230 - 210}" stroke="#3f6a4e" stroke-dasharray="4 3"/><text x="150" y="${230 - 214}" fill="#3f6a4e">common rain head 210+</text>
-<line x1="20" y1="${230 - 198}" x2="140" y2="${230 - 198}" stroke="#8e6a40" stroke-dasharray="4 3"/><text x="22" y="${230 - 202}" fill="#8e6a40">master 195–200</text>
+${[[60, 150, 'KX 150'], [160, 165, 'KY 165'], [260, 180, 'KS 180']].map(([x, cm, n]) => {const top = 230 - cm; return `<circle cx="${x}" cy="${top + 10}" r="10" fill="#cdbca5"/><rect x="${x - 9}" y="${top + 21}" width="18" height="${cm - 21}" rx="8" fill="#cdbca5"/><text x="${x}" y="246" text-anchor="middle">${n}</text>`;}).join('')}
+<rect x="80" y="${230 - 82}" width="44" height="6" fill="#273c66"/><text x="80" y="${230 - 88}">basin 82</text>
+<rect x="182" y="${230 - 88}" width="100" height="6" fill="#273c66"/><text x="186" y="${230 - 94}">common basin 88</text>
+<line x1="20" y1="${230 - 210}" x2="350" y2="${230 - 210}" stroke="#3f6a4e" stroke-dasharray="4 3"/><text x="150" y="${230 - 214}" fill="#3f6a4e">common rain head 205–210</text>
+<line x1="20" y1="${230 - 195}" x2="140" y2="${230 - 195}" stroke="#8e6a40" stroke-dasharray="4 3"/><text x="22" y="${230 - 199}" fill="#8e6a40">master 195</text>
 </g></svg>`;
 export const svgToilets = `<svg class="day-svg" viewBox="0 0 360 152" role="img" aria-label="One-piece, two-piece and wall-hung toilets from the side">
 <g font-size="11" fill="#45423b"><line x1="5" y1="128" x2="355" y2="128" stroke="#77736a"/><line x1="10" y1="10" x2="10" y2="128" stroke="#77736a"/><line x1="130" y1="10" x2="130" y2="128" stroke="#77736a"/><line x1="250" y1="10" x2="250" y2="128" stroke="#77736a"/>

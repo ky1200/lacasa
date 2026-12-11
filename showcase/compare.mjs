@@ -29,7 +29,7 @@ export const CMP_ITEMS = [
   ['RIGEL Centre tag: BC1260 + LV2613', 580, 'Dark brown or black, same price'],
   ['RIGEL eStore: R-BC0201 (grey, 2 drawers)', 620, '', E + 'wall-hung-vanity-cabinet-set-with-integrated-basin-top-r-bc0201/', '/images/buy/rigel-bc0201.webp'],
   ['RIGEL Centre tag: BC0201 light grey 60 cm', 800, '59.6 × 45 cm, 59 cm high']]},
- {id: 'shower3', n: 'Common shower: RIGEL 3-in-1 thermostatic rain set, gunmetal (TSME14418T)', qty: 1, img: '/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp', look: 'Rail height 87–117 cm adjustable (KS 190). Brass. Check the gunmetal is the same shade as the tap.', p: [
+ {id: 'shower3', n: 'Common shower: RIGEL 3-in-1 thermostatic rain set, gunmetal (TSME14418T)', qty: 1, img: '/images/buy/rigel-3-in-1-thermostatic-rain-shower-set-chrome-48c082.webp', look: 'Rail height 87–117 cm adjustable (KS 180). Brass. Check the gunmetal is the same shade as the tap.', p: [
   ['RIGEL eStore, gunmetal', 660, 'Usual S$1,099', E + 'thermostatic-3-in-1-exposed-shower-set-w2-r-tsme14418t/'],
   ['RIGEL eStore: TSME14459T gunmetal', 640, 'Usual S$1,099', E + 'thermostatic-3-in-1-exposed-shower-set-w2-r-tsme14459t/', '/images/buy/rigel-tsme14459t.webp'],
   ['RIGEL Centre tag: TSME14459T gunmetal', 999, 'List price'],

@@ -56,6 +56,32 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 <p class="bath-total-line">All in Singapore would be about <b>${sgd(cmpTarget())}</b> + mirror cabinets ≈ S$800; buying the small fittings in JB saves about S$600.</p>
 </section>
 
+<section class="bath-card bath-heights" id="fitting-heights" aria-labelledby="fh-h"><h2 id="fh-h">Fitting heights for John (Tue 15 Dec)</h2>
+<p class="muted">All heights from the finished floor (master shower: from the sunken shower floor). Planned 11 Dec for KY 165 + KS 180 (common) and KX 150 (master). Mark each spot on the wall with John before he drills.</p>
+<h3>Measure on Mon 14 Dec first</h3>
+<ul><li>Common: height of the <b>half-height shower wall</b> (top edge), and the ceiling height.</li>
+<li>Thickness of both basin tops (LV2613 common, LV7035 master; the LV7035 box drawing shows about 10 cm).</li>
+<li>Master: depth of the sunken shower step, and the ceiling height.</li>
+<li>Decide with the family which bathroom gets the double towel bar, the hook bar and the rail.</li></ul>
+<h3>Common bathroom (KY 165, KS 180)</h3>
+<ul><li><b>Basin rim 88 cm.</b> Cabinet R-BC1260 is 45 cm tall, so with a 10 cm basin top the cabinet bottom sits about 33 cm off the floor (easy to mop under). Shorter users find 80–85 cm comfortable, taller users about 90 cm, so 88 cm suits both.</li>
+<li><b>Next to the half-height wall:</b> keep the basin rim at least 8 cm above or below the wall top so it looks planned. If the wall top is within about 4 cm of 88 cm, line the rim up exactly with the wall top instead.</li>
+<li><b>Shower (TSME2031):</b> thermostatic bar <b>105 cm</b> (matches the "1050mm" John wrote on the box). Rain head bottom <b>at least 205 cm</b>, 210 cm if the ceiling allows (KS 180). Hand-shower slider covers both heights.</li>
+<li><b>Mirror (if bought):</b> bottom edge about 115–120 cm, centre about 158 cm.</li>
+<li><b>Roll holder:</b> 65–70 cm high, 15–25 cm in front of the toilet front edge, on the side easy to reach. <b>2-way valve</b> (bidet seat feed): low, about 30–40 cm, near the water point.</li>
+<li><b>Double towel bar</b> about 115–120 cm. <b>Hook bar</b> about 165 cm. <b>Youkain fan + light</b> on the ceiling, between the shower and the door.</li></ul>
+<h3>Master bathroom (KX 150)</h3>
+<ul><li><b>Basin rim 82 cm.</b> Cabinet BC7437 is 45 cm tall + about 10 cm basin top, so the cabinet bottom sits about 27 cm off the floor.</li>
+<li><b>Shower (TSME2031):</b> thermostatic bar <b>95–100 cm</b> and rain head bottom about <b>195 cm</b>, both measured from the sunken shower floor (not the bathroom floor).</li>
+<li><b>Bidet spray (Sorento SRT92) holder:</b> about 50–60 cm high, beside the toilet within arm reach. <b>2-way valve</b> about 30–40 cm.</li>
+<li><b>Roll holder</b> 60–65 cm. <b>Towel bar</b> about 105–110 cm. <b>Hooks</b> about 150 cm. <b>Mirror centre</b> about 145 cm.</li></ul>
+<h3>Before John leaves on Tuesday</h3>
+<ul><li>Toilets: boxes said <b>WO9030F</b>; collars VT112 (common) + VT103 (master); seat level and soft-close; flush both buttons; no wobble.</li>
+<li>Run every tap and both showers 5 minutes: no drips under the basins (bottle traps), pop-up plugs open and close, thermostat set to 38 °C, hot on the left.</li>
+<li>All gunmetal pieces the same shade; clear silicone neat along the basin tops, the half-height wall and the shower floor.</li>
+<li>Photos of every fitting for the records.</li></ul>
+</section>
+
 <details class="bath-card sec-fold" id="split"><summary><h2>Bought and still to buy</h2><small>updated 6 Dec</small></summary>
 <p><b>Bought 6 Dec at Heritage (invoice SO58096): S$4,340 with GST, paid in full on delivery.</b> Shopee toilet order cancelled.</p>
 <p class="muted"><b>K's plan (26 Nov):</b> buy the toilets, shower sets, bidet sprays and basin mixers in Singapore (all need PUB WELS), and the vanity/basin, mirror cabinets, towel bars, roll holders and hooks from a real brand in Johor Bahru. Checked 26 Nov: the same RIGEL items are <b>not</b> cheaper in Malaysia, but a Malaysian brand (Sorento) and IKEA Malaysia are.</p>
@@ -88,7 +114,7 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 <li><b>Heritage's quote: GROHE Bau Ceramic 39997000</b> at S$639 each (other shops list it at S$799): rimless one-piece, 72 × 37.2 cm, 4.5 / 3 L flush, S-trap 125–250 mm only (no P-trap), soft-close seat, Heritage gives 5 years on-site warranty. Against the Gallant: S$114 more per toilet and 7 cm longer (less knee room in the bathroom). Pick: the <b>Gallant</b> (the family is leaning to it, 26 Nov) unless Heritage matches its price; the GROHE is a fine second choice.</li>
 <li><b>Two-piece</b>: cheaper (Gallant R-WC9030F S$380) but the joint needs scrubbing and can leak.</li>
 <li><b>Wall-hung</b>: needs a concealed tank in a new wall frame (S$885+, more hacking). Not worth it here.</li>
-<li><b>Quick-release soft-close seat</b>: lifts off to clean. Bowl about 40–43 cm high: KS (190) on a taller bowl, KX (150) feet flat. Sit test in the shop.</li></ul></details>
+<li><b>Quick-release soft-close seat</b>: lifts off to clean. Bowl about 40–43 cm high: KS (180) on a taller bowl, KX (150) feet flat. Sit test in the shop.</li></ul></details>
 <details><summary>Bidet: hand spray in both bathrooms</summary>
 <ul><li><b>Hand spray</b> (pick): RIGEL SA8200 gunmetal S$195 with the valve. Heritage quoted a non-RIGEL spray (PBS-414P-GM, rubber hose) at S$56 + S$34 angle valve: cheaper, but a rubber hose wears faster than steel and the shade may not match.</li>
 <li><b>Manual bidet seat</b> for the 9030 (FT-SCBD0104PS, S$170): optional, can be added later. No power needed.</li>
@@ -97,10 +123,8 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 <ul><li>Chosen 25 Nov. Keep every visible metal piece in a bathroom from <b>one brand and series</b>: shades differ between brands.</li>
 <li>Ask RIGEL: is the gunmetal <b>PVD</b> (hard, does not peel)? How many years on the finish? Painted dark taps chip in wet areas.</li>
 <li>Clean with mild soap and a microfibre cloth. No abrasive pads, cream cleansers or acid descalers.</li></ul></details>
-<details><summary>Heights for KX 150, KY 165, KS 190</summary>${svgHeights}
-<ul><li><b>Common basin rim: 88–90 cm</b> (KY 165 and KS 190). <b>Master basin rim: 80 cm</b> (KX 150). Both vanities are wall-hung: tell I-Niche the heights before plumbing.</li>
-<li><b>Shower:</b> mixer 105–110 cm common, about 100 cm master. Rain head at least 210 cm common, 195–200 cm master (check the ceiling on 3 Dec).</li>
-<li>Mirror centre about 155 cm common, 145 cm master. Towel bar about 115 cm. Roll holder about 65 cm high.</li></ul></details>
+<details><summary>Heights for KX 150, KY 165, KS 180</summary>${svgHeights}
+<p>Full install sheet with every fitting height: <a href="#fitting-heights">Fitting heights for John</a>.</p></details>
 <details><summary>Budget</summary>
 <p>Gunmetal at RIGEL eStore prices: <b>${sgd(cmpTarget())}</b> for both bathrooms, plus mirror cabinets about S$800, so S$5,100–5,900 if all bought in Singapore (chrome would be about S$1,000 less). Bought at Heritage: ${sgd(bathSum(BATH_SG))}, about S$170 below RIGEL eStore gunmetal prices. Heritage's 25 Nov quote: S$3,651 for its lines (fan not included); install fees on the note: toilet S$130, shower S$80, cabinet S$120 each (check what the I-Niche plumbing line C1 already covers).</p></details>
 <details><summary>What Singapore owners regret</summary>
