@@ -40,6 +40,7 @@ export const STAGES = [
  {id: 'furniture', n: 'Furniture', steps: [
   {t: 'Dunlopillo beds ordered (deposit paid)', done: true},
   {t: 'V Haus sofa, dining set, KX wardrobe ordered', done: true},
+  {t: 'Curtains (living + KY) + 3 queen bedsheets: paid by Mum 13 Dec, RM1,680', date: '2026-12-13', done: true},
   {t: 'Sofa model and delivery date from V Haus', todo: 'vhaus-visit'},
   {t: 'KS keeps the old wardrobe (decided)', date: '2026-12-05', todo: 'ks-wardrobe-pick'},
   {t: 'V Haus measures the KX wardrobe', date: '2026-12-08', todo: 'vhaus-wardrobe'},
