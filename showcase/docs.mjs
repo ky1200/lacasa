@@ -37,6 +37,9 @@ export const DOCS = [
  ]},
  {g: 'Bathrooms (Heritage / RIGEL)', items: [
   {date: '2026-12-14', t: 'Rigel delivery order DO213337049: toilet exchange', s: '2 × R-WO9030F one-piece WC suite, F-trap, delivered 14 Dec (replaces the wrong WO9030FA). Damage claims to Rigel within 7 working days: by Wed 23 Dec. Address, names and phones hidden.', href: '/files/rigel-toilet-do-2026-12-14.webp', kind: 'Photo'},
+  {date: '2026-12-14', t: 'Rigel goods collection request RQ218305117: wrong toilets going back', s: '2 × R-WO9030FA (the wrong model) collected as an exchange, reason non-product defect, not mounted. Between Rigel and Heritage; nothing for us to pay. Address, names and phones hidden.', href: '/files/rigel-return-rq218305117-2026-12-14.webp', kind: 'Photo'},
+  {date: '2026-12-11', t: 'Heritage Bathroom delivery order DO55280 (SO58096)', s: 'Fully paid. 2 R-WO9030F toilets (common with SCBD0104RPS bidet seat + L collar), 2 TSME2031 showers, 2 MXB8614 mixers, BC1260 + LV2613, BC7437 + LV7035 (+ chrome stopper), 2 PUW-GM.1006 stoppers, 2 FT-0103 bottle traps, free Tefal 4-pc cookware set. Address, names and phones hidden.', href: '/files/heritage-do55280-2026-12-11.webp', kind: 'Photo'},
+  {date: '2026-12-11', t: 'Heritage Lighting delivery order DO29663 (SO31673)', s: 'Fully paid: 1 Youkain YJ-1016 bathroom fan + light (common bathroom). Address, names and phones hidden.', href: '/files/heritage-lighting-do29663-2026-12-11.webp', kind: 'Photo'},
  ]},
  {g: 'The flat', items: [
   {date: '2026-11-25', t: 'Main door (same design as ours)', s: 'Timber door, long pull bar, euro key cylinder: a mortise lock. Used to choose the smart lock.', href: D('14EMdu74yY0HqPhph5pkL0-E49tjeMIir'), kind: 'Photo'},
