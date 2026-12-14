@@ -35,6 +35,9 @@ export const DOCS = [
   {date: '2026-11-21', t: 'V Haus sales order 03460, page 1', s: 'LINO table + 6 chairs, ALTO L-shape wardrobe (KX), sofa 2233A in RU002, 2 small pillows. RM14,516.62 incl. GST. Delivery date TBC. Replaced by the 27 Nov update below.', href: D('1TwTh-verNuY1WcE2dIhsoCmk7rCvp_KI'), kind: 'Photo'},
   {date: '2026-11-21', t: 'V Haus sales order 03460, page 2 (terms)', s: 'Deposit non-refundable; full payment before delivery; defects within 3 days of delivery; storage charges after 14 days.', href: D('1PTjicya4RgQih0LloDY0TGhRSNB8XVt3'), kind: 'Photo'},
  ]},
+ {g: 'Bathrooms (Heritage / RIGEL)', items: [
+  {date: '2026-12-14', t: 'Rigel delivery order DO213337049: toilet exchange', s: '2 × R-WO9030F one-piece WC suite, F-trap, delivered 14 Dec (replaces the wrong WO9030FA). Damage claims to Rigel within 7 working days: by Wed 23 Dec. Address, names and phones hidden.', href: '/files/rigel-toilet-do-2026-12-14.webp', kind: 'Photo'},
+ ]},
  {g: 'The flat', items: [
   {date: '2026-11-25', t: 'Main door (same design as ours)', s: 'Timber door, long pull bar, euro key cylinder: a mortise lock. Used to choose the smart lock.', href: D('14EMdu74yY0HqPhph5pkL0-E49tjeMIir'), kind: 'Photo'},
   {date: '2026-11-25', t: 'Main door lock close-up', s: 'Euro-profile cylinder in a round plate.', href: D('1twaQde1BNY_66dQNXB4bOWEdZbL2OonW'), kind: 'Photo'},

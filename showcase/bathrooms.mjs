@@ -76,7 +76,7 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 <li><b>Bidet spray (Sorento SRT92) holder:</b> about 50–60 cm high, beside the toilet within arm reach. <b>2-way valve</b> about 30–40 cm.</li>
 <li><b>Roll holder</b> 60–65 cm. <b>Towel bar</b> about 105–110 cm. <b>Hooks</b> about 150 cm. <b>Mirror centre</b> about 145 cm.</li></ul>
 <h3>Before John leaves on Tuesday</h3>
-<ul><li>Toilets: boxes said <b>WO9030F</b>; collars VT112 (common) + VT103 (master); seat level and soft-close; flush both buttons; no wobble.</li>
+<ul><li>Toilets: correct <b>WO9030F</b> delivered 14 Dec (Rigel DO213337049); check both for cracks before fitting (claims by Wed 23 Dec); collars VT112 (common) + VT103 (master); seat level and soft-close; flush both buttons; no wobble.</li>
 <li>Run every tap and both showers 5 minutes: no drips under the basins (bottle traps), pop-up plugs open and close, thermostat set to 38 °C, hot on the left.</li>
 <li>All gunmetal pieces the same shade; clear silicone neat along the basin tops, the half-height wall and the shower floor.</li>
 <li>Photos of every fitting for the records.</li></ul>
