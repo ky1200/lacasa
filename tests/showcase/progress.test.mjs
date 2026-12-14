@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {STAGES, stepState, progressSummary, progressPage, progressCard, validUpdate, addUpdate, progLog, PROG_KEY} from '../../showcase/progress.mjs';
-import {BUY} from '../../showcase/buy-plan.mjs';
+import {BUY, CHECK} from '../../showcase/buy-plan.mjs';
 import {homePage} from '../../showcase/home.mjs';
 
 test('progress: every step links to a real to-do or is fixed/dated', () => {
- const ids = new Set(BUY.todo.map(t => t.id));
+ const ids = new Set([...BUY.todo.map(t => t.id), ...CHECK.flatMap(g => g.items.map(x => x.id))]); // ticks share the t:<id> keys
  for (const g of STAGES) for (const s of g.steps) {
   if (s.todo) assert.ok(ids.has(s.todo), s.todo);
   else assert.ok(s.done || s.tbc || s.auto || s.date, s.t);

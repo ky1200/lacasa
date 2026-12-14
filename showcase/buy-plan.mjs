@@ -383,6 +383,22 @@ export const optionsOf=i=>[i,...(i.alts??[])];
 // Singapore owner stories (Qanvast, Mothership, Renonation, Hometrust, Lemon8), checked 2 Dec.
 export const CHECK=[
  // K's own lists (4 Dec, 2:44am). Open groups come first; info groups have no tick box; fold groups start closed; past = keys day.
+{id:'handover',time:'By Fri 18 Dec',title:'I-Niche: still to finish before the keys (quote check, 14 Dec)',items:[
+  {id:'h-fit',t:'Plumbing: basins, taps, toilets, bidet sprays, showers, accessories in both bathrooms (quote C1)',n:'Tue 15 Dec, plumber 9–9:30am. Not the master mirror (KX still to buy).'},
+  {id:'h-vent',t:'Common bathroom ventilation fan + new window grill + its wiring (G2, G2a)',n:'K thinks Thu 17 Dec with the electrician: confirm with John.'},
+  {id:'h-elec',t:'Electrician final fix (Thu 17 Dec): living lights + moved point, cove + curtain cove LED strips 19 m + drivers, 5 double power points, Cat6 point, living 2-way switches (G1, G3–G7)',n:'Test every light, strip, socket and switch. Also ask him to fit our doorbell switch and the surface boxes.'},
+  {id:'h-kdoor',t:'Kitchen glass sliding door, frameless 10 mm, top hung + pelmet (E2)',n:'Wed 16 or Thu 17 Dec. Slides smoothly, closes fully, no chips.'},
+  {id:'h-glass',t:'Common bathroom fixed glass panel (E3) + master shower screen with swing door (E4)',n:'Usually after the fittings. Ask John the date. Check no leaks past the glass, door swings clear of the toilet and basin.'},
+  {id:'h-film',t:'Master bathroom frosted window film, old one off, new one on (E5)',n:'Check if done; no bubbles or peeling edges.'},
+  {id:'h-doors',t:'New bedroom door(s) in veneer + varnish (E1; 2 Nyatoh door frames B1b)',n:'Quote has only 1 new room door (S$580). If 2 new doors come, the second is likely on the extra charges list: check it.'},
+  {id:'h-vinyl',t:'Vinyl in 3 bedrooms + matching skirting, old bedroom skirting off, living skirting revarnished (F2, F2a, F2b)',n:'Wed 16 Dec. Haro H852. Covered before painting.'},
+  {id:'h-trim',t:'Trim the 3 bedroom doors to clear the vinyl (F2c)',n:'After the vinyl. Every door opens and shuts without scraping.'},
+  {id:'h-paint',t:'Painting whole house + sealer + anti-mould ceiling in kitchen and both bathrooms (F1); patch the living ceiling downlight holes first (B2)',n:'From Wed 16 Dec. Colours per the 6 Dec list. Touch-ups Thu–Fri.'},
+  {id:'h-polish',t:'Polish the master bathroom floor (F3)',n:'Check if done (was on John’s list for 10 Dec).'},
+  {id:'h-panel',t:'Aircon ceiling hole: access panel instead of patching',n:'Not in the quote: ask John the price first (extra charge).'},
+  {id:'h-clean',t:'General cleaning + acid wash in both bathrooms (F7)',n:'Last job before handover.'},
+  {id:'h-done',t:'Confirm done: hacking (A), partition wall + rockwool (B1), half-height wall + niche (F4), regrouting both bathrooms + living + kitchen (F5, F6), wiring',n:'Quick walk-through on Tue.'},
+ ]},
  {id:'sat5',time:'Sat 5 Dec',title:'Sat 5 Dec at La Casa: do it all today',items:[
   // Morning
   {id:'c-5-bring',t:'Bring: tape measure (5 m), phone charged, pen + paper, the SP email/SMS, a torch',n:'Take every photo with the tape in the shot so the numbers can be read later.'},
