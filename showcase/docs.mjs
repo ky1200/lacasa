@@ -43,7 +43,7 @@ export const DOCS = [
  ]},
  {g: 'Aircon (Daikin, Uncle William)', items: [
   {date: '2026-12-14', t: 'Daikin box labels: model + serial numbers (for the warranty)', s: 'Outdoor MKM75ZVMG serial E010340; indoor CTKM25ZVMG × 3, serials E027248, E027259, E027426. iSmile Eco+ System 3, installed 11–14 Dec. Register at ewarranty.daikin.com.sg within 14 days of install.', href: '/files/daikin-labels-2026-12-14.webp', kind: 'Photo'},
-  {date: '2026-12-14', t: 'New aircon piping above the ceiling', s: 'Armaflex Class insulated copper pipes + drain hose, seen through the ceiling hole that still needs an access panel.', href: '/files/daikin-piping-2026-12-14.webp', kind: 'Photo'},
+  {date: '2026-12-14', t: 'New aircon piping above the ceiling', s: 'Armaflex Class insulated copper pipes + drain hose, seen through the ceiling hole (suggested: access panel there instead of patching).', href: '/files/daikin-piping-2026-12-14.webp', kind: 'Photo'},
  ]},
  {g: 'The flat', items: [
   {date: '2026-11-25', t: 'Main door (same design as ours)', s: 'Timber door, long pull bar, euro key cylinder: a mortise lock. Used to choose the smart lock.', href: D('14EMdu74yY0HqPhph5pkL0-E49tjeMIir'), kind: 'Photo'},
