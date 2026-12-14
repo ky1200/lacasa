@@ -44,6 +44,7 @@ export const STAGES = [
   {t: 'V Haus sofa paid in full 14 Dec, RM3,200 (wardrobe + dining set balance RM7,188.62 left)', date: '2026-12-14', done: true},
   {t: 'Sofa model and delivery date from V Haus', todo: 'vhaus-visit'},
   {t: 'KS keeps the old wardrobe (decided)', date: '2026-12-05', todo: 'ks-wardrobe-pick'},
+  {t: 'KS wardrobe handles bought 14 Dec: 6 matt black AVIO A362, RM30 cash (Ginmit, JB)', date: '2026-12-14', done: true},
   {t: 'V Haus measures the KX wardrobe', date: '2026-12-08', todo: 'vhaus-wardrobe'},
   {t: 'Pay the Dunlopillo balance', date: '2026-12-19', todo: 'dunlopillo-pay'},
   {t: 'Beds delivered', date: '2026-12-22', todo: 'beds'}]},
