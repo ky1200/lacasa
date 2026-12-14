@@ -41,6 +41,10 @@ export const DOCS = [
   {date: '2026-12-11', t: 'Heritage Bathroom delivery order DO55280 (SO58096)', s: 'Fully paid. 2 R-WO9030F toilets (common with SCBD0104RPS bidet seat + L collar), 2 TSME2031 showers, 2 MXB8614 mixers, BC1260 + LV2613, BC7437 + LV7035 (+ chrome stopper), 2 PUW-GM.1006 stoppers, 2 FT-0103 bottle traps, free Tefal 4-pc cookware set. Address, names and phones hidden.', href: '/files/heritage-do55280-2026-12-11.webp', kind: 'Photo'},
   {date: '2026-12-11', t: 'Heritage Lighting delivery order DO29663 (SO31673)', s: 'Fully paid: 1 Youkain YJ-1016 bathroom fan + light (common bathroom). Address, names and phones hidden.', href: '/files/heritage-lighting-do29663-2026-12-11.webp', kind: 'Photo'},
  ]},
+ {g: 'Aircon (Daikin, Uncle William)', items: [
+  {date: '2026-12-14', t: 'Daikin box labels: model + serial numbers (for the warranty)', s: 'Outdoor MKM75ZVMG serial E010340; indoor CTKM25ZVMG × 3, serials E027248, E027259, E027426. iSmile Eco+ System 3, installed 11–14 Dec. Register at ewarranty.daikin.com.sg within 14 days of install.', href: '/files/daikin-labels-2026-12-14.webp', kind: 'Photo'},
+  {date: '2026-12-14', t: 'New aircon piping above the ceiling', s: 'Armaflex Class insulated copper pipes + drain hose, seen through the ceiling hole that still needs an access panel.', href: '/files/daikin-piping-2026-12-14.webp', kind: 'Photo'},
+ ]},
  {g: 'The flat', items: [
   {date: '2026-11-25', t: 'Main door (same design as ours)', s: 'Timber door, long pull bar, euro key cylinder: a mortise lock. Used to choose the smart lock.', href: D('14EMdu74yY0HqPhph5pkL0-E49tjeMIir'), kind: 'Photo'},
   {date: '2026-11-25', t: 'Main door lock close-up', s: 'Euro-profile cylinder in a round plate.', href: D('1twaQde1BNY_66dQNXB4bOWEdZbL2OonW'), kind: 'Photo'},
