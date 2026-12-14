@@ -24,7 +24,7 @@ export const STAGES = [
   {t: 'Hacking (4, 7, 8 Dec)', date: '2026-12-08', auto: true},
   {t: 'Review John\'s extra charges before any extra work', date: '2026-12-15', todo: 'iniche-extras'},
   {t: 'Vinyl + painting (Wed 16 Dec)', date: '2026-12-16', auto: true},
-  {t: 'Handover from John (18 Dec), defects checked; Be Mitey cleaning 22 Dec 3pm', date: '2026-12-18'}]},
+  {t: 'Handover from John (target Fri 18 Dec, John will try), defects checked; Be Mitey cleaning 22 Dec 3pm', date: '2026-12-18'}]},
  {id: 'choose', n: 'Choices for John (by 4 Dec)', steps: [
   {t: 'Kitchen glass sliding door', date: '2026-12-04', todo: 'kitchen-door'},
   {t: 'Common bathroom half-wall tiles + grout colour', date: '2026-12-04', todo: 'pick-tiles'},
