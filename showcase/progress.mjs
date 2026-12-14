@@ -22,6 +22,8 @@ export const STAGES = [
   {t: 'Sign the final quote, pay 10% (3 Dec evening)', date: '2026-12-03', todo: 'sign'},
   {t: 'Site check on 3 Dec, results to I-Niche', date: '2026-12-04', todo: 'tell-iniche'},
   {t: 'Hacking (4, 7, 8 Dec)', date: '2026-12-08', auto: true},
+  {t: 'Review John\'s extra charges before any extra work', date: '2026-12-15', todo: 'iniche-extras'},
+  {t: 'Vinyl + painting (Wed 16 Dec)', date: '2026-12-16', auto: true},
   {t: 'Handover from John (18 Dec), defects checked; Be Mitey cleaning 22 Dec 3pm', date: '2026-12-18'}]},
  {id: 'choose', n: 'Choices for John (by 4 Dec)', steps: [
   {t: 'Kitchen glass sliding door', date: '2026-12-04', todo: 'kitchen-door'},
@@ -38,7 +40,8 @@ export const STAGES = [
   {t: 'Sanitary fittings bought at Heritage (6 Dec, S$4,340, pay on delivery)', date: '2026-12-06', todo: 'sanitary'},
   {t: 'Correct toilets delivered 14 Dec: 2 × RIGEL WO9030F (wrong model swapped)', date: '2026-12-14', done: true},
   {t: 'Check both toilets for cracks, then John fits them (Tue 15 Dec)', date: '2026-12-15', todo: 'heritage-check'},
-  {t: 'Buy switches and sockets', date: '2026-12-05', todo: 'switches'}]},
+  {t: 'Buy switches and sockets', date: '2026-12-05', todo: 'switches'},
+  {t: 'Master bathroom mirror: KX to buy, then John or we fit it', todo: 'master-mirror-kx'}]},
  {id: 'furniture', n: 'Furniture', steps: [
   {t: 'Dunlopillo beds ordered (deposit paid)', done: true},
   {t: 'V Haus sofa, dining set, KX wardrobe ordered', done: true},
