@@ -26,6 +26,7 @@ export const DOCS = [
   {date: '2026-11-13', t: 'First quotation (old)', s: 'S$24,100. Replaced by the 23 Nov quote.', href: '/files/iniche-quotation-2026-11-13.pdf', kind: 'PDF'},
  ]},
  {g: 'Furniture, curtains, bedding', items: [
+  {date: '2026-12-14', t: 'V Haus sofa full payment receipt', s: 'RM3,200 by Public Bank transfer to V Haus Living, 14 Dec 10:22am, ref 919937: sofa + extra armrest paid in full. Order balance now RM7,188.62 (wardrobe + dining set). Account numbers hidden.', href: '/files/vhaus-sofa-receipt-2026-12-14.webp', kind: 'Photo'},
   {date: '2026-12-13', t: 'Plus Beauty Curtain card slip (invoice 000051)', s: 'RM1,680 by Visa, paid by Mum: 2 curtains (living + KY) + 3 queen bedsheets, one bill. Address, card and bank refs hidden.', href: '/files/plus-beauty-receipt-2026-12-13.webp', kind: 'Photo'},
   {date: '2026-11-22', t: 'Dunlopillo (ANZ Home Furniture) sales order 155571', s: '3 queen mattresses + 3 storage frames, RM19,999. Deposit RM7,999 by bank transfer 22 Nov; balance RM12,000 before delivery (22 Dec). Free: 3 Sleepwell pillows, 3 iCool pillows, 3 protectors. Not cancellable.', href: D('1iNeUFjTV0CBeTosfoG6v0LAizBTBGGa8'), kind: 'Photo'},
   {date: '2026-11-27', t: 'V Haus armrest deposit receipt', s: 'RM100 by Public Bank transfer to V Haus Living, 27 Nov 11:17am, ref 335558.', href: D('1hjGrFARRhGWz0EnUdfuPcjT7SXtgUpo-'), kind: 'Photo'},
