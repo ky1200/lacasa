@@ -47,6 +47,9 @@ export const DOCS = [
   {date: '2026-12-14', t: 'Daikin box labels: model + serial numbers (for the warranty)', s: 'Outdoor MKM75ZVMG serial E010340; indoor CTKM25ZVMG × 3, serials E027248, E027259, E027426. iSmile Eco+ System 3, installed 11–14 Dec. Register at ewarranty.daikin.com.sg within 14 days of install.', href: '/files/daikin-labels-2026-12-14.webp', kind: 'Photo'},
   {date: '2026-12-14', t: 'New aircon piping above the ceiling', s: 'Armaflex Class insulated copper pipes + drain hose, seen through the ceiling hole (suggested: access panel there instead of patching).', href: '/files/daikin-piping-2026-12-14.webp', kind: 'Photo'},
  ]},
+ {g: 'Gas water heater (Rinnai, CRC)', items: [
+  {date: '2026-12-15', t: 'CRC tax invoice + service report C263041: gas heater installed, safe to use', s: 'Customers’ Right Choice Pte Ltd (City Energy’s installer), 15 Dec 10:45am–12:44pm. Rinnai REU2008, serial 26.03-100129. Old Paloma removed; hot water output OK; no gas leak. Statement of Safe to Use under the Gas (Supply) Regulations, gas licence GR/0346/2020. S$600 + 9% GST = S$654, paid by PayNow. Name, contact, address, bank and signature hidden.', href: '/files/crc-gas-heater-install-c263041.webp', kind: 'Photo'},
+ ]},
  {g: 'Lighting: LED strips (bought by the electrician, not our money)', items: [
   {date: '2026-12-13', t: 'Starworld invoice CS2612-353: COB LED strip + drivers (for future replacements)', s: 'Bought by John (I-Niche) himself, already in his price: not in our totals. Starworld Lighting (Ros Merah), Taman Johor Jaya, JB, 13 Dec, RM326 cash. Strip: BPCOB-10M-24V-320D-82, COB strip IP20, 24 V, 320 LEDs/m, CRI 80, 8 mm wide, 10 m per pack × 4 (40 m). Drivers (24 V, for COB strip): 3 × 100 W, 3 × 200 W, 1 × 60 W. Colour temperature not on the invoice. Warranty: new LED and/or driver, 1-to-1 exchange. Address hidden.', href: '/files/starworld-led-strip-cs2612-353.webp', kind: 'Photo'},
   {date: '2026-12-13', t: 'Starworld invoice CS2612-354: aluminium strip profiles', s: 'Bought by John himself, not our money. RM468 cash: 13 × 3 m aluminium LED strip casing profile, surface mount, code 0.5-S-1616-SV+WH (16 × 16 mm, silver body, white cover), 39 m in all. Address hidden.', href: '/files/starworld-led-profile-cs2612-354.webp', kind: 'Photo'},
@@ -62,7 +65,7 @@ export const VENDORS = [
  {g: 'Did work at the flat', items: [
   ['I-Niche Design (John)', 'Main renovation contractor, Dec 2026: tiling + grout, vinyl, painting, glass, doors, bathroom fittings. Final S$20,000 (quote 4 Dec).'],
   ['LCL (plumber, through John)', 'Bathroom fittings + yard robot water point angle valve, Tue 15 Dec.'],
-  ['CRC (City Energy installer)', 'Rinnai REU-2008W-RS gas water heater install, Tue 15 Dec, S$654 cash (old Paloma removed).'],
+  ['CRC (City Energy installer)', 'Customers’ Right Choice Pte Ltd: Rinnai REU-2008W-RS gas water heater install, Tue 15 Dec, S$654 by PayNow (invoice C263041; old Paloma removed, all checks OK). Kitchen + hot water specialists.'],
   ['Extralect Electrical & Plumbing (Uncle William, Lim Cheng Chuan)', 'Daikin iSmile Eco+ System 3 aircon, 11–14 Dec, S$4,600 (invoice 2026-1073). Also does electrical + plumbing.'],
   ['Mr Yap', 'Window rubber seals, about 15 casement panels, 14–16 Dec, S$2,500.'],
   ['Electrician (through John)', 'Lights, sockets, LED strips (Starworld strip + drivers, see Lighting below), Thu 17 Dec.'],

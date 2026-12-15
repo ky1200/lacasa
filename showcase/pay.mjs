@@ -115,7 +115,7 @@ export const PAY_MANUAL = [
  [/Heritage Bathroom/i, true, [['PUW-GM.1006 mushroom stopper, gunmetal, no overflow', '2 × S$28 (invoice SO58096)', 56], ['FT-0103 1¼" PVC bottle trap (basin)', '2 pcs, no charge', 0]]],
  [/Audio House|OCBC/i, false, [['LG 75" QNED TV 75QNED86BSA', 'Audio House, 2 Dec', 2939], ['Panasonic washer NA-24VDW1BSG + fridge NR-BX471HWKS', 'One price for both', 2010]]],
  [/^City Energy \(Rinnai/i, false, [['Rinnai REU-2008W-RS gas water heater', 'City Energy, receipt #7-8693', 1487]]],
- [/City Energy installer/i, false, [['Installation by the City Energy agent', 'Replace the old Paloma', 600], ['GST 9%', '', 54]]],
+ [/City Energy installer/i, false, [['Installation by CRC (City Energy agent), labour + transport', 'Invoice C263041, 15 Dec: old Paloma removed', 600], ['GST 9%', 'Paid by PayNow', 54]]],
  [/Steigen/i, false, [['Steigen Halo Mini drying rack, installed', '4 × S$271 by GrabPayLater', 1084]]],
  [/Be Mitey/i, false, [['Post-renovation cleaning, whole flat (980 sq ft)', 'Tue 22 Dec 3pm', 425], ['10% discount', '', -42.5], ['GST 9%', '', 34.43]]],
  [/Aircon/i, false, [['Daikin iSmile Eco+ System 3 (MKM75ZVMG + 3 × CTKM25ZVMG), supply + install to 3 rooms', 'Joined to the existing pipes (invoice 2026-1073)', 3600], ['Dismantle 2 Daikin 9,000 BTU wall fan coils, chemical wash, gas top-up, test', '', 400], ['New insulated piping, bedroom 2 to the outdoor unit', '', 600]]],
