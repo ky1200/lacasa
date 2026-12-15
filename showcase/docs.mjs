@@ -42,8 +42,13 @@ export const DOCS = [
   {date: '2026-12-11', t: 'Heritage Lighting delivery order DO29663 (SO31673)', s: 'Fully paid: 1 Youkain YJ-1016 bathroom fan + light (common bathroom). Address, names and phones hidden.', href: '/files/heritage-lighting-do29663-2026-12-11.webp', kind: 'Photo'},
  ]},
  {g: 'Aircon (Daikin, Uncle William)', items: [
+  {date: '2026-12-15', t: 'Aircon payment: S$4,600 bank transfer (paid in full)', s: 'Paid 15 Dec 9:39am by bank transfer (UEN) to Extralect Electrical n Plumbing System Pte Ltd (UEN 200307443E), ref 2612153011674253. S$100 more than the S$4,500 quote. Account number hidden.', href: '/files/aircon-payment-2026-12-15.webp', kind: 'Screenshot'},
   {date: '2026-12-14', t: 'Daikin box labels: model + serial numbers (for the warranty)', s: 'Outdoor MKM75ZVMG serial E010340; indoor CTKM25ZVMG × 3, serials E027248, E027259, E027426. iSmile Eco+ System 3, installed 11–14 Dec. Register at ewarranty.daikin.com.sg within 14 days of install.', href: '/files/daikin-labels-2026-12-14.webp', kind: 'Photo'},
   {date: '2026-12-14', t: 'New aircon piping above the ceiling', s: 'Armaflex Class insulated copper pipes + drain hose, seen through the ceiling hole (suggested: access panel there instead of patching).', href: '/files/daikin-piping-2026-12-14.webp', kind: 'Photo'},
+ ]},
+ {g: 'Lighting: LED strips (bought by the electrician, not our money)', items: [
+  {date: '2026-12-13', t: 'Starworld invoice CS2612-353: COB LED strip + drivers (for future replacements)', s: 'Bought by John (I-Niche) himself, already in his price: not in our totals. Starworld Lighting (Ros Merah), Taman Johor Jaya, JB, tel 010-8287788, 13 Dec, RM326 cash. Strip: BPCOB-10M-24V-320D-82, COB strip IP20, 24 V, 320 LEDs/m, CRI 80, 8 mm wide, 10 m per pack × 4 (40 m). Drivers (24 V, for COB strip): 3 × 100 W, 3 × 200 W, 1 × 60 W. Colour temperature not on the invoice. Warranty: new LED and/or driver, 1-to-1 exchange. Address hidden.', href: '/files/starworld-led-strip-cs2612-353.webp', kind: 'Photo'},
+  {date: '2026-12-13', t: 'Starworld invoice CS2612-354: aluminium strip profiles', s: 'Bought by John himself, not our money. RM468 cash: 13 × 3 m aluminium LED strip casing profile, surface mount, code 0.5-S-1616-SV+WH (16 × 16 mm, silver body, white cover), 39 m in all. Address hidden.', href: '/files/starworld-led-profile-cs2612-354.webp', kind: 'Photo'},
  ]},
  {g: 'The flat', items: [
   {date: '2026-11-25', t: 'Main door (same design as ours)', s: 'Timber door, long pull bar, euro key cylinder: a mortise lock. Used to choose the smart lock.', href: D('14EMdu74yY0HqPhph5pkL0-E49tjeMIir'), kind: 'Photo'},

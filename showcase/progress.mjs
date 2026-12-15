@@ -64,7 +64,7 @@ export const STAGES = [
   {t: 'Robot (Dreame X50 Ultra) + drying rack (Steigen Halo Mini): bought 2 Dec', date: '2026-12-02', todo: 'black-friday'},
   {t: 'TV LG 75" QNED86, washer Panasonic 12 kg, fridge Panasonic 416 L: bought 2 Dec at Audio House', date: '2026-12-02', todo: 'tv-decide'},
   {t: 'Aircon installed 11–14 Dec: Daikin System 3, all 3 cold (serials on Documents)', date: '2026-12-14', done: true},
-  {t: 'Pay William S$4,500 after Tue test', date: '2026-12-15', todo: 'aircon'},
+  {t: 'Aircon paid 15 Dec: S$4,600 by bank transfer', date: '2026-12-15', done: true},
   {t: 'Register the Daikin warranty', date: '2026-12-15', todo: 'aircon-warranty'},
   {t: 'Pair the aircons in the Daikin app (after Wi-Fi)', date: '2026-12-16', todo: 'aircon-app'}]},
  {id: 'movein', n: 'Moving in', steps: [
