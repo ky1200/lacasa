@@ -44,7 +44,7 @@ export const DOCS = [
   {date: '2026-12-11', t: 'Heritage Lighting delivery order DO29663 (SO31673)', s: 'Fully paid: 1 Youkain YJ-1016 bathroom fan + light (common bathroom). Address, names and phones hidden.', href: '/files/heritage-lighting-do29663-2026-12-11.webp', kind: 'Photo'},
  ]},
  {g: 'Windows (Mr Yap)', items: [
-  {date: '2026-12-15', t: 'Window seals balance: S$1,900 PayNow (work done)', s: 'Paid 15 Dec 2:21pm to Mr Yap, ref 2612153015919325. S$100 less than the S$2,000 balance (discount? to confirm); with the S$500 deposit, S$2,400 in all. Paid by Mum. Phone and account numbers hidden.', href: '/files/windows-balance-paynow-2026-12-15.webp', kind: 'Screenshot'},
+  {date: '2026-12-15', t: 'Window seals balance: S$1,900 PayNow (work done)', s: 'Paid 15 Dec 2:21pm to Mr Yap, ref 2612153015919325. S$100 less than the S$2,000 balance (discount from Mr Yap); with the S$500 deposit, S$2,400 in all. Paid by Mum. Phone and account numbers hidden.', href: '/files/windows-balance-paynow-2026-12-15.webp', kind: 'Screenshot'},
  ]},
  {g: 'Aircon (Daikin, Uncle William)', items: [
   {date: '2026-12-15', t: 'Aircon payment: S$4,600 bank transfer (paid in full)', s: 'Paid 15 Dec 9:39am by bank transfer (UEN) to Extralect Electrical n Plumbing System Pte Ltd (UEN 200307443E), ref 2612153011674253. Matches invoice 2026-1073 (S$4,600). Account number hidden.', href: '/files/aircon-payment-2026-12-15.webp', kind: 'Screenshot'},
