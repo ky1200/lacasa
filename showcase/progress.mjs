@@ -24,6 +24,8 @@ export const STAGES = [
   {t: 'Hacking (4, 7, 8 Dec)', date: '2026-12-08', auto: true},
   {t: 'Review John’s extra charges before any extra work', date: '2026-12-15', todo: 'iniche-extras'},
   {t: 'Bathroom fittings fitted (Tue 15 Dec)', date: '2026-12-15', todo: 'h-fit'},
+  {t: 'Window rubber seals done + paid (Mr Yap, 15 Dec)', date: '2026-12-15', done: true},
+  {t: 'Plumber 2nd visit: master shower set + common bidet seat', todo: 'plumber-2nd'},
   {t: 'Vinyl + painting (Wed 16 Dec)', date: '2026-12-16', auto: true},
   {t: 'Kitchen glass door', date: '2026-12-17', todo: 'h-kdoor'},
   {t: 'Shower screen + common bathroom glass panel', todo: 'h-glass'},

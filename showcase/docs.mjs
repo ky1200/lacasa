@@ -36,10 +36,15 @@ export const DOCS = [
   {date: '2026-11-21', t: 'V Haus sales order 03460, page 2 (terms)', s: 'Deposit non-refundable; full payment before delivery; defects within 3 days of delivery; storage charges after 14 days.', href: D('1PTjicya4RgQih0LloDY0TGhRSNB8XVt3'), kind: 'Photo'},
  ]},
  {g: 'Bathrooms (Heritage / RIGEL)', items: [
+  {date: '2026-12-15', t: 'Common toilet: bidet seat water inlet on the wrong side', s: 'Photos sent to Heritage 15 Dec: the angle valve is on the left, the Rigel bidet seat takes water on its right, and the bowl is flush to the wall, so no hose route. Plumber 2nd visit to fix (to-do plumber-2nd).', href: '/files/common-toilet-bidet-inlet-2026-12-15.webp', kind: 'Photo'},
+  {date: '2026-12-15', t: 'Bathroom door: Sorento gunmetal hook bar fitted', s: 'Fitted 15 Dec by the plumber. Small holes are visible beside the bar: ask John to fill and touch up.', href: '/files/bathroom-door-hook-bar-2026-12-15.webp', kind: 'Photo'},
   {date: '2026-12-14', t: 'Rigel delivery order DO213337049: toilet exchange', s: '2 × R-WO9030F one-piece WC suite, F-trap, delivered 14 Dec (replaces the wrong WO9030FA). Damage claims to Rigel within 7 working days: by Wed 23 Dec. Address, names and phones hidden.', href: '/files/rigel-toilet-do-2026-12-14.webp', kind: 'Photo'},
   {date: '2026-12-14', t: 'Rigel goods collection request RQ218305117: wrong toilets going back', s: '2 × R-WO9030FA (the wrong model) collected as an exchange, reason non-product defect, not mounted. Between Rigel and Heritage; nothing for us to pay. Address, names and phones hidden.', href: '/files/rigel-return-rq218305117-2026-12-14.webp', kind: 'Photo'},
   {date: '2026-12-11', t: 'Heritage Bathroom delivery order DO55280 (SO58096)', s: 'Fully paid. 2 R-WO9030F toilets (common with SCBD0104RPS bidet seat + L collar), 2 TSME2031 showers, 2 MXB8614 mixers, BC1260 + LV2613, BC7437 + LV7035 (+ chrome stopper), 2 PUW-GM.1006 stoppers, 2 FT-0103 bottle traps, free Tefal 4-pc cookware set. Address, names and phones hidden.', href: '/files/heritage-do55280-2026-12-11.webp', kind: 'Photo'},
   {date: '2026-12-11', t: 'Heritage Lighting delivery order DO29663 (SO31673)', s: 'Fully paid: 1 Youkain YJ-1016 bathroom fan + light (common bathroom). Address, names and phones hidden.', href: '/files/heritage-lighting-do29663-2026-12-11.webp', kind: 'Photo'},
+ ]},
+ {g: 'Windows (Mr Yap)', items: [
+  {date: '2026-12-15', t: 'Window seals balance: S$1,900 PayNow (work done)', s: 'Paid 15 Dec 2:21pm to Mr Yap, ref 2612153015919325. S$100 less than the S$2,000 balance (discount? to confirm); with the S$500 deposit, S$2,400 in all. Paid by Mum. Phone and account numbers hidden.', href: '/files/windows-balance-paynow-2026-12-15.webp', kind: 'Screenshot'},
  ]},
  {g: 'Aircon (Daikin, Uncle William)', items: [
   {date: '2026-12-15', t: 'Aircon payment: S$4,600 bank transfer (paid in full)', s: 'Paid 15 Dec 9:39am by bank transfer (UEN) to Extralect Electrical n Plumbing System Pte Ltd (UEN 200307443E), ref 2612153011674253. Matches invoice 2026-1073 (S$4,600). Account number hidden.', href: '/files/aircon-payment-2026-12-15.webp', kind: 'Screenshot'},
