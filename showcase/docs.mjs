@@ -48,12 +48,41 @@ export const DOCS = [
   {date: '2026-12-14', t: 'New aircon piping above the ceiling', s: 'Armaflex Class insulated copper pipes + drain hose, seen through the ceiling hole (suggested: access panel there instead of patching).', href: '/files/daikin-piping-2026-12-14.webp', kind: 'Photo'},
  ]},
  {g: 'Lighting: LED strips (bought by the electrician, not our money)', items: [
-  {date: '2026-12-13', t: 'Starworld invoice CS2612-353: COB LED strip + drivers (for future replacements)', s: 'Bought by John (I-Niche) himself, already in his price: not in our totals. Starworld Lighting (Ros Merah), Taman Johor Jaya, JB, tel 010-8287788, 13 Dec, RM326 cash. Strip: BPCOB-10M-24V-320D-82, COB strip IP20, 24 V, 320 LEDs/m, CRI 80, 8 mm wide, 10 m per pack × 4 (40 m). Drivers (24 V, for COB strip): 3 × 100 W, 3 × 200 W, 1 × 60 W. Colour temperature not on the invoice. Warranty: new LED and/or driver, 1-to-1 exchange. Address hidden.', href: '/files/starworld-led-strip-cs2612-353.webp', kind: 'Photo'},
+  {date: '2026-12-13', t: 'Starworld invoice CS2612-353: COB LED strip + drivers (for future replacements)', s: 'Bought by John (I-Niche) himself, already in his price: not in our totals. Starworld Lighting (Ros Merah), Taman Johor Jaya, JB, 13 Dec, RM326 cash. Strip: BPCOB-10M-24V-320D-82, COB strip IP20, 24 V, 320 LEDs/m, CRI 80, 8 mm wide, 10 m per pack × 4 (40 m). Drivers (24 V, for COB strip): 3 × 100 W, 3 × 200 W, 1 × 60 W. Colour temperature not on the invoice. Warranty: new LED and/or driver, 1-to-1 exchange. Address hidden.', href: '/files/starworld-led-strip-cs2612-353.webp', kind: 'Photo'},
   {date: '2026-12-13', t: 'Starworld invoice CS2612-354: aluminium strip profiles', s: 'Bought by John himself, not our money. RM468 cash: 13 × 3 m aluminium LED strip casing profile, surface mount, code 0.5-S-1616-SV+WH (16 × 16 mm, silver body, white cover), 39 m in all. Address hidden.', href: '/files/starworld-led-profile-cs2612-354.webp', kind: 'Photo'},
  ]},
  {g: 'The flat', items: [
   {date: '2026-11-25', t: 'Main door (same design as ours)', s: 'Timber door, long pull bar, euro key cylinder: a mortise lock. Used to choose the smart lock.', href: D('14EMdu74yY0HqPhph5pkL0-E49tjeMIir'), kind: 'Photo'},
   {date: '2026-11-25', t: 'Main door lock close-up', s: 'Euro-profile cylinder in a round plate.', href: D('1twaQde1BNY_66dQNXB4bOWEdZbL2OonW'), kind: 'Photo'},
+ ]},
+];
+
+// 15 Dec (K): who did each job, kept as a record for any future move or repair. Names only, no phone numbers.
+export const VENDORS = [
+ {g: 'Did work at the flat', items: [
+  ['I-Niche Design (John)', 'Main renovation contractor, Dec 2026: tiling + grout, vinyl, painting, glass, doors, bathroom fittings. Final S$20,000 (quote 4 Dec).'],
+  ['LCL (plumber, through John)', 'Bathroom fittings + yard robot water point angle valve, Tue 15 Dec.'],
+  ['CRC (City Energy installer)', 'Rinnai REU-2008W-RS gas water heater install, Tue 15 Dec, S$654 cash (old Paloma removed).'],
+  ['Extralect Electrical & Plumbing (Uncle William, Lim Cheng Chuan)', 'Daikin iSmile Eco+ System 3 aircon, 11–14 Dec, S$4,600 (invoice 2026-1073). Also does electrical + plumbing.'],
+  ['Mr Yap', 'Window rubber seals, about 15 casement panels, 14–16 Dec, S$2,500.'],
+  ['Electrician (through John)', 'Lights, sockets, LED strips (Starworld strip + drivers, see Lighting below), Thu 17 Dec.'],
+  ['StarHub', '5Gbps fibre + Mesh Wi-Fi (2 × TP-Link HB615), installed Wed 16 Dec.'],
+  ['Be Mitey Clean', 'Post-renovation cleaning, whole flat, Tue 22 Dec, S$416.93.'],
+  ['Dreame Singapore', 'X50 Ultra robot + water kit install in the yard, Wed 23 Dec.'],
+  ['Steigen', 'Halo Mini ceiling drying rack, installed after painting.'],
+ ]},
+ {g: 'Shops we bought from', items: [
+  ['Heritage Bathroom / Rigel', 'Toilets (R-WO9030F), basins, cabinets, showers, mixers; Heritage Lighting: bathroom fan.'],
+  ['City Energy (Plaza Singapura)', 'Rinnai gas water heater, 8 Dec.'],
+  ['V Haus Living (JB)', 'Sofa, dining set, KX L-shape wardrobe (order 03460).'],
+  ['ANZ Home Furniture (JB)', '3 Dunlopillo queen beds + storage frames (order 155571).'],
+  ['Audio House', 'LG 75" TV, Panasonic washer + fridge.'],
+  ['Plus Beauty Curtain (JB)', 'Curtains (living + KY) + queen bedsheets.'],
+  ['Yako Lighting Centre (JB)', 'Legrand Mallia Senses switches, sockets, doorbell switch.'],
+  ['Tampoi lighting shop (JB, T0447139)', 'Philips downlights, KDK + Mino fans, pendant.'],
+  ['Zhin Heng / Sorento Fullshun (JB)', 'Sorento floor traps, bidet sprays, bathroom accessories, door levers + locks.'],
+  ['Starworld Lighting (Ros Merah, JB)', 'LED COB strip, 24 V drivers, aluminium profiles (bought by the electrician).'],
+  ['Pertinent Law', 'Purchase lawyer (completed 3 Dec 2026).'],
  ]},
 ];
 
@@ -78,6 +107,7 @@ ${pageHead('docs',{title:'Documents',sub:`${n} receipts, orders, quotes and phot
 <div class="doc-btns"><a class="button primary doc-folder" href="${DOCS_FOLDER}" target="_blank" rel="noopener">Open the Drive folder ↗</a><a class="button secondary doc-folder" href="${DOCS_INDEX}" target="_blank" rel="noopener">Start-here index ↗</a></div>
 </header>
 <section class="doc-rules" id="rules" aria-labelledby="rules-h"><h2 id="rules-h">Renovation rules</h2><dl>${RULES.slice(0, 3).map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('')}</dl><details class="doc-rules-more"><summary>${RULES.length - 3} more rules: deposit, main door, office hours</summary><dl>${RULES.slice(3).map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('')}</dl></details></section>
+<details class="doc-rules doc-vendors" id="vendors"><summary><b>Who did what</b>: contractors and shops to use again</summary>${VENDORS.map(g => `<h3>${h(g.g)}</h3><dl>${g.items.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('')}</dl>`).join('')}</details>
 ${DOCS.map(g => `<section class="doc-group"><h2>${h(g.g)}</h2><ol class="doc-list">${g.items.map(row).join('')}</ol></section>`).join('')}
 </section>`;
 }
