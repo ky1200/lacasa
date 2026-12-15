@@ -67,7 +67,7 @@ export const VENDORS = [
   ['LCL (plumber, through John)', 'Bathroom fittings + yard robot water point angle valve, Tue 15 Dec.'],
   ['CRC (City Energy installer)', 'Customers’ Right Choice Pte Ltd: Rinnai REU-2008W-RS gas water heater install, Tue 15 Dec, S$654 by PayNow (invoice C263041; old Paloma removed, all checks OK). Kitchen + hot water specialists.'],
   ['Extralect Electrical & Plumbing (Uncle William, Lim Cheng Chuan)', 'Daikin iSmile Eco+ System 3 aircon, 11–14 Dec, S$4,600 (invoice 2026-1073). Also does electrical + plumbing.'],
-  ['Mr Yap', 'Window rubber seals, about 15 casement panels, 14–16 Dec, S$2,500.'],
+  ['Mr Yap', 'Window rubber seals, about 15 casement panels, 14–16 Dec, S$2,500. Care tip (K): clean any melted gasket residue with IPA (isopropyl alcohol).'],
   ['Electrician (through John)', 'Lights, sockets, LED strips (Starworld strip + drivers, see Lighting below), Thu 17 Dec.'],
   ['StarHub', '5Gbps fibre + Mesh Wi-Fi (2 × TP-Link HB615), installed Wed 16 Dec.'],
   ['Be Mitey Clean', 'Post-renovation cleaning, whole flat, Tue 22 Dec, S$416.93.'],
