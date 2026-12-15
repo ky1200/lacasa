@@ -2155,3 +2155,12 @@ details.pay-block>summary h2{margin:8px 0}
 
 .bath-heights{border-top-color:var(--moss)}.bath-heights h3{margin-top:14px}.bath-heights li{margin:6px 0;line-height:1.5}
 .doc-vendors>summary{cursor:pointer;min-height:44px;display:block;padding-top:10px;font-size:16px;color:var(--sumi)}.doc-vendors h3{font-size:15px;margin:12px 0 6px;color:var(--moss)}
+
+.doc-warranty .w-sub{margin:0 0 8px;font-size:14px;color:var(--body)}
+.w-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.w-item{padding:10px 12px;border-radius:12px;border:1px solid #d9d4ca;background:#fbfaf7}
+.w-item.w-reg{border-color:var(--moss);border-width:2px}
+.w-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:6px}.w-top b{font-size:15px;color:var(--sumi);line-height:1.35}
+.w-tag{flex:none;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#ece8df;color:var(--sumi);white-space:nowrap}
+.w-reg .w-tag{background:var(--moss);color:#fff}
+.w-item dl{gap:4px}.w-item dt{font-size:12.5px}.w-item dd{font-size:14px}
