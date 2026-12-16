@@ -2209,3 +2209,4 @@ details.pay-block>summary h2{margin:8px 0}
 .ck-note>summary{cursor:pointer;min-height:32px;display:inline-flex;align-items:center;font-weight:700;color:var(--c-check)}
 .ck-note p{margin:2px 0 6px;line-height:1.45}
 .ck-ev{padding-top:4px;padding-bottom:4px}
+.hq-tile-line{overflow-wrap:anywhere}
