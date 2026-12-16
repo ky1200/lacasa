@@ -2164,3 +2164,48 @@ details.pay-block>summary h2{margin:8px 0}
 .w-tag{flex:none;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#ece8df;color:var(--sumi);white-space:nowrap}
 .w-reg .w-tag{background:var(--moss);color:#fff}
 .w-item dl{gap:4px}.w-item dt{font-size:12.5px}.w-item dd{font-size:14px}
+
+/* ---------- Home, 16 Dec: what's next first ---------- */
+.hq-main{grid-template-columns:1fr 1fr}
+.hq-main .hq-tile{min-height:118px}
+.hq-minor{grid-template-columns:repeat(2,1fr);margin-top:6px}
+.hq-minor>h2{grid-column:1/-1;margin:4px 0 0;font-size:15px;color:var(--muted);font-weight:700}
+.hq-minor .hq-tile{min-height:0;padding-bottom:10px}
+.hq-minor .hq-tile-top{padding:7px 10px;margin-bottom:2px}
+.hq-minor .hq-tile-top b{font-size:13.5px}
+.hq-minor .hq-tile>strong{font-size:16px}
+.hq-minor .hq-tile-line{font-size:12.5px}
+.hq-minor .look-palette{height:22px!important}
+.hq-h-link{float:right;font-size:13.5px;font-weight:700;color:var(--c-pay);text-decoration:none;padding:2px 0}
+.hq-up .hq-h-link{color:var(--c-schedule)}
+.hq-money{list-style:none;margin:0;padding:0;display:grid}
+.hq-money li+li{border-top:1px solid #eeebe4}
+.hq-money a{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;min-height:52px;padding:8px 2px;color:var(--body);text-decoration:none;font-size:15px;line-height:1.3}
+.hq-money .hq-when{color:var(--c-pay)}
+.hq-mto{display:grid;gap:1px;min-width:0}.hq-mto b{color:var(--sumi)}.hq-mto small{font-size:12.5px;color:var(--muted)}
+.hq-amt{display:grid;justify-items:end;font-weight:700;color:var(--sumi);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hq-amt small{font-weight:400;font-size:12px;color:var(--muted)}
+.hq-money li.is-late .hq-when{color:var(--warn)}
+.hq-upl{list-style:none;margin:0;padding:0;display:grid}
+.hq-upl>li{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 2px;align-items:start}
+.hq-upl>li+li{border-top:1px solid #eeebe4}
+.hq-upl ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hq-upl ul li{position:relative;padding-left:12px;font-size:14.5px;line-height:1.35;color:var(--sumi)}
+.hq-upl ul li::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;border-radius:50%;background:var(--pc)}
+.hq-upl .hq-t{font-size:12.5px;font-weight:700;color:var(--muted)}
+@media (min-width:760px){.hq-main{grid-template-columns:repeat(4,1fr)}.hq-minor{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1000px){.hq-pay{grid-column:1}.hq-up{grid-column:2;grid-row:auto}.hq-next:not(.hq-pay):not(.hq-up){grid-column:2;grid-row:auto}.hq-main,.hq-minor{grid-column:1/-1}.hq-days{grid-column:1}}
+/* To-do list, 16 Dec: next two weeks day by day */
+.ck-next .ck-day{margin-top:10px}
+.ck-day h3{margin:0 0 6px;font-size:15.5px;color:var(--sumi)}
+.ck-day h3 span{color:var(--c-check)}
+.ck-day.is-today{padding:10px;border-radius:14px;background:#fbf3f7}
+.ck-ev .ck-text b{font-weight:500;padding-left:14px;position:relative}
+.ck-ev .ck-text b::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.ck-evt{font-size:12.5px;font-weight:700;color:var(--muted)}
+.ck-more-link{margin:10px 0 0;text-align:right}.ck-more-link a{font-weight:700;color:var(--c-schedule);text-decoration:none}
+@media (min-width:1000px){.hq{grid-auto-flow:row dense}.hq .hq-next{grid-row:auto}}
+.ck-note{margin:-2px 0 6px 44px;font-size:13px;color:var(--muted)}
+.ck-note>summary{cursor:pointer;min-height:32px;display:inline-flex;align-items:center;font-weight:700;color:var(--c-check)}
+.ck-note p{margin:2px 0 6px;line-height:1.45}
+.ck-ev{padding-top:4px;padding-bottom:4px}

@@ -15,6 +15,7 @@ export const ICON = {
  look: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><path d="M7.5 11h.01M10.5 7.5h.01M15 8h.01"/>',
  earlier: '<path d="M4 4h16v4H4zM5 8v12h14V8M10 12h4"/>',
  check: '<path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>',
+ ruler: '<path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="M7 12l2 2M10 9l1.5 1.5M13 6l2 2"/>',
  more: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
  cube: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/>',
 };
@@ -22,22 +23,22 @@ export const ico = (k, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox
 
 // key = the `active` name used by render.mjs. sub = what the page is for, in a few plain words.
 export const SECTIONS = [
- {key: 'home', href: '/', name: 'Home', sub: 'What is happening now and next'},
- {key: 'schedule', href: '/schedule', name: 'Calendar', sub: 'Who comes when'},
+ {key: 'home', href: '/', name: 'Home', sub: 'What is happening now and what comes next'},
+ {key: 'check', href: '/check', name: 'To-do list', tab: 'To-do', sub: 'What to do next, day by day, and what John still has to finish'},
+ {key: 'pay', href: '/pay', name: 'Money', tab: 'Money', sub: 'What is due next, every order and every balance'},
+ {key: 'sizes', href: '/sizes', name: 'Sizes', sub: 'Real sizes of the rooms and of everything we bought'},
+ {key: 'schedule', href: '/schedule', name: 'Calendar', sub: 'Who comes when: deliveries, installs, move-in'},
+ {key: 'buy', href: '/buy', name: 'To-buy list', tab: 'To-buy', sub: 'What is left to buy, and everything bought'},
  {key: 'plan', href: '/plan', name: 'Floor plan', tab: 'Plan', sub: 'The layout to scale, and the 3D view'},
- {key: 'buy', href: '/buy', name: 'To-buy list', tab: 'To-buy', sub: 'What is left to buy, room by room'},
- {key: 'pay', href: '/pay', name: 'Payments', tab: 'Pay', sub: 'Paid, due next, and every balance'},
  {key: 'progress', href: '/progress', name: 'Progress', sub: 'Every step from keys to move-in'},
- {key: 'check', href: '/check', name: 'To-do list', sub: 'What to do next, measurements, lights plan, where to buy'},
- {key: 'bath', href: '/bathrooms', name: 'Bathrooms', sub: 'Fittings for both bathrooms, where to buy'},
- {key: 'sizes', href: '/sizes', name: 'Sizes', sub: 'Real sizes of what we bought, chose or own'},
- {key: 'docs', href: '/docs', name: 'Documents', sub: 'Receipts, orders, quotes, reno rules'},
+ {key: 'docs', href: '/docs', name: 'Documents', sub: 'Receipts, warranties, who did what'},
+ {key: 'bath', href: '/bathrooms', name: 'Bathrooms', sub: 'Fittings for both bathrooms (bought and fitted)'},
  {key: 'research', href: '/research', name: 'Research', sub: 'Options we compared, picks first'},
  {key: 'look', href: '/look', name: 'Mood board', sub: 'Colours, floor, sofa, curtains'},
  {key: 'earlier', href: '/earlier', name: 'Archive', sub: 'Old voting pages and past day plans'},
 ];
 export const section = key => SECTIONS.find(s => s.key === key) ?? SECTIONS[0];
-const ICON_OF = {schedule: 'schedule', plan: 'plan', buy: 'buy', pay: 'pay', progress: 'progress', check: 'check', bath: 'bath', docs: 'docs', sizes: 'plan', research: 'research', look: 'look', earlier: 'earlier', home: 'home'};
+const ICON_OF = {schedule: 'schedule', plan: 'plan', buy: 'buy', pay: 'pay', progress: 'progress', check: 'check', bath: 'bath', docs: 'docs', sizes: 'ruler', research: 'research', look: 'look', earlier: 'earlier', home: 'home'};
 export const iconOf = key => ICON_OF[key] ?? 'home';
 
 // Page header: colour chip with the page icon, the title, one line on what the page is for.

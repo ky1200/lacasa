@@ -20,7 +20,7 @@ export const BATH_MY = [
  ['Master hand bidet + 2-way valve', 'Sorento SRT62-GM gunmetal (JB), estimate', 57],
  ['Mirror cabinets ×2', 'IKEA ENHET, no light, no power point', 340],
  ['Towel bar, roll holder, hook ×2', 'Sorento gunmetal (JB); compare the shade with the RIGEL taps', 158],
- ['Common bathroom fan + light', 'Youkain YJ-668H 36" (Heritage S$168)', 168],
+ ['Common bathroom fan + light', 'Youkain YJ-1016 (Heritage Lighting S$168)', 168],
 ];
 export const bathSum = rows => rows.reduce((a, r) => a + r[2], 0);
 // Malaysia prices checked 26 Nov 2026 (RIGEL Malaysia eStore rigel-estore.com, IKEA Malaysia), at RM3.17 = S$1.
@@ -43,9 +43,19 @@ export const BATH_JB = [
 export function bathroomsPage(v = {}, ro = false) {
  const row = ([what, pick, p]) => `<tr><td><b>${what}</b><small>${pick}</small></td><td>${sgd(p)}</td></tr>`;
  return `<section class="bath-page">
-${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmetal: what to buy, and where.'})}
+${pageHead('bath',{title:'Bathrooms',sub:'Both bathrooms in gunmetal: fitted 15 Dec. What is still open, then the records.'})}
+<section class="bath-card bath-now" id="bath-now" aria-labelledby="bath-now-h"><h2 id="bath-now-h">Still open (16 Dec)</h2>
+<ul>
+<li><b>Plumber 2nd visit (LCL, via John), date TBC:</b> fix the master shower set, and the common bidet seat (its water inlet is on the right, the angle valve on the left). Asking Heritage + Rigel for a left-inlet seat; or keep the hand spray only.</li>
+<li><b>Rigel warranty cards:</b> fill in and send by <b>Sat 19 Dec</b> (or ask Heritage).</li>
+<li><b>Rigel damage claims</b> on the new toilets: by <b>Wed 23 Dec</b>.</li>
+<li><b>Master mirror cabinet:</b> KX still to buy (IKEA ENHET 60 × 17 × 75 cm), then John or ourselves fit it. Mirror centre about 145 cm.</li>
+<li><b>Small holes</b> beside the door hook bar: ask John to fill them before the keys come back (Fri 18 Dec).</li>
+<li><b>Glass:</b> common fixed panel + master shower screen: ask John the date (on the <a href="/check#ck-handover">punch list</a>).</li>
+</ul></section>
+<details class="bath-card sec-fold" id="bath-plan-fold"><summary><h2>The plan (2 Dec)</h2><small>done</small></summary>
 
-<section class="bath-plan" aria-labelledby="bath-plan-h"><h2 id="bath-plan-h">The plan (2 Dec)</h2>
+<section class="bath-plan" aria-labelledby="bath-plan-h"><h2 id="bath-plan-h" class="sr-only">The plan (2 Dec)</h2>
 <ol class="bath-steps">
 <li><b>Toilets</b><span>RIGEL R-WO9030F one-piece rimless, bought at Heritage 6 Dec (common one with a manual bidet seat). Setting-out (John, 4 Dec): common about 100 mm, master about 240 mm, both S-trap; Gallant takes 75–250 mm.</span></li>
 <li><b>Showers + basin taps</b><span>Gunmetal shower sets and basin mixers from Heritage Bathroom Gallery, in one written quote.</span></li>
@@ -54,9 +64,9 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 <li><b>Vanities + mirror cabinets</b><span>After measuring the basin walls on 3 Dec. On site by 11–12 Dec for installation.</span></li>
 </ol>
 <p class="bath-total-line">All in Singapore would be about <b>${sgd(cmpTarget())}</b> + mirror cabinets ≈ S$800; buying the small fittings in JB saves about S$600.</p>
-</section>
+</section></details>
 
-<section class="bath-card bath-heights" id="fitting-heights" aria-labelledby="fh-h"><h2 id="fh-h">Fitting heights for John (Tue 15 Dec)</h2>
+<details class="bath-card sec-fold bath-heights" id="fitting-heights"><summary><h2 id="fh-h">Fitting heights (used Tue 15 Dec)</h2><small>keep for repairs</small></summary>
 <p class="muted">All heights from the finished floor (master shower: from the sunken shower floor). Planned 11 Dec for KY 165 + KS 180 (common) and KX 150 (master). Mark each spot on the wall with John before he drills.</p>
 <h3>Measure on Mon 14 Dec first</h3>
 <ul><li>Common: height of the <b>half-height shower wall</b> (top edge), and the ceiling height.</li>
@@ -80,7 +90,7 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Fittings for both bathrooms in gunmeta
 <li>Run every tap and both showers 5 minutes: no drips under the basins (bottle traps), pop-up plugs open and close, thermostat set to 38 °C, hot on the left.</li>
 <li>All gunmetal pieces the same shade; clear silicone neat along the basin tops, the half-height wall and the shower floor.</li>
 <li>Photos of every fitting for the records.</li></ul>
-</section>
+</details>
 
 <details class="bath-card sec-fold" id="split"><summary><h2>Bought and still to buy</h2><small>updated 6 Dec</small></summary>
 <p><b>Bought 6 Dec at Heritage (invoice SO58096): S$4,340 with GST, paid in full on delivery.</b> Shopee toilet order cancelled.</p>

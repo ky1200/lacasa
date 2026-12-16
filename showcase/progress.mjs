@@ -22,7 +22,7 @@ export const STAGES = [
   {t: 'Sign the final quote, pay 10% (3 Dec evening)', date: '2026-12-03', todo: 'sign'},
   {t: 'Site check on 3 Dec, results to I-Niche', date: '2026-12-04', todo: 'tell-iniche'},
   {t: 'Hacking (4, 7, 8 Dec)', date: '2026-12-08', auto: true},
-  {t: 'Review John’s extra charges before any extra work', date: '2026-12-15', todo: 'iniche-extras'},
+  {t: 'Review John’s extra charges before paying the balance', date: '2026-12-18', todo: 'iniche-extras'},
   {t: 'Bathroom fittings fitted (Tue 15 Dec)', date: '2026-12-15', todo: 'h-fit'},
   {t: 'Window rubber seals done + paid (Mr Yap, 15 Dec)', date: '2026-12-15', done: true},
   {t: 'Plumber 2nd visit: master shower set + common bidet seat', todo: 'plumber-2nd'},
@@ -68,7 +68,7 @@ export const STAGES = [
   {t: 'Aircon installed 11–14 Dec: Daikin System 3, all 3 cold (serials on Documents)', date: '2026-12-14', done: true},
   {t: 'Aircon paid 15 Dec: S$4,600 by bank transfer', date: '2026-12-15', done: true},
   {t: 'Gas water heater installed 15 Dec (Rinnai, by CRC): hot water + no gas leak OK, S$654 paid', date: '2026-12-15', done: true},
-  {t: 'Register the Daikin warranty', date: '2026-12-15', todo: 'aircon-warranty'},
+  {t: 'Register the Daikin warranty', date: '2026-12-17', todo: 'aircon-warranty'},
   {t: 'Pair the aircons in the Daikin app (after Wi-Fi)', date: '2026-12-16', todo: 'aircon-app'}]},
  {id: 'movein', n: 'Moving in', steps: [
   {t: 'Electricity and water on', date: '2026-12-05', todo: 'sp'},

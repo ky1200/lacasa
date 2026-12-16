@@ -32,11 +32,11 @@ test('to-do list (/check): shared ticks, K\'s lists first, info rows without box
  assert.equal(new Set(ids).size, ids.length, 'ids are unique');
  const keys = buyKeys();
  for (const id of ids) {assert.ok(keys.has('t:' + id), id); assert.ok(validBuyValue(keys.get('t:' + id), '1'));}
- const html = page('/check', {'t:c-f-paint': '1', 't:c-tiles': '1'});
+ const html = page('/check', {'t:c-f-paint': '1', 't:c-tiles': '1', 't:h-fit': '1'});
  assert.match(html, /<h1>To-do list<\/h1>/);
  assert.match(html, /data-tick="t:c-f-paint" checked/);
  assert.match(html, /data-tick="t:c-tiles" checked/);
- assert.ok(html.indexOf('id="ck-first"') < html.indexOf('id="ck-keys-day"'), 'own lists before keys day');
+ assert.ok(html.indexOf('id="ck-next"') < html.indexOf('id="ck-handover"') && html.indexOf('id="ck-handover"') < html.indexOf('id="ck-keys-day"'), 'next two weeks, then the punch list, then the old lists');
  assert.doesNotMatch(html.match(/id="ck-measured"[\s\S]*?<\/section>/)[0], /data-tick=/, 'measurements have no tick box');
  assert.match(html, /<details class="ck-group ck-fold ck-past" id="ck-keys-day">/);
  assert.match(html, /<b data-tick-count>1 of \d+<\/b>/);
@@ -66,7 +66,7 @@ test('home: where the move stands, to-do list button, older to-dos tick in place
  assert.match(html, /<details class="hq-older">[\s\S]*?data-tick="t:quote2"/);
  assert.doesNotMatch(html, /TV wall/, 'the TV feature wall was dropped on 2 Dec');
  const after = homePage({}, '2026-12-10');
- assert.match(after, /<h1>Renovation month<\/h1>/);
+ assert.match(after, /<h1>Move in in 20 days<\/h1>/);
  assert.match(after, /Open the to-do list/);
 });
 

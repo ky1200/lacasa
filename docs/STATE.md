@@ -254,3 +254,9 @@ Backbone, editor rules, real draft content, sample content and research standard
 - Every link and price re-checked 19 Nov. Changes: aircon pick now Mega Discount Store S$3,510 installed (code 7NV0 to 30 Nov); LG C6 65" S$3,254; HomePod S$499 each; Hitachi fridge COURTS S$989; Panasonic fridge S$989; Fanco Dono S$199; IKEA ENHET S$170; RIGEL items now from the official RIGEL e-store (toilet S$525, basin S$240, showers S$450/S$400); bidet = American Standard DuoSTiX S$49.
 - Photos: one per item/option in public/images/buy (webp), mapped in showcase/buy-images.mjs by "<item id>#<option index>"; ex:true = example photo. Tap opens the shared photo viewer; option photos swipe as a group.
 - Sale and buy dates calendar (Nov–Dec), colour per room (ROOM_COLOURS in buy.mjs), sticky bar shows "Not counted: S$x" and estimates. Word "rough" replaced with "Estimate".
+
+## 16 Dec 2026 — Site refocused on what's next
+- K: money, sizes and to-do are the main pages. Tab bar now Home, To-do, Money, Sizes, Calendar + ⋯ More (To-buy, Floor plan, Progress, Documents, Bathrooms, Research, Mood board, Archive). Payments page renamed Money.
+- Home: move-in countdown, 4 main tiles, today/tomorrow, Money due next, Coming up (two weeks by day), next steps; other pages in a small "More pages" row.
+- /check: "Next 2 weeks, day by day" (calendar + dated to-dos, notes folded), then John's punch list, no-date to-dos, past-date to-dos (folded); the 3–15 Dec lists folded at the bottom.
+- /sizes regrouped (arriving soon, fitted, still to choose, owned); /bathrooms leads with what is still open; warranties fixed (LG 75QNED86, Panasonic fridge). New to-do lift-book.
