@@ -41,7 +41,7 @@ export const SPECS = [
   {k: 'TV', v: 'LG 75QNED86BSA, 75" Mini LED', n: '167.7 W × 96.5 H × 3.1 D cm; VESA 400 × 300; delivery Mon 21 Dec'},
   {k: 'Sofa', v: 'V Haus 2233A, fabric RU002 Almond, + extra armrest', n: '270 L × 130 D × 107 H cm; delivery Mon 21 Dec'},
   {k: 'Curtains', v: 'Plus Beauty Curtain (JB), blackout, ceiling track', n: 'Invoice 000051 (13 Dec); colour #02 Cream or #04 Sand'},
-  {k: 'Streaming + speakers', v: 'Apple TV 4K (128 GB, Ethernet) + 2 × HomePod (2nd gen) + 2 × HomePod mini', n: 'To buy by Sat 19 Dec'},
+  {k: 'Home hub + speakers', v: '2 × HomePod mini 2 (home hub for the U400 hands-free unlock), then 2 × HomePod (2nd gen) + Apple TV 4K (128 GB, Ethernet)', n: 'Minis by Sat 19 Dec; HomePods + Apple TV in January 2027 (out of stock)'},
  ]},
  {id: 'dining', name: 'Dining', rows: [
   paint(0), {k: 'Pendant light', v: 'YH009 48W 3-colour linear pendant, 100 cm', n: 'Hang 75–85 cm above the table'},
