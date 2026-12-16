@@ -1,0 +1,124 @@
+// /specs "Home specs" (K, 16 Dec: "why is all my information not standard? where do i find my paint codes and
+// colour?"). One standard sheet per room: paint (brand, colour name, code), floor, lights, fans, fittings,
+// appliances and furniture with model numbers, sizes and serials. Each line has the same 3 parts:
+// what it is (k), the exact product (v), extra facts (n). Prices live on Money; warranties on Documents.
+import {pageHead} from './ui.mjs';
+import {ROOM_SIZES} from './plan-data.mjs';
+const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+const WALL = 'Nippon Paint Odour-less All-in-1';
+export const PAINTS = [
+ {code: 'NP OW 1003P', name: 'Hush White', where: 'Living, dining, kitchen, hallway, entrance', sw: '#eee8dc'},
+ {code: 'NP OW 2274P', name: 'Tranquil Moment', where: 'KY room', sw: '#e4ddd0'},
+ {code: 'NP OW 1082P', name: 'Ash White', where: 'KX room', sw: '#e9e7e1'},
+ {code: 'NP N 3208P', name: 'Bonito Flakes', where: 'KS room', sw: '#e3d3bd'},
+];
+const paint = i => ({k: 'Wall paint', v: `${WALL}, ${PAINTS[i].name} ${PAINTS[i].code}`, n: 'Tinted at Nippon Paint Service Centre 1 (7 Dec), 5 L tin', sw: PAINTS[i].sw});
+const GROUT = {k: 'Grout', v: 'Mapei Keracolor SF 111 Silver Grey', n: '2 kg bag, code 37-1107; unsanded, joints up to 4 mm (regrouted Dec 2026)'};
+const VINYL = {k: 'Floor', v: 'Haro Floor H852 vinyl, 5 mm, light grey oak', n: 'Laid 16 Dec with matching skirting'};
+const ANTIMOULD = {k: 'Ceiling paint', v: 'Nippon Odour-less Anti-Mould Ceiling White', n: '20 L pail'};
+const DOWN = n => ({k: 'Downlights', v: `Philips Meson 59464 13W 3-colour${n ? ` × ${n}` : ''}`, n: 'Tampoi Lighting (JB), 9 Dec'});
+const AC = {k: 'Aircon (indoor)', v: 'Daikin CTKM25ZVMG, 9,000 BTU (iSmile Eco+ System 3)', n: 'Indoor serials (one per room): E027248, E027259, E027426'};
+const BED = (frame, mat) => [{k: 'Bed frame', v: `Dunlopillo storage frame, queen, ${frame}`, n: 'About 160 × 200 cm, 41 cm high; ANZ sales order 155571; delivery Tue 22 Dec'}, {k: 'Mattress', v: `Dunlopillo ${mat}`, n: 'Queen 152 × 190 cm'}];
+
+export const SPECS = [
+ {id: 'house', name: 'Whole house', rows: [
+  {k: 'Wall paint', v: WALL, n: '4 colours, one per area (table above)'},
+  {k: 'Ceiling paint', v: 'White; Nippon Odour-less Anti-Mould Ceiling White in the kitchen + both bathrooms', n: 'Quote F1: Nippon Matex white elsewhere'},
+  {k: 'Sealer (under the paint)', v: 'Nippon Odour-less Ultra 5100 Sealer', n: 'Water-based, alkali resistant'},
+  GROUT,
+  {k: 'Switches + sockets', v: 'Legrand Mallia Senses, champagne', n: 'Yako Lighting (JB), receipt CS-46642; surface boxes champagne (TML, Shopee)'},
+  {k: 'Door handles', v: 'Armor ATL-8200 lever set × 3 (bedrooms); ST Guchi SGCD-3610 privacy lock × 2 (bathrooms)', n: 'Zhin Heng Hardware (Kulai), 7 Dec'},
+  {k: 'Aircon (outdoor)', v: 'Daikin MKM75ZVMG, iSmile Eco+ System 3', n: 'Serial E010340; installed 11–14 Dec by Extralect (William); invoice 2026-1073'},
+  {k: 'Internet', v: 'StarHub UltraSpeed 5Gbps; XGS ONT B41D62F4D8E0', n: 'Work order 1-1433982809062A (16 Dec); contract to Dec 2028'},
+  {k: 'Wi-Fi mesh', v: 'TP-Link HB615 (BE11000 Wi-Fi 7) × 2', n: 'S/N 22690SK001871 + 2266364005037; main unit at the TV wall, 2nd to KY'},
+  {k: 'Windows', v: 'Casement rubber seals replaced (about 15 panels)', n: 'Mr Yap, 15 Dec; clean gasket residue with IPA'},
+ ]},
+ {id: 'living', name: 'Living room', rows: [
+  paint(0), DOWN(), {k: 'Ceiling fan', v: 'KDK K12UC 48" (122 cm), LED + Wi-Fi', n: 'Tampoi Lighting (JB), 9 Dec'},
+  {k: 'TV wall lights', v: 'GU10 recessed frame × 3 + Osram GU10 4.5W 3000K', n: ''},
+  {k: 'Cove light', v: 'COB LED strip 24 V, 320 LED/m (Starworld BPCOB-10M-24V-320D-82) in 16 × 16 mm aluminium profile', n: 'Bought by the electrician (Starworld JB, 13 Dec)'},
+  {k: 'TV', v: 'LG 75QNED86BSA, 75" Mini LED', n: '167.7 W × 96.5 H × 3.1 D cm; VESA 400 × 300; delivery Mon 21 Dec'},
+  {k: 'Sofa', v: 'V Haus 2233A, fabric RU002 Almond, + extra armrest', n: '270 L × 130 D × 107 H cm; delivery Mon 21 Dec'},
+  {k: 'Curtains', v: 'Plus Beauty Curtain (JB), blackout, ceiling track', n: 'Invoice 000051 (13 Dec); colour #02 Cream or #04 Sand'},
+  {k: 'Streaming + speakers', v: 'Apple TV 4K (128 GB, Ethernet) + 2 × HomePod (2nd gen) + 2 × HomePod mini', n: 'To buy by Sat 19 Dec'},
+ ]},
+ {id: 'dining', name: 'Dining', rows: [
+  paint(0), {k: 'Pendant light', v: 'YH009 48W 3-colour linear pendant, 100 cm', n: 'Hang 75–85 cm above the table'},
+  {k: 'Dining set', v: 'V Haus LINO T160 table (sintered stone, walnut legs) + 6 × C9060 walnut chairs', n: '160 × 90 cm; January stock'},
+ ]},
+ {id: 'kitchen', name: 'Kitchen', rows: [
+  paint(0), ANTIMOULD, {k: 'Fan', v: 'Mino 3B 16" (41 cm), walnut / matte black, SG bracket', n: 'Tampoi Lighting (JB), 9 Dec'},
+  {k: 'Fridge', v: 'Panasonic NR-BX471HWKS, 416 L, auto ice maker, matte black', n: '68.6 W × 69.5 D × 179 H cm; delivery Mon 21 Dec'},
+  {k: 'Glass door', v: 'Frameless 10 mm glass sliding door, top hung + pelmet', n: 'I-Niche quote E2'},
+  {k: 'Water dispenser', v: 'LG PuriCare WD518AN (rental)', n: 'About 17 W × 49 D cm'},
+  {k: 'Gas water heater', v: 'Rinnai REU-2008W-RS', n: 'Serial 26.03-100129; installed 15 Dec by CRC (invoice C263041)'},
+ ]},
+ {id: 'yard', name: 'Yard', rows: [
+  {k: 'Washer', v: 'Panasonic NA-24VDW1BSG, 12 kg front-load', n: '59.6 W × 58.5 D × 84.5 H cm; delivery Mon 21 Dec'},
+  {k: 'Robot vacuum', v: 'Dreame X50 Ultra + water kit', n: 'Dock 34 W × 45.7 D × 59 H cm; install Wed 23 Dec'},
+  {k: 'Robot water point', v: 'Sorento SRTWT904 angle valve → Dreame 3-way diverter → 1/2" end cap', n: ''},
+  {k: 'Drying rack', v: 'Steigen Halo Mini', n: 'About 120 × 40 cm; install 31 Dec'},
+ ]},
+ {id: 'entrance', name: 'Entrance', rows: [
+  paint(0), {k: 'Smart lock', v: 'Aqara U400, black', n: 'HomeSmart (PFE Technologies); install Thu 17 Dec 9am'},
+  {k: 'Doorbell switch', v: 'Legrand Mallia Senses 281040, champagne', n: 'Yako SO-02514'},
+  {k: 'Lobby light', v: 'Surface GU10 cylinder (white) + Megaman 8W 3000K', n: ''},
+ ]},
+ {id: 'ky', name: 'KY room', rows: [
+  paint(1), VINYL, DOWN(3), AC, ...BED('KHJ60 headboard, colour PLE 007', 'Carlton Signature CoolSilk Nano-G, 30 cm, firmness 6/10'),
+  {k: 'Ceiling fan', v: 'KDK F40GP, 100 cm, DC + LED', n: 'Moved from the old home'},
+  {k: 'Curtains', v: 'Plus Beauty Curtain (JB), blackout', n: 'Same bill as the living room'},
+  {k: 'Desk + chair', v: 'Own desk 177 × 80 cm; SIHOO M57 chair', n: ''},
+  {k: 'Wardrobe', v: 'To decide after the beds (IKEA KLEPPSTAD 117 × 55 × 176 cm, or narrower)', n: ''},
+ ]},
+ {id: 'kx', name: 'KX room', rows: [
+  paint(2), VINYL, DOWN(3), {k: 'Trimless lights', v: 'Meson RD150 16W, 6000K cool white × 2', n: 'Tampoi Lighting (JB)'}, AC,
+  ...BED('no headboard, colour Picco PC 151-14', 'Richmond Signature CoolSilk Nano-G, 38 cm, firmness 6/10'),
+  {k: 'Wardrobe', v: 'V Haus ALTO L-shape, custom, 6 ft + 6 ft, 9 ft high', n: 'About 183 + 183 cm × 274 cm; around end of December'},
+  {k: 'Window', v: 'Venetian blinds kept', n: ''},
+ ]},
+ {id: 'ks', name: 'KS room', rows: [
+  paint(3), VINYL, AC, ...BED('KHJ44 headboard, colour 311-15', 'Richmond Signature CoolSilk Nano-G, 38 cm, firmness 6/10'),
+  {k: 'Wardrobe', v: 'Existing built-in, new handles: AVIO A362 matt black × 6', n: '160 mm hole centres, 220 mm long (HDL-A362-160-BL)'},
+ ]},
+ {id: 'common-bath', name: 'Common bathroom', rows: [
+  ANTIMOULD, GROUT,
+  {k: 'Toilet', v: 'RIGEL R-WO9030F rimless one-piece, F-trap', n: 'Setting-out about 100 mm; collar VT112'},
+  {k: 'Bidet seat', v: 'RIGEL FT-SCBD0104PS-L manual bidet seat, left inlet, white', n: 'Exchanged at Rigel 16 Dec; plumber fits it on the 2nd visit'},
+  {k: 'Vanity + basin', v: 'RIGEL R-BC1260 60 cm cabinet, dark brown, + LV2613 basin', n: 'Basin rim about 88 cm'},
+  {k: 'Basin tap', v: 'RIGEL MXB8614 short mixer, gunmetal', n: 'Stopper PUW-GM.1006; bottle trap FT-0103'},
+  {k: 'Shower', v: 'RIGEL Quatré TSME2031 thermostatic exposed set, gunmetal', n: 'Bar 105 cm; rain head 205–210 cm'},
+  {k: 'Bidet spray + valve', v: 'Sorento SRT92 gunmetal; Cabana CB-89-GM 2-way valve', n: ''},
+  {k: 'Fan + light', v: 'Youkain YJ-1016', n: 'Heritage Lighting DO29663'},
+  {k: 'Floor trap', v: 'Sorento SRT6534 (100 mm)', n: ''},
+  {k: 'Mirror cabinet', v: 'IKEA ENHET 60 × 17 × 75 cm (to buy)', n: 'Bottom edge 115–120 cm'},
+ ]},
+ {id: 'master-bath', name: 'Master bathroom', rows: [
+  ANTIMOULD, GROUT,
+  {k: 'Toilet', v: 'RIGEL R-WO9030F rimless one-piece, F-trap', n: 'Setting-out about 240 mm; collar VT103'},
+  {k: 'Vanity + basin', v: 'RIGEL R-BC7437 70 cm cabinet, dark brown, + LV7035 basin', n: 'Basin rim about 82 cm'},
+  {k: 'Basin tap', v: 'RIGEL MXB8614 short mixer, gunmetal', n: 'Stopper PUW-GM.1006'},
+  {k: 'Shower', v: 'RIGEL Quatré TSME2031 thermostatic exposed set, gunmetal', n: 'Bar 95–100 cm, rain head about 195 cm (from the sunken floor)'},
+  {k: 'Bidet spray + valve', v: 'Sorento SRT92 gunmetal; Cabana CB-89-GM 2-way valve', n: ''},
+  {k: 'Floor waste', v: 'ITTO foot-pedal floor waste', n: ''},
+  {k: 'Accessories', v: 'Sorento gunmetal: hook bar SRT3342-5, paper holder SRT320, double towel bar SRT756-32', n: 'Both bathrooms'},
+  {k: 'Window', v: 'Frosted window film (new)', n: 'I-Niche quote E5'},
+  {k: 'Mirror cabinet', v: 'IKEA ENHET 60 × 17 × 75 cm (KX to buy)', n: 'Centre about 145 cm'},
+ ]},
+];
+
+const SIZE_OF = {living: 'living', dining: 'dining', kitchen: 'kitchen', yard: 'yard', entrance: 'entrance', ky: 'ky', kx: 'kx', ks: 'ks', 'common-bath': 'common-bath', 'master-bath': 'master-bath'};
+
+export function specsPage() {
+ const size = id => {const r = ROOM_SIZES.find(x => x.id === SIZE_OF[id]); return r ? `${r.sqft} sq ft · ${r.m2} m²` : '';};
+ const row = r => `<div class="sp-row"><dt>${r.sw ? `<i class="sp-sw" style="background:${h(r.sw)}" aria-hidden="true"></i>` : ''}${h(r.k)}</dt><dd><b>${h(r.v)}</b>${r.n ? `<small>${h(r.n)}</small>` : ''}</dd></div>`;
+ return `<section class="sp-page">
+${pageHead('specs', {title: 'Home specs', sub: 'Every standard detail, room by room: paint colour and code, floor, lights, fittings, models and serials. Prices are on <a href="/pay">Money</a>; warranties on <a href="/docs#warranties">Documents</a>.'})}
+<section class="sp-paint" aria-labelledby="sp-paint-h"><h2 id="sp-paint-h">Paint colours</h2><p class="sp-sub">${h(WALL)}. Buy the same code for touch-ups.</p>
+<ul>${PAINTS.map(p => `<li><i class="sp-chip" style="background:${h(p.sw)}" aria-hidden="true"></i><span><b>${h(p.name)}</b> <code>${h(p.code)}</code><small>${h(p.where)}</small></span></li>`).join('')}</ul></section>
+<nav class="ck-jump sp-jump" aria-label="Rooms">${SPECS.map(r => `<a href="#sp-${h(r.id)}"><b>${h(r.name)}</b></a>`).join('')}</nav>
+${SPECS.map(r => `<section class="sp-room" id="sp-${h(r.id)}"><h2>${h(r.name)}${size(r.id) ? ` <small>${h(size(r.id))}</small>` : ''}</h2><dl>${r.rows.map(row).join('')}</dl></section>`).join('')}
+<p class="ck-links"><a class="button secondary" href="/sizes">All sizes</a><a class="button secondary" href="/docs#warranties">Warranties</a><a class="button secondary" href="/docs#vendors">Who did what</a></p>
+</section>`;
+}

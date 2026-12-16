@@ -16,6 +16,7 @@ export const ICON = {
  earlier: '<path d="M4 4h16v4H4zM5 8v12h14V8M10 12h4"/>',
  check: '<path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>',
  ruler: '<path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="M7 12l2 2M10 9l1.5 1.5M13 6l2 2"/>',
+ specs: '<path d="M5 4h14v16H5z"/><path d="M8 8h3M8 12h3M8 16h3M13.5 8h2.5M13.5 12h2.5M13.5 16h2.5"/>',
  more: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
  cube: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/>',
 };
@@ -26,6 +27,7 @@ export const SECTIONS = [
  {key: 'home', href: '/', name: 'Home', sub: 'What is happening now and what comes next'},
  {key: 'check', href: '/check', name: 'To-do list', tab: 'To-do', sub: 'What to do next, day by day, and what John still has to finish'},
  {key: 'pay', href: '/pay', name: 'Money', tab: 'Money', sub: 'What is due next, every order and every balance'},
+ {key: 'specs', href: '/specs', name: 'Home specs', tab: 'Specs', sub: 'Paint colours and codes, models, serials, room by room'},
  {key: 'sizes', href: '/sizes', name: 'Sizes', sub: 'Real sizes of the rooms and of everything we bought'},
  {key: 'schedule', href: '/schedule', name: 'Calendar', sub: 'Who comes when: deliveries, installs, move-in'},
  {key: 'buy', href: '/buy', name: 'To-buy list', tab: 'To-buy', sub: 'What is left to buy, and everything bought'},
@@ -38,7 +40,7 @@ export const SECTIONS = [
  {key: 'earlier', href: '/earlier', name: 'Archive', sub: 'Old voting pages and past day plans'},
 ];
 export const section = key => SECTIONS.find(s => s.key === key) ?? SECTIONS[0];
-const ICON_OF = {schedule: 'schedule', plan: 'plan', buy: 'buy', pay: 'pay', progress: 'progress', check: 'check', bath: 'bath', docs: 'docs', sizes: 'ruler', research: 'research', look: 'look', earlier: 'earlier', home: 'home'};
+const ICON_OF = {schedule: 'schedule', plan: 'plan', buy: 'buy', pay: 'pay', progress: 'progress', check: 'check', bath: 'bath', docs: 'docs', sizes: 'ruler', specs: 'specs', research: 'research', look: 'look', earlier: 'earlier', home: 'home'};
 export const iconOf = key => ICON_OF[key] ?? 'home';
 
 // Page header: colour chip with the page icon, the title, one line on what the page is for.

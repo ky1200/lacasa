@@ -84,8 +84,8 @@ export function homePage(v = {}, today = sgToday(), {isOwner = false, audit = fa
 <nav class="hq-pages hq-main" aria-label="Main pages">
  ${tile('check', `${openNow} open`, `${ckDone} of ${ckAll.length} done · what is next, day by day`)}
  ${tile('pay', sgd(left), `left to pay${nextPay ? ` · next ${h(money(nextPay))} ${h(dayLabel(nextPay.date))}` : ''}`)}
+ ${tile('specs', '4 colours', 'Paint codes, models, serials, room by room')}
  ${tile('sizes', `${nSizes} items`, 'Room sizes, beds, sofa, TV, fridge, washer, wardrobe')}
- ${tile('schedule', nextBusy ? h(dayLabel(busy[0])) : 'Nothing booked', nextBusy ? h(nextBusy.e.t) : 'Add a visit or delivery')}
 </nav>
 <section class="hq-days" aria-label="Today and next">${dayDays.map(dayBox).join('')}<div class="hq-day-btns">${dayBtns}</div></section>
 <section class="hq-next hq-pay" aria-labelledby="hq-pay-title"><h2 id="hq-pay-title">Money due next <a class="hq-h-link" href="/pay">All money ›</a></h2>${money6}</section>
@@ -95,6 +95,7 @@ ${upcoming.length ? `<section class="hq-next hq-up" aria-labelledby="hq-up-title
  ${older.length ? `<details class="hq-older"><summary><b>${older.length} older ${older.length === 1 ? 'to-do' : 'to-dos'}</b> Done already? Tick to clear <span class="hq-older-status" data-tick-status role="status"></span></summary><ul>${older.map(x => `<li><label><input type="checkbox" data-tick="t:${h(x.id)}"${ro ? ' disabled' : ''}><span><b>${h(x.t)}</b>${x.date ? `<small>Was due ${h(dayLabel(x.date))}</small>` : '<small>No date</small>'}</span></label></li>`).join('')}</ul></details>` : ''}
 </section>
 <nav class="hq-pages hq-minor" aria-label="More pages"><h2>More pages</h2>
+ ${tile('schedule', nextBusy ? h(dayLabel(busy[0])) : 'Nothing booked', nextBusy ? h(nextBusy.e.t) : 'Add a visit or delivery')}
  ${tile('buy', sgd(t.left), `left to buy (${t.leftN} items) · ${t.boughtN} bought`)}
  ${tile('plan', '', 'Layout to scale + 3D view')}
  ${tile('progress', `${prog.done} of ${prog.total}`, 'steps done', `<span class="hq-bar" aria-hidden="true"><i style="width:${prog.pct}%"></i></span>`)}

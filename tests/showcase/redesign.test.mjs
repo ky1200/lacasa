@@ -24,7 +24,7 @@ test('bought items keep the bought option even when an older pick is saved', () 
  const w = choiceOf(item('washer')).opt.price, f = choiceOf(item('fridge')).opt.price;
  assert.ok(Math.abs(w + f - 2010) < 0.01);
  const t = buyTotals();
- assert.ok(t.left > 0 && t.bought > 0 && t.boughtN === items.filter(i => i.ordered || i.paid).length);
+ assert.ok(t.left > 0 && t.bought > 0 && t.boughtN === items.filter(i => (i.ordered || i.paid) && !i.merged).length);
 });
 
 test('to-do list (/check): shared ticks, K\'s lists first, info rows without boxes, keys day folded', () => {
