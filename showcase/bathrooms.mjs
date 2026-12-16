@@ -46,7 +46,7 @@ export function bathroomsPage(v = {}, ro = false) {
 ${pageHead('bath',{title:'Bathrooms',sub:'Both bathrooms in gunmetal: fitted 15 Dec. What is still open, then the records.'})}
 <section class="bath-card bath-now" id="bath-now" aria-labelledby="bath-now-h"><h2 id="bath-now-h">Still open (16 Dec)</h2>
 <ul>
-<li><b>Plumber 2nd visit (LCL, via John), date TBC:</b> fix the master shower set, and the common bidet seat (its water inlet is on the right, the angle valve on the left). Asking Heritage + Rigel for a left-inlet seat; or keep the hand spray only.</li>
+<li><b>Plumber 2nd visit (LCL, via John), date TBC:</b> fix the master shower set, and fit the new common bidet seat. <b>Done 16 Dec:</b> K exchanged it at Rigel for the left-inlet FT-SCBD0104PS-L (white), so the hose reaches the angle valve on the left.</li>
 <li><b>Rigel warranty cards:</b> fill in and send by <b>Sat 19 Dec</b> (or ask Heritage).</li>
 <li><b>Rigel damage claims</b> on the new toilets: by <b>Wed 23 Dec</b>.</li>
 <li><b>Master mirror cabinet:</b> KX still to buy (IKEA ENHET 60 × 17 × 75 cm), then John or ourselves fit it. Mirror centre about 145 cm.</li>
