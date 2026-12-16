@@ -57,7 +57,7 @@ export const SPECS = [
  {id: 'yard', name: 'Yard', rows: [
   {k: 'Washer', v: 'Panasonic NA-24VDW1BSG, 12 kg front-load', n: '59.6 W × 58.5 D × 84.5 H cm; delivery Mon 21 Dec'},
   {k: 'Robot vacuum', v: 'Dreame X50 Ultra + water kit', n: 'Dock 34 W × 45.7 D × 59 H cm; install Wed 23 Dec'},
-  {k: 'Robot water point', v: 'Sorento SRTWT904 angle valve → Dreame 3-way diverter → 1/2" end cap', n: ''},
+  {k: 'Robot water point', v: 'Angle valve → Dreame 3-way diverter → 1/2" end cap', n: 'Parts supplied and fitted by the plumber (LCL), no charge'},
   {k: 'Drying rack', v: 'Steigen Halo Mini', n: 'About 120 × 40 cm; install 31 Dec'},
  ]},
  {id: 'entrance', name: 'Entrance', rows: [
