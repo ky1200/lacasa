@@ -45,7 +45,7 @@ export const SPECS = [
  ]},
  {id: 'dining', name: 'Dining', rows: [
   paint(0), {k: 'Pendant light', v: 'YH009 48W 3-colour linear pendant, 100 cm', n: 'Hang 75–85 cm above the table'},
-  {k: 'Dining set', v: 'V Haus LINO T160 table (sintered stone, walnut legs) + 6 × C9060 walnut chairs', n: '160 × 90 cm; January stock'},
+  {k: 'Dining set', v: 'V Haus LINO T160 table (sintered stone, walnut legs) + 6 × C9060 walnut chairs', n: '160 × 90 cm; delivery Tue 22 Dec'},
  ]},
  {id: 'kitchen', name: 'Kitchen', rows: [
   paint(0), ANTIMOULD, {k: 'Fan', v: 'Mino 3B 16" (41 cm), walnut / matte black, SG bracket', n: 'Tampoi Lighting (JB), 9 Dec'},

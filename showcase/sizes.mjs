@@ -15,7 +15,7 @@ export const SIZES = [
   {t: 'Robot vacuum dock: Dreame X50 Ultra', room: 'Yard', size: '34 W × 45.7 D × 59 H cm', n: 'Install Wed 23 Dec. Leave about 5 cm each side and a clear path in front.'},
   {t: 'Wardrobe: V Haus ALTO L-shape (KX)', room: 'KX', size: '6 ft + 6 ft long (about 183 + 183 cm), 9 ft high (about 274 cm)', n: 'Delivery + install Tue 22 Dec (with the sofa). KX left wall about 163 cm.'},
   {t: 'Drying rack: Steigen Halo Mini', room: 'Yard ceiling', size: 'About 120 × 40 cm (estimate)', n: 'Install 31 Dec (earliest slot). Holds 35 kg. Check the real size at the install.'},
-  {t: 'Dining table: V Haus LINO T160', room: 'Dining', size: '160 × 90 cm', n: '6 chairs C9060. January stock. Pendant hangs 75–85 cm above the table.'},
+  {t: 'Dining table: V Haus LINO T160', room: 'Dining', size: '160 × 90 cm', n: '6 chairs C9060. Delivery Tue 22 Dec (rushed). Pendant hangs 75–85 cm above the table.'},
  ]},
  {g: 'Fitted or installed', items: [
   {t: 'Toilets: 2 × RIGEL R-WO9030F rimless one-piece, F-trap (floor outlet)', room: 'Both bathrooms', size: 'about 65 × 37 × 75 cm; outlet 3–10 inch from the wall', n: 'Fitted Tue 15 Dec. Setting-out: common about 100 mm, master about 240 mm.'},
