@@ -33,7 +33,7 @@ export const STAGES = [
   {t: 'Common bathroom ventilation fan + grill', date: '2026-12-17', todo: 'h-vent'},
   {t: 'Cleaning + acid wash before handover', date: '2026-12-18', todo: 'h-clean'},
   {t: 'Electrician final visit (Thu 17 Dec)', date: '2026-12-17', auto: true},
-  {t: 'Handover from John Fri 18 Dec, defects checked; John’s final clean Sat 19 Dec; Be Mitey cleaning Mon 21 Dec (TBC)', date: '2026-12-18'}]},
+  {t: 'Handover from John Fri 18 Dec, defects checked; John’s final clean Sat 19 Dec; Be Mitey cleaning Mon 21 Dec 3pm', date: '2026-12-18'}]},
  {id: 'choose', n: 'Choices for John (by 4 Dec)', steps: [
   {t: 'Kitchen glass sliding door', date: '2026-12-04', todo: 'kitchen-door'},
   {t: 'Common bathroom half-wall tiles + grout colour', date: '2026-12-04', todo: 'pick-tiles'},

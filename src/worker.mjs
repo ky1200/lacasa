@@ -10,6 +10,7 @@ import { renderPage, ownerPage, auditBrief } from '../showcase/render.mjs';
 import { videoPage } from '../showcase/video.mjs';
 import { canonicalItemURL } from '../showcase/routes.mjs';
 import { buyCSV } from '../showcase/buy-plan.mjs';
+import { calendarICS } from '../showcase/ics.mjs';
 
 const OWNER_COOKIE = 'lacasa_owner';
 const OWNER_DAYS = 30;
@@ -106,6 +107,7 @@ async function page(request, env, u) {
   // The old name picker is gone: everyone shares one view.
   if (u.pathname === '/choose') return new Response(null, { status: 308, headers: { ...pageHeaders, Location: '/' } });
   if (u.pathname === '/buy.csv') return new Response(buyCSV(undefined, sEnv.DB ? await readVisit(sEnv.DB) : {}), { headers: { ...pageHeaders, 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="lacasa-to-buy.csv"' } });
+  if (u.pathname === '/lacasa.ics') return new Response(calendarICS(sEnv.DB ? await readVisit(sEnv.DB) : {}), { headers: { ...pageHeaders, 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'inline; filename="lacasa.ics"', 'Cache-Control': 'no-cache' } });
   if (u.pathname === '/admin' && !who.isAdmin && !who.audit) return new Response(ownerPage(), { status: 403, headers: pageHeaders });
   try {
     const state = await loadState(request, sEnv, content, samples), rendered = renderPage(state, request.url);

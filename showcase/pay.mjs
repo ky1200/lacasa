@@ -122,7 +122,7 @@ export const PAY_MANUAL = [
  [/^City Energy \(Rinnai/i, false, [['Rinnai REU-2008W-RS gas water heater', 'City Energy, receipt #7-8693', 1487]]],
  [/City Energy installer/i, false, [['Installation by CRC (City Energy agent), labour + transport', 'Invoice C263041, 15 Dec: old Paloma removed', 600], ['GST 9%', 'Paid by PayNow', 54]]],
  [/Steigen/i, false, [['Steigen Halo Mini drying rack, installed', '4 × S$271 by GrabPayLater', 1084]]],
- [/Be Mitey/i, false, [['Post-renovation cleaning, whole flat (980 sq ft)', 'Mon 21 Dec (TBC)', 425], ['10% discount', '', -42.5], ['GST 9%', '', 34.43]]],
+ [/Be Mitey/i, false, [['Post-renovation cleaning, whole flat (980 sq ft)', 'Mon 21 Dec 3pm', 425], ['10% discount', '', -42.5], ['GST 9%', '', 34.43]]],
  [/Aircon/i, false, [['Daikin iSmile Eco+ System 3 (MKM75ZVMG + 3 × CTKM25ZVMG), supply + install to 3 rooms', 'Joined to the existing pipes (invoice 2026-1073)', 3600], ['Dismantle 2 Daikin 9,000 BTU wall fan coils, chemical wash, gas top-up, test', '', 400], ['New insulated piping, bedroom 2 to the outdoor unit', '', 600]]],
  [/Window/i, false, [['Replace rubber seals, about 15 casement window panels', 'Quoted S$150 per panel; agreed S$2,500 total', 2500], ['Discount from Mr Yap on the balance', 'Discount from Mr Yap (K, 15 Dec)', -100]]],
  [/MCST 3424/i, false, [['Dec 2026 – Feb 2027: maintenance', 'Invoice IN261200344', 774], ['Dec – Feb: sinking fund', '', 108], ['Dec – Feb: GST 9%', '', 79.38], ['Mar – May 2027: maintenance', 'Due 1 Mar', 774], ['Mar – May: sinking fund', '', 108], ['Mar – May: GST 9%', '', 79.38]]],
