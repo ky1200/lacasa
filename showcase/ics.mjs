@@ -40,7 +40,6 @@ export function parseTime(t = '') {
 const money = (amt, cur) => `${cur === 'MYR' ? 'RM' : 'S$'}${Number(amt).toLocaleString('en-SG', { maximumFractionDigits: 2 })}`;
 
 export function calendarICS(v = {}, today = sgToday(), now = new Date()) {
- const from = addDays(today, -30);
  const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LaCasa//Family calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
   'X-WR-CALNAME:La Casa', 'X-WR-TIMEZONE:Asia/Singapore', 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H',
@@ -58,13 +57,27 @@ export function calendarICS(v = {}, today = sgToday(), now = new Date()) {
   if (alarm) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, `TRIGGER:${tm ? '-PT60M' : '-PT15H'}`, 'END:VALARM');
   L.push('END:VEVENT');
  };
+ // Only what is still ahead: after 5pm SGT today is treated as over.
+ const sgHour = new Date(now.getTime() + 8 * 3600e3).getUTCHours();
+ const cut = sgHour >= 17 ? addDays(today, 1) : today;
+ const isDone = t => /^(done|paid)\b/i.test(String(t).trim()) || /\bpaid by\b.*\bfully paid\b|order fully paid/i.test(t);
+ // Small jobs (deadlines, paperwork, payments) fold into one "To do" event per day.
+ const jobs = new Map();
+ const addJob = (date, line, note) => { if (!jobs.has(date)) jobs.set(date, []); jobs.get(date).push({line, note}); };
  for (const e of schList(v)) {
-  if (!e.date || (e.end || e.date) < from) continue;
-  ev({ uid: `sch-${e.id}`, date: e.date, end: e.end, time: e.time, title: e.t, note: e.note, alarm: (e.end || e.date) >= today && e.kind !== 'other' || /move-in/i.test(e.t) });
+  const last = e.end || e.date;
+  if (!e.date || last < cut || isDone(e.t)) continue;
+  const start = e.date < cut ? cut : e.date;
+  if (e.kind === 'due') { addJob(start, e.t, e.note); continue; }
+  ev({ uid: `sch-${e.id}`, date: start, end: e.end, time: e.date < cut ? '' : e.time, title: e.t, note: e.note, alarm: !!parseTime(e.time) || /move-in|handover/i.test(e.t) });
  }
  for (const p of payList(v)) {
-  if (p.status !== 'due' || !p.date || p.date < from) continue;
-  ev({ uid: `pay-${p.id}`, date: p.date, title: `Pay ${p.to}: ${money(p.amt, p.cur)}`, note: [p.what, p.by && `Payer: ${p.by}`, p.how && `How: ${p.how}`, p.note].filter(Boolean).join('. '), alarm: p.date >= today });
+  if (p.status !== 'due' || !p.date || p.date < cut) continue;
+  addJob(p.date, `Pay ${p.to}: ${money(p.amt, p.cur)}`, [p.what, p.by && `Payer: ${p.by}`].filter(Boolean).join('. '));
+ }
+ for (const [date, list] of [...jobs].sort()) {
+  const title = list.length === 1 ? list[0].line : `To do (${list.length}): ${list.map(x => x.line.split(/[:(]/)[0].trim()).join(' · ')}`;
+  ev({ uid: `jobs-${date}`, date, title, note: list.map(x => `• ${x.line}${x.note ? ` — ${x.note}` : ''}`).join('\n'), alarm: false });
  }
  L.push('END:VCALENDAR');
  return L.map(fold).join('\r\n') + '\r\n';
