@@ -30,8 +30,8 @@ export const SPECS = [
   {k: 'Switches + sockets', v: 'Legrand Mallia Senses, champagne', n: 'Yako Lighting (JB), receipt CS-46642; surface boxes champagne (TML, Shopee)'},
   {k: 'Door handles', v: 'Armor ATL-8200 lever set × 3 (bedrooms); ST Guchi SGCD-3610 privacy lock × 2 (bathrooms)', n: 'Zhin Heng Hardware (Kulai), 7 Dec'},
   {k: 'Aircon (outdoor)', v: 'Daikin MKM75ZVMG, iSmile Eco+ System 3', n: 'Serial E010340; installed 11–14 Dec by Extralect (William); invoice 2026-1073'},
-  {k: 'Internet', v: 'StarHub UltraSpeed 5Gbps; XGS ONT B41D62F4D8E0', n: 'Work order 1-1433982809062A (16 Dec); contract to Dec 2028'},
-  {k: 'Wi-Fi mesh', v: 'TP-Link HB615 (BE11000 Wi-Fi 7) × 2', n: 'S/N 22690SK001871 + 2266364005037; main unit at the TV wall, 2nd to KY'},
+  {k: 'Internet', v: 'StarHub UltraSpeed 5Gbps; Nokia XS-140X-A ONT', n: 'ONT S/N ALCLFE5236CA, P/N 3TN00916CB, MAC B41D62F4D8E0 (StarHub owns it); work order 1-1433982809062A (16 Dec); contract to Dec 2028'},
+  {k: 'Wi-Fi mesh', v: 'TP-Link HB615 (BE11000 Wi-Fi 7) × 2', n: 'HB615(SG), P/N 0400000139. S/N 22690SK001871 + 2266364005037 (MAC D4-D6-DF-E3-07-A0); main unit at the TV wall, 2nd to KY. Box photos in Drive folder 6'},
   {k: 'Windows', v: 'Casement rubber seals replaced (about 15 panels)', n: 'Mr Yap, 15 Dec; clean gasket residue with IPA'},
  ]},
  {id: 'living', name: 'Living room', rows: [
