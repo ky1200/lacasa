@@ -280,7 +280,7 @@ export const BUY = {
   {id: 'audiohouse', name: 'Audio House: TV, washer, fridge', what: 'LG 75QNED86BSA (S$2,939) + Panasonic NA-24VDW1BSG washer + NR-BX471HWKS fridge (S$2,010). Paid in full by a friend\'s OCBC card on 12 months 0 per cent; the family repays the friend S$412.49 then S$412.41 a month', total: 4949, cur: 'SGD', href: '#it-living-lg-oled-evo-c6',
    paid: [{date: '2026-12-02', amount: 412.49, t: 'Repay friend 1 of 12'}],
    due: [{date: '2027-01-02', amount: 412.41, t: 'Repay friend 2 of 12'}, {date: '2027-02-02', amount: 412.41, t: 'Repay friend 3 of 12'}, {date: '2027-03-02', amount: 412.41, t: 'Repay friend 4 of 12'}, {date: '2027-04-02', amount: 412.41, t: 'Repay friend 5 of 12'}, {date: '2027-05-02', amount: 412.41, t: 'Repay friend 6 of 12'}, {date: '2027-06-02', amount: 412.41, t: 'Repay friend 7 of 12'}, {date: '2027-07-02', amount: 412.41, t: 'Repay friend 8 of 12'}, {date: '2027-08-02', amount: 412.41, t: 'Repay friend 9 of 12'}, {date: '2027-09-02', amount: 412.41, t: 'Repay friend 10 of 12'}, {date: '2027-10-02', amount: 412.41, t: 'Repay friend 11 of 12'}, {date: '2027-11-02', amount: 412.41, t: 'Repay friend 12 of 12'}],
-   steps: [{date: '2026-12-21', est: true, label: 'Mon 21 Dec (requested)', s: 'Delivered', t: 'Delivery requested for 21 Dec (K messaged Audio House 5 Dec; WhatsApp 8533 5761); LG installs the TV'}]},
+   steps: [{date: '2026-12-21', label: 'Mon 21 Dec, 11am–4pm', s: 'Delivered', t: 'Delivery confirmed Mon 21 Dec 11am–4pm (WhatsApp 8533 5761); LG installs the TV'}]},
  ],
  // To-do list at the top of /buy, in date order. Ticks are shared (saved as t:<id>). No date = do now.
  todo: [
@@ -450,7 +450,7 @@ export const CHECK=[
   {id:'c-s-kitchenfan',t:'Fans: 1 Fanco 16" corner fan (kitchen only; no dining fan, K 7 Dec) and the living MAVA fan from Malaysia; KY gets the old F40GP; KX Dyson AM07',n:'Fanco from Adamas or Tampoi (tag RM659; the SG Dono is S$190–199 with SG warranty, about the same money). Living: MAVA big fan (tag RM1,000; TROCA V2 60" about RM899 online). Ask John if the electrician will fit Malaysian fans (no SG Safety Mark).'},
   {id:'c-s-bathfan',t:'Common bathroom: Youkain YJ-668H 36" ceiling fan + light (Heritage, S$168)',n:'SG Safety Mark, DC, 2-year onsite + 10-year motor. Outside the shower spray, blades 2.1 m+ from the floor: measure the room width on Sat.'},
   {id:'c-s-curtains',t:'Done 13 Dec: living room + KY room curtains (+ 3 queen bedsheets) paid by Mum at Plus Beauty Curtain, RM1,680 one bill. KX keeps the venetian blinds, decide after move-in',n:'Colour: #02 Cream (or #04 Sand) from the Plus Beauty swatches. Up by 30 Dec.'},
-  {id:'c-s-audio',t:'Audio House: get the 21 Dec delivery confirmed (TV, washer, fridge)',n:'K messaged them 5 Dec. WhatsApp 8533 5761; late date changes cost a fee. Book the service lift for 21–22 Dec.'},
+  {id:'c-s-audio',t:'Done 17 Dec: Audio House confirmed Mon 21 Dec 11am–4pm (TV, washer, fridge)',n:'K messaged them 5 Dec. WhatsApp 8533 5761; late date changes cost a fee. Book the service lift for 21–22 Dec.'},
  ]},
  {id:'sun6',past:true,time:'Sun 6 Dec',title:'Sun 6 Dec at La Casa',items:[
   {id:'c-6-hack',t:'Check the hacking so far',n:'Sunday: no works. Photo anything that looks wrong and send it to John.'},

@@ -7,9 +7,9 @@ const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&l
 
 export const SIZES = [
  {g: 'Arriving soon (check the route and the spot)', items: [
-  {t: 'TV: LG 75QNED86 (75")', room: 'Living', size: '167.7 W × 96.5 H × 3.1 D cm (without stand)', n: 'Audio House delivery Mon 21 Dec. Wall mount VESA 400 × 300; bracket and install by LG.'},
-  {t: 'Fridge: Panasonic NR-BX471HWKS (416 L)', room: 'Kitchen', size: '68.6 W × 69.5 D × 179 H cm', n: 'Audio House delivery Mon 21 Dec. Space is 75 × 75 × 183 cm: about 4 cm above the fridge.'},
-  {t: 'Washer: Panasonic NA-24VDW1 (12 kg)', room: 'Yard', size: '59.6 W × 58.5 D × 84.5 H cm', n: 'Audio House delivery Mon 21 Dec. Add room behind for the hoses and in front for the door.'},
+  {t: 'TV: LG 75QNED86 (75")', room: 'Living', size: '167.7 W × 96.5 H × 3.1 D cm (without stand)', n: 'Audio House delivery Mon 21 Dec 11am–4pm. Wall mount VESA 400 × 300; bracket and install by LG.'},
+  {t: 'Fridge: Panasonic NR-BX471HWKS (416 L)', room: 'Kitchen', size: '68.6 W × 69.5 D × 179 H cm', n: 'Audio House delivery Mon 21 Dec 11am–4pm. Space is 75 × 75 × 183 cm: about 4 cm above the fridge.'},
+  {t: 'Washer: Panasonic NA-24VDW1 (12 kg)', room: 'Yard', size: '59.6 W × 58.5 D × 84.5 H cm', n: 'Audio House delivery Mon 21 Dec 11am–4pm. Add room behind for the hoses and in front for the door.'},
   {t: 'Sofa: V Haus 2233A, RU002 Almond + extra armrest', room: 'Living', size: '270 L × 130 D × 107 H cm (order sheet); drawn 268 × 135 on the plan', n: 'Delivery Tue 22 Dec (with the KX wardrobe). Report any defect to V Haus by Fri 25 Dec.'},
   {t: 'Beds: 3 × Dunlopillo queen mattress + storage frame', room: 'KY, KX, KS', size: 'Mattress 152 × 190 cm. Frame about 160 × 200 cm, 41 cm high (check with ANZ)', n: 'Delivery Tue 22 Dec. Mattress thickness: KY Carlton 30 cm, KX + KS Richmond 38 cm. Bed top about 71 cm (KY) / 79 cm (KX, KS).'},
   {t: 'Robot vacuum dock: Dreame X50 Ultra', room: 'Yard', size: '34 W × 45.7 D × 59 H cm', n: 'Install Wed 23 Dec. Leave about 5 cm each side and a clear path in front.'},
