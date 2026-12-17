@@ -119,6 +119,6 @@ ${pageHead('specs', {title: 'Home specs', sub: 'Every standard detail, room by r
 <ul>${PAINTS.map(p => `<li><i class="sp-chip" style="background:${h(p.sw)}" aria-hidden="true"></i><span><b>${h(p.name)}</b> <code>${h(p.code)}</code><small>${h(p.where)}</small></span></li>`).join('')}</ul></section>
 <nav class="ck-jump sp-jump" aria-label="Rooms">${SPECS.map(r => `<a href="#sp-${h(r.id)}"><b>${h(r.name)}</b></a>`).join('')}</nav>
 ${SPECS.map(r => `<section class="sp-room" id="sp-${h(r.id)}"><h2>${h(r.name)}${size(r.id) ? ` <small>${h(size(r.id))}</small>` : ''}</h2><dl>${r.rows.map(row).join('')}</dl></section>`).join('')}
-<p class="ck-links"><a class="button secondary" href="/sizes">All sizes</a><a class="button secondary" href="/docs#warranties">Warranties</a><a class="button secondary" href="/docs#vendors">Who did what</a></p>
+<p class="ck-links"><a class="button secondary" href="/care">How to clean each item</a><a class="button secondary" href="/sizes">All sizes</a><a class="button secondary" href="/docs#warranties">Warranties</a><a class="button secondary" href="/docs#vendors">Who did what</a></p>
 </section>`;
 }
