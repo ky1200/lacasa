@@ -39,7 +39,7 @@ export const SPECS = [
   {k: 'TV wall lights', v: 'GU10 recessed frame × 3 + Osram GU10 4.5W 3000K', n: ''},
   {k: 'Cove light', v: 'COB LED strip 24 V, 320 LED/m (Starworld BPCOB-10M-24V-320D-82) in 16 × 16 mm aluminium profile', n: 'Bought by the electrician (Starworld JB, 13 Dec)'},
   {k: 'TV', v: 'LG 75QNED86BSA, 75" Mini LED', n: '167.7 W × 96.5 H × 3.1 D cm; VESA 400 × 300; delivery Mon 21 Dec'},
-  {k: 'Sofa', v: 'V Haus 2233A, fabric RU002 Almond, + extra armrest', n: '270 L × 130 D × 107 H cm; delivery Mon 21 Dec'},
+  {k: 'Sofa', v: 'V Haus 2233A, fabric RU002 Almond, + extra armrest', n: '270 L × 130 D × 107 H cm; delivery Tue 22 Dec'},
   {k: 'Curtains', v: 'Plus Beauty Curtain (JB), blackout, ceiling track', n: 'Invoice 000051 (13 Dec); colour #02 Cream or #04 Sand'},
   {k: 'Home hub + speakers', v: '2 × HomePod mini 2 (home hub for the U400 hands-free unlock), then 2 × HomePod (2nd gen) + Apple TV 4K (128 GB, Ethernet)', n: 'Minis by Sat 19 Dec; HomePods + Apple TV in January 2027 (out of stock)'},
  ]},
@@ -75,7 +75,7 @@ export const SPECS = [
  {id: 'kx', name: 'KX room', rows: [
   paint(2), VINYL, DOWN(3), {k: 'Trimless lights', v: 'Meson RD150 16W, 6000K cool white × 2', n: 'Tampoi Lighting (JB)'}, AC,
   ...BED('no headboard, colour Picco PC 151-14', 'Richmond Signature CoolSilk Nano-G, 38 cm, firmness 6/10'),
-  {k: 'Wardrobe', v: 'V Haus ALTO L-shape, custom, 6 ft + 6 ft, 9 ft high', n: 'About 183 + 183 cm × 274 cm; around end of December'},
+  {k: 'Wardrobe', v: 'V Haus ALTO L-shape, custom, 6 ft + 6 ft, 9 ft high', n: 'About 183 + 183 cm × 274 cm; delivery + install Tue 22 Dec'},
   {k: 'Window', v: 'Venetian blinds kept', n: ''},
  ]},
  {id: 'ks', name: 'KS room', rows: [
