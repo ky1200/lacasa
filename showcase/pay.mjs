@@ -21,6 +21,10 @@ export const PAY_SEED = [
  {id: 's6', date: '2026-12-06', status: 'paid', to: 'I-Niche Design', what: 'Payment to John towards the final price S$20,000 (quote S$20,487 less S$487)', amt: 10000, cur: 'SGD', by: 'Mum', how: 'Bank transfer', back: false, note: 'Paid 6 Dec by bank transfer. Balance S$10,000.'},
  {id: 'd1', date: '2026-12-02', status: 'paid', to: 'Dreame Singapore (X50 Ultra robot)', what: 'Dreame X50 Ultra + water kit with installation, paid in full', amt: 1224, cur: 'SGD', by: '', how: '', back: false, note: 'S$1,289 less Black Friday code S$65. Dock installed in the yard after the final clean.'},
  {id: 'st1', date: '2026-12-02', status: 'paid', part: '1/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 1 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: 'Total S$1,084 in 4 monthly payments. Install after painting.'},
+ {id: 'hp1', date: '2026-12-17', status: 'paid', part: '1/4', to: 'iStudio Causeway Point (HomePod mini 2)', what: 'Instalment 1 of 4', amt: 46, cur: 'SGD', by: 'KY', how: 'GrabPayLater', back: false, note: 'S$184 in 4 monthly payments at 0% (S$199 less S$15). Dates after the first: check the Grab app.'},
+ {id: 'hp2', date: '2027-01-17', status: 'due', part: '2/4', to: 'iStudio Causeway Point (HomePod mini 2)', what: 'Instalment 2 of 4', amt: 46, cur: 'SGD', by: 'KY', how: 'GrabPayLater', back: false, note: 'Date to check in the Grab app.'},
+ {id: 'hp3', date: '2027-02-17', status: 'due', part: '3/4', to: 'iStudio Causeway Point (HomePod mini 2)', what: 'Instalment 3 of 4', amt: 46, cur: 'SGD', by: 'KY', how: 'GrabPayLater', back: false, note: 'Date to check in the Grab app.'},
+ {id: 'hp4', date: '2027-03-17', status: 'due', part: '4/4', to: 'iStudio Causeway Point (HomePod mini 2)', what: 'Instalment 4 of 4', amt: 46, cur: 'SGD', by: 'KY', how: 'GrabPayLater', back: false, note: 'Date to check in the Grab app.'},
  {id: 'st2', date: '2027-01-02', status: 'due', part: '2/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 2 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: 'Date to check in the Grab app.'},
  {id: 'st3', date: '2027-02-02', status: 'due', part: '3/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 3 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: ''},
  {id: 'st4', date: '2027-03-02', status: 'due', part: '4/4', to: 'Steigen (Halo Mini drying rack)', what: 'Instalment 4 of 4', amt: 271, cur: 'SGD', by: '', how: 'GrabPayLater', back: false, note: ''},
@@ -93,7 +97,7 @@ export function payOrders(list, rate = BUY.rate) {
 export const PAY_GROUPS = [
  ['Renovation work', /I-Niche|Aircon|Window|Be Mitey/i],
  ['Furniture, curtains, bedding', /Dunlopillo|V Haus|Plus Beauty/i],
- ['Appliances', /Audio House|OCBC|Dreame|Steigen|City Energy|HomeSmart|\bLG\b/i],
+ ['Appliances', /Audio House|OCBC|Dreame|Steigen|City Energy|HomeSmart|\bLG\b|iStudio/i],
  ['Bathroom, lights, switches', /Heritage|Tampoi|Yako|Zhin Heng|Sorento|Lighting|Hardware|Shopee|Ginmit/i],
  ['Management (MCST)', /MCST|management/i],
 ];
@@ -112,6 +116,7 @@ export function payBreakdown(orders, rate = BUY.rate) {
 // 10 Dec (K): itemised lines from receipts/quotes for orders that are not on the to-buy list. Amounts in the order currency;
 // amt null = included in the price above (no separate price on the receipt). extra: true = added after the to-buy items.
 export const PAY_MANUAL = [
+ [/iStudio/i, false, [['HomePod mini 2, white (MGHK4ZP/A, S/N G2RXW0W2GL)', 'S$199 less S$15 offer, 17 Dec', 184]]],
  [/Heritage Bathroom/i, true, [['PUW-GM.1006 mushroom stopper, gunmetal, no overflow', '2 × S$28 (invoice SO58096)', 56], ['FT-0103 1¼" PVC bottle trap (basin)', '2 pcs, no charge', 0]]],
  [/Audio House|OCBC/i, false, [['LG 75" QNED TV 75QNED86BSA', 'Audio House, 2 Dec', 2939], ['Panasonic washer NA-24VDW1BSG + fridge NR-BX471HWKS', 'One price for both', 2010]]],
  [/^City Energy \(Rinnai/i, false, [['Rinnai REU-2008W-RS gas water heater', 'City Energy, receipt #7-8693', 1487]]],

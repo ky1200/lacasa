@@ -67,7 +67,7 @@ test('choices change the total: remove, pick another option, change quantity',()
  const csv=buyCSV(BUY,{'b:kitchen-stick-vacuum:off':'1','b:fridge:pick':'1','b:kitchen-wet-dry-vacuum:tag':'after'});assert.match(csv,/,399\.00,Maybe,/);assert.match(csv,/Panasonic 416 L[^\n]*,Before move-in,Option 4,/,'bought fridge: an older saved pick is ignored');assert.match(csv,/,299\.00,After move-in,/);
  const wash=items.find(i=>i.id==='kitchen-wet-dry-vacuum'),after=buyTotals(BUY,{'b:kitchen-wet-dry-vacuum:tag':'after'});
  assert.ok(Math.abs(after.after-wash.price)<0.01);assert.ok(Math.abs(after.total-base)<0.01);assert.ok(Math.abs(after.before-(buyTotals().before-wash.price))<0.01);
- assert.ok(Math.abs(buyTotals(BUY,{'b:living-homepod-mini-2-back:tag':'maybe'}).total-(base-2*199))<0.01);
+ assert.ok(Math.abs(buyTotals(BUY,{'b:kitchen-stick-vacuum:tag':'maybe'}).total-(base-399))<0.01);
  assert.equal(choiceOf(tv,{'b:kitchen-stick-vacuum:off':'1','b:kitchen-stick-vacuum:tag':'after'}).tag,'after','a chosen tag wins over the old switch');
  const q=items.find(i=>i.id==='contractor-i-niche-renovation-quote');assert.equal(BUY.rooms.find(r=>r.id==='contractor').items.length,1,'contractor is one card');assert.equal(q.parts.reduce((s,x)=>s+x[2],0),q.price,'sections add up to the quote');assert.ok(q.waiting.some(x=>/Fan points/.test(x.t)),'open questions wait inside');
  assert.equal(choiceOf(tv,{'b:living-lg-oled-evo-c6:tag':'later'}).tag,'before');
