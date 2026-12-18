@@ -93,7 +93,7 @@ export const SPECS = [
   {k: 'Bidet spray + valve', v: 'Sorento SRT92 gunmetal; Cabana CB-89-GM 2-way valve', n: ''},
   {k: 'Fan + light', v: 'Youkain YJ-1016', n: 'Heritage Lighting DO29663'},
   {k: 'Floor trap', v: 'Sorento SRT6534 (100 mm)', n: ''},
-  {k: 'Mirror cabinet', v: 'IKEA ENHET 60 × 17 × 75 cm (to buy)', n: 'Bottom edge 115–120 cm'},
+  {k: 'Mirror', v: 'Round mirror, black wooden frame, 68.5 cm across, 4 mm glass (Ginmit MR-GX403-6060-BL)', n: 'Ginmit Trading (JB), 7 Dec. Bottom edge 115–120 cm'},
  ]},
  {id: 'master-bath', name: 'Master bathroom', rows: [
   ANTIMOULD, GROUT,
