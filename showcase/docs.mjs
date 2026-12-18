@@ -27,6 +27,7 @@ export const DOCS = [
   {date: '2026-11-13', t: 'First quotation (old)', s: 'S$24,100. Replaced by the 23 Nov quote.', href: '/files/iniche-quotation-2026-11-13.pdf', kind: 'PDF'},
  ]},
  {g: 'Furniture, curtains, bedding', items: [
+  {date: '2026-12-07', t: 'Ginmit Trading invoice: round black mirror', s: 'RM348.75 by credit card, 7 Dec (invoice CSIGKP26120415): round wooden frame mirror, black, 68.5 cm across, RM318.75 after member discount + member card RM30. Bank details and QR hidden.', href: '/files/ginmit-mirror-invoice-2026-12-07.webp', kind: 'Photo'},
   {date: '2026-12-14', t: 'Ginmit Trading invoice: KS wardrobe handles', s: 'RM30 cash, 14 Dec: 6 AVIO A362 matt black handles (160 mm holes, 220 mm long) at RM5 each. Customer details hidden.', href: '/files/ginmit-handles-invoice-2026-12-14.webp', kind: 'Photo'},
   {date: '2026-12-17', t: 'V Haus payment acknowledgement 2625: balance RM7,188.62, order fully paid', s: 'Order 03460 (RM14,843.62): balance RM7,188.62 paid 17 Dec by credit/debit card (paid by Mum), balance now RM0. Signed by Jason. All 3 pieces (sofa, KX wardrobe, LINO dining set) delivered Tue 22 Dec. Phone number hidden.', href: '/files/vhaus-balance-2625-2026-12-17.webp', kind: 'Receipt'},
   {date: '2026-12-14', t: 'V Haus sofa full payment receipt', s: 'RM3,200 by Public Bank transfer to V Haus Living, 14 Dec 10:22am, ref 919937: sofa + extra armrest paid in full. Order balance now RM7,188.62 (wardrobe + dining set). Account numbers hidden.', href: '/files/vhaus-sofa-receipt-2026-12-14.webp', kind: 'Photo'},
@@ -38,6 +39,8 @@ export const DOCS = [
   {date: '2026-11-21', t: 'V Haus sales order 03460, page 2 (terms)', s: 'Deposit non-refundable; full payment before delivery; defects within 3 days of delivery; storage charges after 14 days.', href: D('1PTjicya4RgQih0LloDY0TGhRSNB8XVt3'), kind: 'Photo'},
  ]},
  {g: 'Bathrooms (Heritage / RIGEL)', items: [
+  {date: '2026-12-07', t: 'Zhin Heng Hardware e-invoice BPT06-019461: RM824', s: '7 Dec, paid by card: 4 Sorento floor traps (SRT6534, 6536, 6538, 6531) RM230, 2 ST Guchi privacy locks RM64, 3 Armor ATL-8200 lever sets RM180, 2 Sorento SRT92 gunmetal bidet sprays RM350. Exchange within 5 days only.', href: '/files/zhinheng-receipt-2026-12-07.webp', kind: 'Photo'},
+  {date: '2026-12-07', t: 'Sorento / Fullshun Bath Concept cash sale CS-00385: RM670', s: '7 Dec, credit card: gunmetal hook bar RM61, 2 paper holders RM222, double towel bar RM213, 2 Cabana CB-89-GM 2-way bib taps RM174. Not returnable. Customer and bank details hidden.', href: '/files/fullshun-sorento-receipt-2026-12-07.webp', kind: 'Photo'},
   {date: '2026-12-15', t: 'Common toilet: bidet seat water inlet on the wrong side', s: 'Photos sent to Heritage 15 Dec: the angle valve is on the left, the Rigel bidet seat takes water on its right, and the bowl is flush to the wall, so no hose route. Plumber 2nd visit to fix (to-do plumber-2nd).', href: '/files/common-toilet-bidet-inlet-2026-12-15.webp', kind: 'Photo'},
   {date: '2026-12-15', t: 'Bathroom door: Sorento gunmetal hook bar fitted', s: 'Fitted 15 Dec by the plumber. Small holes are visible beside the bar: ask John to fill and touch up.', href: '/files/bathroom-door-hook-bar-2026-12-15.webp', kind: 'Photo'},
   {date: '2026-12-14', t: 'Rigel delivery order DO213337049: toilet exchange', s: '2 × R-WO9030F one-piece WC suite, F-trap, delivered 14 Dec (replaces the wrong WO9030FA). Damage claims to Rigel within 7 working days: by Wed 23 Dec. Address, names and phones hidden.', href: '/files/rigel-toilet-do-2026-12-14.webp', kind: 'Photo'},
@@ -103,6 +106,7 @@ export const VENDORS = [
   ['Yako Lighting Centre (JB)', 'Legrand Mallia Senses switches, sockets, doorbell switch.'],
   ['Tampoi lighting shop (JB, T0447139)', 'Philips downlights, KDK + Mino fans, pendant.'],
   ['Zhin Heng / Sorento Fullshun (JB)', 'Sorento floor traps, bidet sprays, bathroom accessories, door levers + locks.'],
+  ['Ginmit Trading (JB)', 'Round black mirror (7 Dec), KS wardrobe handles (14 Dec). Member card bought 7 Dec.'],
   ['Starworld Lighting (Ros Merah, JB)', 'LED COB strip, 24 V drivers, aluminium profiles (bought by the electrician).'],
   ['Pertinent Law', 'Purchase lawyer (completed 3 Dec 2026).'],
  ]},
