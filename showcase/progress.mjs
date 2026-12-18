@@ -22,7 +22,7 @@ export const STAGES = [
   {t: 'Sign the final quote, pay 10% (3 Dec evening)', date: '2026-12-03', todo: 'sign'},
   {t: 'Site check on 3 Dec, results to I-Niche', date: '2026-12-04', todo: 'tell-iniche'},
   {t: 'Hacking (4, 7, 8 Dec)', date: '2026-12-08', auto: true},
-  {t: 'Review John’s extra charges before paying the balance', date: '2026-12-21', todo: 'iniche-extras'},
+  {t: 'Review John’s extra charges before paying the balance', date: '2026-12-22', todo: 'iniche-extras'},
   {t: 'Bathroom fittings fitted (Tue 15 Dec)', date: '2026-12-15', todo: 'h-fit'},
   {t: 'Window rubber seals done + paid (Mr Yap, 15 Dec)', date: '2026-12-15', done: true},
   {t: 'Plumber 2nd visit: master shower set + common bidet seat', todo: 'plumber-2nd'},
@@ -33,7 +33,7 @@ export const STAGES = [
   {t: 'Common bathroom ventilation fan + grill', date: '2026-12-17', todo: 'h-vent'},
   {t: 'Cleaning + acid wash before handover', date: '2026-12-19', todo: 'h-clean'},
   {t: 'Electrician final visit (Thu 17 Dec)', date: '2026-12-17', auto: true},
-  {t: 'John’s final clean Sat 19 Dec; handover from John Mon 21 Dec, defects checked; Be Mitey cleaning Mon 21 Dec 3pm', date: '2026-12-21'}]},
+  {t: 'John’s door frames + whole-house clean Sat 19 Dec; grout touch-ups Mon 21 Dec; final handover + payment Tue 22 Dec, defects checked', date: '2026-12-22'}]},
  {id: 'choose', n: 'Choices for John (by 4 Dec)', steps: [
   {t: 'Kitchen glass sliding door', date: '2026-12-04', todo: 'kitchen-door'},
   {t: 'Common bathroom half-wall tiles + grout colour', date: '2026-12-04', todo: 'pick-tiles'},

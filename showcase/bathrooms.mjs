@@ -50,7 +50,7 @@ ${pageHead('bath',{title:'Bathrooms',sub:'Both bathrooms in gunmetal: fitted 15 
 <li><b>Rigel warranty cards:</b> fill in and send by <b>Sat 19 Dec</b> (or ask Heritage).</li>
 <li><b>Rigel damage claims</b> on the new toilets: by <b>Wed 23 Dec</b>.</li>
 <li><b>Master mirror cabinet:</b> KX still to buy (IKEA ENHET 60 × 17 × 75 cm), then John or ourselves fit it. Mirror centre about 145 cm.</li>
-<li><b>Small holes</b> beside the door hook bar: ask John to fill them before the keys come back (Mon 21 Dec).</li>
+<li><b>Small holes</b> beside the door hook bar: ask John to fill them before the final handover (Tue 22 Dec).</li>
 <li><b>Glass:</b> common fixed panel + master shower screen: ask John the date (on the <a href="/check#ck-handover">punch list</a>).</li>
 </ul></section>
 <details class="bath-card sec-fold" id="bath-plan-fold"><summary><h2>The plan (2 Dec)</h2><small>done</small></summary>

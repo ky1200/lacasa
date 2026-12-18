@@ -20,7 +20,7 @@ const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toI
 // Where the whole move stands, as five steps. The first step not finished is the current one.
 export const MILESTONES = [
  {t: 'Keys', d: 'Thu 3 Dec', to: '2026-12-03'},
- {t: 'Reno', d: 'handover Mon 21 Dec', to: '2026-12-21'},
+ {t: 'Reno', d: 'handover Tue 22 Dec', to: '2026-12-22'},
  {t: 'Deliveries', d: '21–23 Dec', to: '2026-12-23'},
  {t: 'Move in', d: 'Wed 30 Dec', to: '2026-12-30'},
  {t: 'Settle in', d: 'Jan (Apple TV)', to: '2027-01-31'},
@@ -68,7 +68,7 @@ export function homePage(v = {}, today = sgToday(), {isOwner = false, audit = fa
  // Where the move stands.
  const cur = MILESTONES.findIndex(m => today <= m.to);
  const hero = days > 1 ? `Keys in ${days} days` : days === 1 ? 'Keys tomorrow' : days === 0 ? 'Keys today' : toMove > 1 ? `Move in in ${toMove} days` : toMove === 1 ? 'Move in tomorrow' : toMove === 0 ? 'Move-in day' : 'Settling in';
- const kicker = today < KEYS ? `La Casa · move in by ${MOVE_IN}` : today <= '2026-12-21' ? `La Casa · John hands the keys back Mon 21 Dec · move in ${MOVE_IN}` : today <= MOVE_DAY ? `La Casa · deliveries, cleaning, then move in ${MOVE_IN}` : 'La Casa · home';
+ const kicker = today < KEYS ? `La Casa · move in by ${MOVE_IN}` : today <= '2026-12-22' ? `La Casa · final handover with John Tue 22 Dec · move in ${MOVE_IN}` : today <= MOVE_DAY ? `La Casa · deliveries, cleaning, then move in ${MOVE_IN}` : 'La Casa · home';
  const track = `<ol class="hq-track" aria-label="Where the move stands">${MILESTONES.map((m, i) => `<li class="${i < cur ? 'is-done' : i === cur ? 'is-now' : ''}"${i === cur ? ' aria-current="step"' : ''}><i aria-hidden="true"></i><b>${h(m.t)}</b><small>${i < cur ? 'Done' : h(m.d)}</small></li>`).join('')}</ol>`;
  const prog = progressSummary(v, today), nextBusy = busy[0] ? entriesOn(sch, busy[0])[0] : null;
  const tile = (key, figure, line, extra = '') => {const x = section(key); return `<a class="hq-tile sec-${key}" href="${x.href}"><span class="hq-tile-top">${ico(iconOf(key))}<b>${h(x.name)}</b></span>${extra}${figure ? `<strong>${figure}</strong>` : ''}<span class="hq-tile-line">${line}</span></a>`;};
