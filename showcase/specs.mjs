@@ -82,6 +82,7 @@ export const SPECS = [
  {id: 'ks', name: 'KS room', rows: [
   paint(3), VINYL, AC, ...BED('KHJ44 headboard, colour 311-15', 'Richmond Signature CoolSilk Nano-G, 38 cm, firmness 6/10'),
   {k: 'Wardrobe', v: 'Existing built-in, new handles: AVIO A362 matt black × 6', n: '160 mm hole centres, 220 mm long (HDL-A362-160-BL)'},
+  {k: 'Ceiling fan', v: 'Crestar CSL175/3L 42", LED light, 6 speeds, 2/4/6 h timer', n: 'Remote (2.4G) label: 42A553DE-10703, A10HE-K0562, 45W-L-K0558, B001220607E'},
  ]},
  {id: 'common-bath', name: 'Common bathroom', rows: [
   ANTIMOULD, GROUT,
