@@ -59,7 +59,7 @@ export const SPECS = [
   {k: 'Washer', v: 'Panasonic NA-24VDW1BSG, 12 kg front-load', n: '59.6 W × 58.5 D × 84.5 H cm; delivery Mon 21 Dec'},
   {k: 'Robot vacuum', v: 'Dreame X50 Ultra + water kit', n: 'Dock 34 W × 45.7 D × 59 H cm; install Wed 23 Dec'},
   {k: 'Robot water point', v: 'Angle valve → Dreame 3-way diverter → 1/2" end cap', n: 'Parts supplied and fitted by the plumber (LCL), no charge'},
-  {k: 'Drying rack', v: 'Steigen Halo Mini', n: 'About 120 × 40 cm; install 31 Dec'},
+  {k: 'Drying rack', v: 'Steigen Halo Mini', n: 'About 120 × 40 cm; install Thu 31 Dec 9am (confirmed)'},
  ]},
  {id: 'entrance', name: 'Entrance', rows: [
   paint(0), {k: 'Smart lock', v: 'Aqara U400, black', n: 'HomeSmart (PFE Technologies); install Thu 17 Dec 9am'},
