@@ -46,7 +46,7 @@ export const SPECS = [
   {k: 'Curtains', v: 'Plus Beauty Curtain (JB), blackout, ceiling track', n: 'Invoice 000051 (13 Dec); colour #02 Cream or #04 Sand'},
   {k: 'Home hub', v: 'HomePod mini 2, white, MGHK4ZP/A (A3374)', n: 'S/N G2RXW0W2GL; bought 17 Dec (iStudio); home hub for the U400 hands-free unlock'},
   {k: 'Apple TV', v: 'Apple TV 4K (4th gen, 2026), 128 GB, Wi-Fi + Ethernet, MLFF4ZP/A', n: '9.3 × 9.3 × 3.1 cm; bought 22 Dec (Apple online), arrives 15–22 Jan; serial to add on arrival'},
-  {k: 'Later', v: '2 × HomePod (2nd gen)', n: 'From January 2027, not bought'},
+  {k: 'Later', v: '2 × HomePod (2nd gen) + 1 more HomePod mini 2 (white)', n: 'Buy Mon 4 Jan 2027, not bought yet'},
  ]},
  {id: 'dining', name: 'Dining', rows: [
   paint(0), {k: 'Pendant light', v: 'YH009 48W 3-colour linear pendant, 100 cm', n: 'Hang 75–85 cm above the table'},
