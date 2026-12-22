@@ -40,6 +40,7 @@ export const PAY_SEED = [
  {id: "ah10", date: "2027-09-02", status: "due", part: "10/12", to: "Friend's OCBC card (Audio House TV, washer, fridge)", what: "Repayment 10 of 12", amt: 412.41, cur: "SGD", by: "", how: "", back: false, note: ""},
  {id: "ah11", date: "2027-10-02", status: "due", part: "11/12", to: "Friend's OCBC card (Audio House TV, washer, fridge)", what: "Repayment 11 of 12", amt: 412.41, cur: "SGD", by: "", how: "", back: false, note: ""},
  {id: "ah12", date: "2027-11-02", status: "due", part: "12/12", to: "Friend's OCBC card (Audio House TV, washer, fridge)", what: "Repayment 12 of 12", amt: 412.41, cur: "SGD", by: "", how: "", back: false, note: ""},
+ {id: 'ik1', date: '2026-12-22', status: 'paid', to: 'IKEA Tampines', what: 'Clothes rack, 2 toilet brushes, soup ladle, 2 bath towels, washcloth, 2 plate holders', amt: 43.1, cur: 'SGD', by: 'Mum', how: 'Card', back: false, note: 'Paid by Mum, 22 Dec 8:41, Visa/Mastercard. Slip 00000TSC23000050713, 9 items, incl. S$3.56 GST. Receipt on the Documents page.'},
 ];
 // Known order totals, where the list only holds part of the money (e.g. the contractor's 10% before signing).
 export const ORDER_TOTALS = [{to: 'I-Niche Design', total: 20000, cur: 'SGD', note: 'Final S$20,000 (quote S$20,487, S$487 discount); S$10,000 paid 6 Dec'}];
@@ -96,7 +97,7 @@ export function payOrders(list, rate = BUY.rate) {
 // 9 Dec (K): breakdown table: every order in S$ (RM converted), grouped, with group subtotals and a grand total.
 export const PAY_GROUPS = [
  ['Renovation work', /I-Niche|Aircon|Window|Be Mitey/i],
- ['Furniture, curtains, bedding', /Dunlopillo|V Haus|Plus Beauty/i],
+ ['Furniture, curtains, bedding', /Dunlopillo|V Haus|Plus Beauty|IKEA/i],
  ['Appliances', /Audio House|OCBC|Dreame|Steigen|City Energy|HomeSmart|\bLG\b|iStudio/i],
  ['Bathroom, lights, switches', /Heritage|Tampoi|Yako|Zhin Heng|Sorento|Lighting|Hardware|Shopee|Ginmit/i],
  ['Management (MCST)', /MCST|management/i],
@@ -116,6 +117,7 @@ export function payBreakdown(orders, rate = BUY.rate) {
 // 10 Dec (K): itemised lines from receipts/quotes for orders that are not on the to-buy list. Amounts in the order currency;
 // amt null = included in the price above (no separate price on the receipt). extra: true = added after the to-buy items.
 export const PAY_MANUAL = [
+ [/IKEA/i, false, [['MULIG clothes rack, white', '801.794.33', 9.9], ['BOLMEN toilet brush + holder, white', '2 × S$1.90 (205.744.36)', 3.8], ['FINMAT soup ladle, 31 cm', '605.551.91', 12.9], ['LUDDVIAL bath towel, grey', '2 × S$2.90 (905.798.69)', 5.8], ['VÅGSJÖN washcloth, 30 × 30 cm', '606.091.70', 2.9], ['OSTBIT plate holder, bamboo', '2 × S$3.90 (003.133.22)', 7.8]]],
  [/iStudio/i, false, [['HomePod mini 2, white (MGHK4ZP/A, S/N G2RXW0W2GL)', 'S$199 less S$15 offer, 17 Dec', 184]]],
  [/Heritage Bathroom/i, true, [['PUW-GM.1006 mushroom stopper, gunmetal, no overflow', '2 × S$28 (invoice SO58096)', 56], ['FT-0103 1¼" PVC bottle trap (basin)', '2 pcs, no charge', 0]]],
  [/Audio House|OCBC/i, false, [['LG 75" QNED TV 75QNED86BSA', 'Audio House, 2 Dec', 2939], ['Panasonic washer NA-24VDW1BSG + fridge NR-BX471HWKS', 'One price for both', 2010]]],

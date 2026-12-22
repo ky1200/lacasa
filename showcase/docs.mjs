@@ -27,6 +27,7 @@ export const DOCS = [
   {date: '2026-11-13', t: 'First quotation (old)', s: 'S$24,100. Replaced by the 23 Nov quote.', href: '/files/iniche-quotation-2026-11-13.pdf', kind: 'PDF'},
  ]},
  {g: 'Furniture, curtains, bedding', items: [
+  {date: '2026-12-22', t: 'IKEA Tampines receipt: S$43.10, paid by Mum', s: 'Paid 22 Dec by card (slip 00000TSC23000050713): MULIG clothes rack S$9.90, 2 BOLMEN toilet brushes S$3.80, FINMAT soup ladle S$12.90, 2 LUDDVIAL bath towels S$5.80, VÅGSJÖN washcloth S$2.90, 2 OSTBIT plate holders S$7.80. Keep the receipt for a refund or exchange. Member number hidden.', href: '/files/ikea-receipt-2026-12-22.webp', kind: 'Photo'},
   {date: '2026-12-07', t: 'Ginmit Trading invoice: round black mirror', s: 'RM348.75 by credit card (paid by Mum), 7 Dec (invoice CSIGKP26120415): round wooden frame mirror, black, 68.5 cm across, RM318.75 after member discount + member card RM30. Bank details and QR hidden.', href: '/files/ginmit-mirror-invoice-2026-12-07.webp', kind: 'Photo'},
   {date: '2026-12-14', t: 'Ginmit Trading invoice: KS wardrobe handles', s: 'RM30 cash, 14 Dec: 6 AVIO A362 matt black handles (160 mm holes, 220 mm long) at RM5 each. Customer details hidden.', href: '/files/ginmit-handles-invoice-2026-12-14.webp', kind: 'Photo'},
   {date: '2026-12-17', t: 'V Haus payment acknowledgement 2625: balance RM7,188.62, order fully paid', s: 'Order 03460 (RM14,843.62): balance RM7,188.62 paid 17 Dec by credit/debit card (paid by Mum), balance now RM0. Signed by Jason. All 3 pieces (sofa, KX wardrobe, LINO dining set) delivered Tue 22 Dec. Phone number hidden.', href: '/files/vhaus-balance-2625-2026-12-17.webp', kind: 'Receipt'},
@@ -108,6 +109,7 @@ export const VENDORS = [
   ['Tampoi lighting shop (JB, T0447139)', 'Philips downlights, KDK + Mino fans, pendant.'],
   ['Zhin Heng / Sorento Fullshun (JB)', 'Sorento floor traps, bidet sprays, bathroom accessories, door levers + locks.'],
   ['Ginmit Trading (JB)', 'Round black mirror (7 Dec), KS wardrobe handles (14 Dec). Member card bought 7 Dec.'],
+  ['IKEA Tampines', 'Small home items, 22 Dec: clothes rack, toilet brushes, soup ladle, bath towels, washcloth, plate holders (S$43.10, paid by Mum).'],
   ['Starworld Lighting (Ros Merah, JB)', 'LED COB strip, 24 V drivers, aluminium profiles (bought by the electrician).'],
   ['Pertinent Law', 'Purchase lawyer (completed 3 Dec 2026).'],
  ]},
@@ -137,6 +139,7 @@ export const WARRANTIES = [
  {t: 'LG PuriCare water purifier', len: 'Rental: repairs + filter service in the monthly fee', from: 'Rental', how: 'Call LG care service for any fault.', reg: 'None', s: 'ok'},
  {t: 'KDK K12UC living fan (Tampoi, JB)', len: '12 months + 3-year motor, Malaysia only', from: 'Bought 9 Dec', how: 'Keep the KDK warranty card + bill T0447139. A claim means taking the fan to a KDK service point in Malaysia (via the Tampoi shop).', reg: 'None', s: 'ok'},
  {t: 'JB lights, fans, switches, fittings (Tampoi, Yako, Zhin Heng, Sorento)', len: 'Shop warranty only', from: 'Bought 7–11 Dec', how: 'Keep each bill; a faulty item goes back to the same shop in JB.', reg: 'None', s: 'ok'},
+ {t: 'IKEA small items (rack, toilet brushes, ladle, towels, washcloth, plate holders)', len: 'Refund or exchange with the receipt (check IKEA for the time limit)', from: 'Bought 22 Dec', how: 'Take the item + receipt (slip 00000TSC23000050713, on this page) to IKEA Tampines.', reg: 'None', s: 'ok'},
  {t: 'Youkain bathroom fan + light (Heritage Lighting)', len: 'Ask Heritage Lighting', from: 'Bought 6 Dec', how: 'Keep DO29663; claims via Heritage Lighting.', reg: 'None', s: 'ok'},
 ];
 const W_TAG = {reg: 'Register', deliv: 'On delivery', ok: 'Nothing to register'};

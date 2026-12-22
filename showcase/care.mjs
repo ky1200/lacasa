@@ -80,6 +80,8 @@ export const AREAS = [
   {k: 'Glass sliding door', v: '10 mm frameless, top hung', m: 'Toughened glass', d: ['Glass cleaner on a blue cloth.'], x: ['Monthly: vacuum the top track and pelmet with the crevice tool.'], n: ['Scrapers or the green sponge.']},
   {k: 'Water dispenser', v: 'LG PuriCare WD518AN (rental)', m: '', d: ['Wipe the outside and the drip tray with a damp cloth.'], x: ['Filter and sterilising: LG service visits (rental).'], n: ['Opening it yourself.']},
   {k: 'Gas water heater', v: 'Rinnai REU-2008W-RS', m: '', d: ['Nothing. Keep the area around it clear.'], x: ['Any gas smell or error code: City Energy 1800 555 1661.'], n: ['Covering the vents.']},
+  {k: 'Plate holders', v: 'IKEA OSTBIT × 2', m: 'Bamboo', d: ['Wipe with a damp cloth, then dry. Put plates in dry.'], x: [], n: ['Soaking, or leaving it wet (bamboo can go mouldy).']},
+  {k: 'Soup ladle', v: 'IKEA FINMAT', m: 'Stainless steel', d: ['Wash with dish soap, then dry.'], x: [], n: ['Green scourers.']},
  ]},
  {id: 'baths', name: 'Bathrooms', items: [
   {k: 'Taps, showers, bidet sprays, towel bars', v: 'RIGEL MXB8614 + Quatré TSME2031, Sorento SRT92 + accessories, all gunmetal', m: 'Gunmetal finish over brass', d: ['After use: wipe dry with a soft cloth. This alone keeps them like new.'], x: ['Weekly: soap water on a soft cloth, rinse, dry.', 'Shower head: rub the rubber nozzles with a finger to clear them.'], n: ['Cif, vinegar, bleach, mould spray, toilet cleaner, alcohol, scourers. They strip the finish and it cannot be fixed. Spray glass cleaner onto the cloth, not near the taps.']},
@@ -90,6 +92,7 @@ export const AREAS = [
   {k: 'Grout + silicone', v: 'Mapei Keracolor SF 111 Silver Grey', m: 'Cement grout (regrouted Dec 2026)', d: ['Keep the fan on 20–30 min after showers so it dries.'], x: ['Weekly: soap water + grout brush, rinse.', 'Black spots: mould spray on grout and silicone only, 5–10 min, rinse, ventilate.', 'Optional: water-based grout sealer once the grout is 3–4 weeks old.'], n: ['Vinegar or acid cleaners (they eat cement grout).']},
   {k: 'Floor traps + waste', v: 'Sorento SRT6534, ITTO foot-pedal waste', m: '', d: ['Pick hair out of the grate weekly.'], x: ['Monthly: lift the grate, brush it, pour a kettle of hot (not boiling) water.'], n: ['Drain cleaner crystals (can damage the trap seals).']},
   {k: 'Bathroom fan + light', v: 'Youkain YJ-1016', m: '', d: ['Run it during and after showers.'], x: ['Every 3 months: switch off, vacuum the grille with the brush tool.'], n: ['Water on it.']},
+  {k: 'Toilet brushes', v: 'IKEA BOLMEN × 2', m: 'Plastic', d: ['Rinse in the flush and let it drip dry before it goes back in the holder.'], x: ['Weekly: empty the holder and wash it with soap water.'], n: []},
  ]},
  {id: 'bedrooms', name: 'Bedrooms', items: [
   {k: 'Mattresses', v: 'Dunlopillo Carlton / Richmond CoolSilk Nano-G', m: 'Latex / foam with a knitted cover', d: ['Use a breathable waterproof mattress protector (buy 3 if not yet; S$40–90 each at IKEA, Courts or Shopee). Wash it monthly.', 'Bedsheets: wash weekly.'], x: ['Every 3 months: turn head-to-foot (not upside down, unless Dunlopillo says it is two-sided). Vacuum with the mini motor brush.', 'Spill: blot, then a barely damp cloth. Spot cleaner with little water. Dry fully with the aircon or a fan.'], n: ['Soaking it, steam, ironing the cover.']},
@@ -106,6 +109,8 @@ export const AREAS = [
  {id: 'yard', name: 'Yard + laundry', items: [
   {k: 'Washer', v: 'Panasonic NA-24VDW1BSG, 12 kg front-load', m: '', d: ['After the last wash of the day: wipe the rubber door seal dry, leave the door and the drawer open.'], x: ['Monthly: drum clean programme (no clothes).', 'Every 1–2 months: clean the filter at the bottom front (towel down, water comes out).', 'Rinse the detergent drawer.'], n: ['Too much detergent (causes smell and mould).']},
   {k: 'Drying rack', v: 'Steigen Halo Mini', m: 'Aluminium', d: ['Wipe the bars with a damp cloth now and then.'], x: [], n: ['Overloading it.']},
+  {k: 'Towels + washcloth', v: 'IKEA LUDDVIAL × 2, VÅGSJÖN', m: 'Towel fabric', d: ['Wash before the first use, then weekly. Follow the care label.'], x: [], n: ['Fabric softener (towels soak up less).']},
+  {k: 'Clothes rack', v: 'IKEA MULIG, white', m: 'Coated metal', d: ['Wipe with a damp cloth, then dry.'], x: [], n: ['Overloading it.']},
  ]},
 ];
 

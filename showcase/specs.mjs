@@ -32,6 +32,9 @@ export const SPECS = [
   {k: 'Aircon (outdoor)', v: 'Daikin MKM75ZVMG, iSmile Eco+ System 3', n: 'Serial E010340; installed 11–14 Dec by Extralect (William); invoice 2026-1073'},
   {k: 'Internet', v: 'StarHub UltraSpeed 5Gbps; Nokia XS-140X-A ONT', n: 'ONT S/N ALCLFE5236CA, P/N 3TN00916CB, MAC B41D62F4D8E0 (StarHub owns it); work order 1-1433982809062A (16 Dec); contract to Dec 2028'},
   {k: 'Wi-Fi mesh', v: 'TP-Link HB615 (BE11000 Wi-Fi 7) × 2', n: 'HB615(SG), P/N 0400000139. S/N 22690SK001871 + 2266364005037 (MAC D4-D6-DF-E3-07-A0); main unit HB615_07A0 at the TV wall, 2nd HB615_8360 in KY, linked by Cat6 cable (wired backhaul since 22 Dec). Wi-Fi names WONG0731 (2.4 GHz), WONG0731_5G, StarHub_07A0_6G. Box photos in Drive folder 6'},
+  {k: 'Clothes rack', v: 'IKEA MULIG, white', n: 'Item 801.794.33; IKEA Tampines, 22 Dec'},
+  {k: 'Towels', v: 'IKEA LUDDVIAL bath towel, grey × 2; VÅGSJÖN washcloth 30 × 30 cm', n: 'Items 905.798.69 + 606.091.70; IKEA Tampines, 22 Dec'},
+  {k: 'Toilet brushes', v: 'IKEA BOLMEN, white × 2', n: 'Item 205.744.36; IKEA Tampines, 22 Dec'},
   {k: 'Windows', v: 'Casement rubber seals replaced (about 15 panels)', n: 'Mr Yap, 15 Dec; clean gasket residue with IPA'},
  ]},
  {id: 'living', name: 'Living room', rows: [
@@ -54,6 +57,7 @@ export const SPECS = [
   {k: 'Glass door', v: 'Frameless 10 mm glass sliding door, top hung + pelmet', n: 'I-Niche quote E2'},
   {k: 'Water dispenser', v: 'LG PuriCare WD518AN (rental)', n: 'About 17 W × 49 D cm'},
   {k: 'Gas water heater', v: 'Rinnai REU-2008W-RS', n: 'Serial 26.03-100129; installed 15 Dec by CRC (invoice C263041)'},
+  {k: 'Small kitchen items', v: 'IKEA FINMAT soup ladle, stainless steel, 31 cm; OSTBIT bamboo plate holder × 2', n: 'Items 605.551.91 + 003.133.22; IKEA Tampines, 22 Dec'},
  ]},
  {id: 'yard', name: 'Yard', rows: [
   {k: 'Washer', v: 'Panasonic NA-24VDW1BSG, 12 kg front-load', n: '59.6 W × 58.5 D × 84.5 H cm; delivery Mon 21 Dec'},
