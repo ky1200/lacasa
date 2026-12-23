@@ -5,9 +5,9 @@
 import {pageHead} from './ui.mjs';
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
-// Tools. pick: 'buy' | 'maybe' | 'skip'.
+// Tools. pick: 'have' (bought) | 'buy' | 'maybe' | 'skip'.
 export const TOOLS = [
- {pick: 'buy', name: 'Cordless stick vacuum that turns into a handheld: Dreame R10', price: 'S$239 at COURTS (Dec 2026)', why: 'One tool for everything the robot cannot reach: sofa, mattresses, headboards, curtains, shelves, aircon tops, fan blades, car. Pull the wand off and it is a handheld. Use the crevice tool for corners and window tracks, the brush tool for shelves, the mini motor brush for fabric.', alt: 'Dreame R20 (S$499, Harvey Norman): bendable wand for under the sofa and beds, 90 min battery. Only worth it if the R10 feels short.'},
+ {pick: 'have', name: 'Cordless stick vacuum that turns into a handheld: Dreame R10', price: 'Bought 23 Dec at COURTS online, S$239', why: 'One tool for everything the robot cannot reach: sofa, mattresses, headboards, curtains, shelves, aircon tops, fan blades, car. Pull the wand off and it is a handheld. Use the crevice tool for corners and window tracks, the brush tool for shelves, the mini motor brush for fabric.'},
  {pick: 'buy', name: 'Extendable microfibre duster (bendable head)', price: 'S$10–25, Daiso, IKEA or Shopee', why: 'For high places: fan blades, aircon tops, downlights, pendant, top of the 9 ft wardrobe, curtain track. Faster than the vacuum for a quick dust.'},
  {pick: 'buy', name: 'Flat microfibre spray mop', price: 'S$15–30, IKEA PEPPRIG or Shopee', why: 'For spills and the corners and bathroom floors the robot does not reach. Uses a damp pad, so it is safe on the vinyl.'},
  {pick: 'buy', name: 'Squeegee for the shower glass', price: 'S$3–10, Daiso or IKEA', why: '10 seconds after each shower stops water spots and soap film. Hang it on the hook bar.'},
@@ -108,6 +108,7 @@ export const AREAS = [
   {k: 'Doors, handles, smart lock', v: 'Armor ATL-8200, ST Guchi, Aqara U400', m: 'Metal handles; lock with a fingerprint pad', d: ['Wipe handles with soap water, dry.'], x: ['Lock: dry soft cloth on the fingerprint pad and face. Change batteries when the app says.'], n: ['Spraying anything at the lock.']},
  ]},
  {id: 'yard', name: 'Yard + laundry', items: [
+  {k: 'Stick vacuum', v: 'Dreame R10 (2025)', m: '', d: ['Empty the dust cup after each use. Charge it when the battery is low.'], x: ['Monthly: tap the dust off the filter and rinse it if the manual says washable. Dry it fully (24 h) before refitting.', 'Cut hair off the roller and the mini motor brush.'], n: ['Water or wet spills (it is a dry vacuum), or running it without the filter.']},
   {k: 'Washer', v: 'Panasonic NA-24VDW1BSG, 12 kg front-load', m: '', d: ['After the last wash of the day: wipe the rubber door seal dry, leave the door and the drawer open.'], x: ['Monthly: drum clean programme (no clothes).', 'Every 1–2 months: clean the filter at the bottom front (towel down, water comes out).', 'Rinse the detergent drawer.'], n: ['Too much detergent (causes smell and mould).']},
   {k: 'Drying rack', v: 'Steigen Halo Mini', m: 'Aluminium', d: ['Wipe the bars with a damp cloth now and then.'], x: [], n: ['Overloading it.']},
   {k: 'Towels + washcloth', v: 'IKEA LUDDVIAL × 2, VÅGSJÖN', m: 'Towel fabric', d: ['Wash before the first use, then weekly. Follow the care label.'], x: [], n: ['Fabric softener (towels soak up less).']},
@@ -126,12 +127,12 @@ export const ROUTINE = [
 ];
 
 const SYM = {y: ['✓', 'OK'], c: ['!', 'Careful'], n: ['✗', 'Never']};
-const PICK = {buy: 'Buy', maybe: 'Worth it', skip: 'Skip'};
+const PICK = {have: 'Bought', buy: 'Buy', maybe: 'Worth it', skip: 'Skip'};
 const list = (t, a, cls) => a.length ? `<div class="cr-${cls}"><b>${h(t)}</b><ul>${a.map(x => `<li>${h(x)}</li>`).join('')}</ul></div>` : '';
 
 export function carePage() {
  const tools = `<section class="cr-box" id="cr-tools" aria-labelledby="cr-tools-h"><h2 id="cr-tools-h">Tools: what to buy, what to skip</h2><p class="cr-sub">Floors are done by the Dreame robot. These cover everything else.</p>
-<ul class="cr-tools">${TOOLS.map(t => `<li class="cr-tool is-${t.pick}"><span class="cr-pick">${PICK[t.pick]}</span><b>${h(t.name)}</b>${t.price ? `<small class="cr-price">${h(t.price)}</small>` : ''}<p>${h(t.why)}</p>${t.alt ? `<p class="cr-alt">Other option: ${h(t.alt)}</p>` : ''}</li>`).join('')}</ul></section>`;
+<ul class="cr-tools">${TOOLS.map(t => `<li class="cr-tool is-${t.pick === 'have' ? 'buy' : t.pick}"><span class="cr-pick">${PICK[t.pick]}</span><b>${h(t.name)}</b>${t.price ? `<small class="cr-price">${h(t.price)}</small>` : ''}<p>${h(t.why)}</p>${t.alt ? `<p class="cr-alt">Other option: ${h(t.alt)}</p>` : ''}</li>`).join('')}</ul></section>`;
  const kit = `<section class="cr-box" id="cr-kit" aria-labelledby="cr-kit-h"><h2 id="cr-kit-h">Cleaning kit</h2><p class="cr-sub">All from FairPrice, Guardian, Watsons, Daiso, IKEA or Shopee. Rule of thumb: start with a damp microfibre, then soap water, and only go stronger if this page says so.</p>
 <ul class="cr-kit">${KIT.map(k => `<li><b>${h(k.name)}</b><small>${h(k.where)}</small><p>${h(k.use)}</p>${k.no ? `<p class="cr-no">${h(k.no)}</p>` : ''}</li>`).join('')}</ul></section>`;
  const matrix = `<section class="cr-box" id="cr-safe" aria-labelledby="cr-safe-h"><h2 id="cr-safe-h">What is safe on what</h2><p class="cr-sub"><span class="cr-y">✓</span> OK · <span class="cr-c">!</span> careful, read the steps below · <span class="cr-n">✗</span> never. Soap = a few drops of dish soap in water. Bleach = bleach or mould spray. IPA = 70% isopropyl alcohol.</p>

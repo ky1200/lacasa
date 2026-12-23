@@ -58,27 +58,27 @@ test('to-buy items have unique ids; TV console and own desk are gone; 3 queen ma
  assert.equal(Object.keys(IMG).length,pictured.reduce((n,i)=>n+1+(i.alts?.length??0),0));
 });
 test('choices change the total: remove, pick another option, change quantity',()=>{
- const base=buyTotals().total,tv=items.find(i=>i.id==='kitchen-stick-vacuum'),dl=items.find(i=>i.id==='living-philips-meson-5-13w');
- assert.ok(Math.abs(buyTotals(BUY,{'b:kitchen-stick-vacuum:off':'1'}).total-(base-tv.price))<0.01);
- assert.ok(Math.abs(buyTotals(BUY,{'b:kitchen-stick-vacuum:pick':'1'}).total-(base-tv.price+tv.alts[0].price))<0.01);
+ const base=buyTotals().total,tv=items.find(i=>i.id==='kx-dyson-am07'),dl=items.find(i=>i.id==='living-philips-meson-5-13w');
+ assert.ok(Math.abs(buyTotals(BUY,{'b:kx-dyson-am07:off':'1'}).total-(base-tv.price))<0.01);
+ assert.ok(Math.abs(buyTotals(BUY,{'b:kx-dyson-am07:pick':'1'}).total-(base-tv.price+tv.alts[0].price))<0.01);
  assert.ok(Math.abs(buyTotals(BUY,{'b:living-philips-meson-5-13w:qty':'10'}).total-(base+2*dl.price/BUY.rate))<0.01);
- assert.equal(choiceOf(tv,{'b:kitchen-stick-vacuum:pick':'99'}).pick,0);assert.equal(choiceOf(dl,{'b:living-philips-meson-5-13w:qty':'abc'}).qty,8);
+ assert.equal(choiceOf(tv,{'b:kx-dyson-am07:pick':'99'}).pick,0);assert.equal(choiceOf(dl,{'b:living-philips-meson-5-13w:qty':'abc'}).qty,8);
  assert.equal(buyTotals(BUY,{'b:fridge:off':'1','b:washer:off':'1'}).removed,buyTotals().removed+2);
- const csv=buyCSV(BUY,{'b:kitchen-stick-vacuum:off':'1','b:fridge:pick':'1','b:kitchen-wet-dry-vacuum:tag':'after'});assert.match(csv,/,399\.00,Maybe,/);assert.match(csv,/Panasonic 416 L[^\n]*,Before move-in,Option 4,/,'bought fridge: an older saved pick is ignored');assert.match(csv,/,299\.00,After move-in,/);
+ const csv=buyCSV(BUY,{'b:kx-dyson-am07:off':'1','b:fridge:pick':'1','b:kitchen-wet-dry-vacuum:tag':'after'});assert.match(csv,/,399\.00,Maybe,/);assert.match(csv,/Panasonic 416 L[^\n]*,Before move-in,Option 4,/,'bought fridge: an older saved pick is ignored');assert.match(csv,/,299\.00,After move-in,/);
  const wash=items.find(i=>i.id==='kitchen-wet-dry-vacuum'),after=buyTotals(BUY,{'b:kitchen-wet-dry-vacuum:tag':'after'});
  assert.ok(Math.abs(after.after-wash.price)<0.01);assert.ok(Math.abs(after.total-base)<0.01);assert.ok(Math.abs(after.before-(buyTotals().before-wash.price))<0.01);
- assert.ok(Math.abs(buyTotals(BUY,{'b:kitchen-stick-vacuum:tag':'maybe'}).total-(base-399))<0.01);
- assert.equal(choiceOf(tv,{'b:kitchen-stick-vacuum:off':'1','b:kitchen-stick-vacuum:tag':'after'}).tag,'after','a chosen tag wins over the old switch');
+ assert.ok(Math.abs(buyTotals(BUY,{'b:kx-dyson-am07:tag':'maybe'}).total-(base-399))<0.01);
+ assert.equal(choiceOf(tv,{'b:kx-dyson-am07:off':'1','b:kx-dyson-am07:tag':'after'}).tag,'after','a chosen tag wins over the old switch');
  const q=items.find(i=>i.id==='contractor-i-niche-renovation-quote');assert.equal(BUY.rooms.find(r=>r.id==='contractor').items.length,1,'contractor is one card');assert.equal(q.parts.reduce((s,x)=>s+x[2],0),q.price,'sections add up to the quote');assert.ok(q.waiting.some(x=>/Fan points/.test(x.t)),'open questions wait inside');
  assert.equal(choiceOf(tv,{'b:living-lg-oled-evo-c6:tag':'later'}).tag,'before');
 });
 test('to-buy page shows saved choices, quantity buttons, option picker and photos',()=>{
- const s={...visitorState(content,samples,{code:'KS',name:'KS'},[],[],false),visit:{'b:kitchen-stick-vacuum:pick':'1','b:kitchen-wet-dry-vacuum:off':'1','b:living-philips-meson-5-13w:qty':'12'}};
+ const s={...visitorState(content,samples,{code:'KS',name:'KS'},[],[],false),visit:{'b:kx-dyson-am07:pick':'1','b:kitchen-wet-dry-vacuum:off':'1','b:living-philips-meson-5-13w:qty':'12'}};
  const html=renderPage(s,'https://lacasa.test/buy').html;
- assert.match(html,/data-buy="kitchen-stick-vacuum"[\s\S]*?<h3 data-f="name">/);assert.match(html,/id="buy-bought"[\s\S]*?NR-BX471HWKS/);
+ assert.match(html,/data-buy="kx-dyson-am07"[\s\S]*?<h3 data-f="name">/);assert.match(html,/id="buy-bought"[\s\S]*?NR-BX471HWKS/);
  assert.match(html,/class="buy-item is-off[^"]*" id="it-kitchen-wet-dry-vacuum" data-buy="kitchen-wet-dry-vacuum"/);
  assert.match(html,/data-buy="living-philips-meson-5-13w"[\s\S]*?<output data-f="qty"[^>]*>12</);
- assert.match(html,/name="pick-kitchen-stick-vacuum" value="1" data-b="pick" checked/);
+ assert.match(html,/name="pick-kx-dyson-am07" value="1" data-b="pick" checked/);
  assert.match(html,/<button type="button" class="buy-photo main" data-enlarge[^>]*><img class="buy-img" src="\/images\/buy\//);assert.match(html,/<fieldset data-lightbox-group>/);assert.match(html,/data-b="plus"/);
  assert.match(html,/Maybe \(not counted\): <b data-buy-off>S\$[\d,]+<\/b>/);assert.match(html,/Left to buy before move-in<\/span><strong class="buy-total" data-buy-left>S\$[\d,]+</);assert.match(html,/name="tag-kitchen-wet-dry-vacuum" value="maybe" data-b="tag" checked/);assert.match(html,/data-buy-before>S\$[\d,]+</);assert.match(html,/data-buy-after>S\$0</);
  assert.match(html,/<details class="ct-sub" id="buy-decisions"><summary>Reno decisions \(21 Nov\) vs the revised quote<\/summary>[\s\S]*?<p class="buy-dec-note">Codes are the 13 Nov quote[\s\S]*?<span class="buy-dec is-open">Fix<\/span><div><b>E2 \+ E2a/);
