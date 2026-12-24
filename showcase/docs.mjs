@@ -117,7 +117,7 @@ export const VENDORS = [
   ['Zhin Heng / Sorento Fullshun (JB)', 'Sorento floor traps, bidet sprays, bathroom accessories, door levers + locks.'],
   ['Ginmit Trading (JB)', 'Round black mirror (7 Dec), KS wardrobe handles (14 Dec). Member card bought 7 Dec.'],
   ['IKEA Tampines', 'Small home items, 22 Dec: clothes rack, toilet brushes, soup ladle, bath towels, washcloth, plate holders (S$43.10, paid by Mum).'],
-  ['AEON Taman Maluri (KL)', 'Ironing board, cleaning supplies, toilet paper, tissues, body wash, chopsticks, 23 Dec (RM323.05, paid by Mum). Also the iron (RM500 voucher + the rest by Mum, amount to confirm).'],
+  ['AEON Taman Maluri (KL)', 'Ironing board, cleaning supplies, toilet paper, tissues, body wash, chopsticks, 23 Dec (RM323.05, paid by Mum). Also the Philips DST6120/20 iron, RM299 (RM500 voucher used, Mum’s part to confirm).'],
   ['Starworld Lighting (Ros Merah, JB)', 'LED COB strip, 24 V drivers, aluminium profiles (bought by the electrician).'],
   ['Pertinent Law', 'Purchase lawyer (completed 3 Dec 2026).'],
  ]},
@@ -151,7 +151,7 @@ export const WARRANTIES = [
  {t: 'JB lights, fans, switches, fittings (Tampoi, Yako, Zhin Heng, Sorento)', len: 'Shop warranty only', from: 'Bought 7–11 Dec', how: 'Keep each bill; a faulty item goes back to the same shop in JB.', reg: 'None', s: 'ok'},
  {t: 'IKEA small items (rack, toilet brushes, ladle, towels, washcloth, plate holders)', len: 'Refund or exchange with the receipt (check IKEA for the time limit)', from: 'Bought 22 Dec', how: 'Take the item + receipt (slip 00000TSC23000050713, on this page) to IKEA Tampines.', reg: 'None', s: 'ok'},
  {t: 'Ironing board (AEON Taman Maluri, KL)', len: 'Not shown on the receipt; ask AEON', from: 'Bought 23 Dec', how: 'Keep the AEON receipt (on this page). A fault or exchange goes back to AEON in Malaysia.', reg: 'None', s: 'ok'},
- {t: 'Iron (AEON, Malaysia)', len: 'To confirm on the warranty card', from: 'Bought Dec 2026 (date to confirm)', how: 'Keep the receipt + warranty card. Check if it needs registering and if the warranty is Malaysia only.', reg: 'To check', s: 'ok'},
+ {t: 'Philips DST6120/20 steam iron (AEON, Malaysia)', len: 'To confirm on the warranty card', from: 'Bought Dec 2026 (date to confirm)', how: 'Keep the receipt + warranty card. Check if it needs registering and if the warranty is Malaysia only.', reg: 'To check', s: 'ok'},
  {t: 'Youkain bathroom fan + light (Heritage Lighting)', len: 'Ask Heritage Lighting', from: 'Bought 6 Dec', how: 'Keep DO29663; claims via Heritage Lighting.', reg: 'None', s: 'ok'},
 ];
 const W_TAG = {reg: 'Register', deliv: 'On delivery', ok: 'Nothing to register'};
