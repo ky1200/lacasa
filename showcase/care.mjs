@@ -20,13 +20,15 @@ export const TOOLS = [
 // The kit. where = easy places to buy in SG.
 export const KIT = [
  {name: 'Microfibre cloths, 10 or more, 4 colours', where: 'Daiso, IKEA, FairPrice, Shopee', use: 'Keep colours apart: blue = glass + mirrors, green = kitchen, pink = bathrooms, yellow = dusting. Most cleaning is just a damp microfibre.', no: ''},
- {name: 'Mild dish soap (Mama Lemon, Joy, Kao)', where: 'Any supermarket', use: 'THE safe cleaner. A few drops in a spray bottle of water cleans almost everything on this page.', no: ''},
+ {name: 'Mild dish soap (have: Lonkey aloe)', where: 'Bought 23 Dec, AEON', use: 'THE safe cleaner. A few drops in a spray bottle of water cleans almost everything on this page.', no: ''},
  {name: '2 empty spray bottles', where: 'Daiso', use: 'One for soap water, one for plain water (rinse).', no: ''},
  {name: 'Non-scratch sponge (Scotch-Brite blue, "non-scratch")', where: 'Supermarket', use: 'Basins, tiles, sintered stone.', no: 'Never the green scouring side: it scratches gunmetal, matte black, glass and the fridge.'},
- {name: 'Glass cleaner (Kao Magiclean Glass or Mr Muscle Glass)', where: 'Supermarket', use: 'Shower glass, kitchen glass door, mirrors, windows. Spray onto the cloth near taps so drops do not land on gunmetal.', no: ''},
+ {name: 'Glass cleaner (have: Mr Muscle)', where: 'Bought 23 Dec, AEON', use: 'Shower glass, kitchen glass door, mirrors, windows. Spray onto the cloth near taps so drops do not land on gunmetal.', no: ''},
  {name: 'Cif Cream', where: 'Supermarket', use: 'Only for: ceramic basins, sintered stone tops (dining table, vanity tops), floor tiles, the kitchen sink. Stubborn marks only, rinse well.', no: 'Never on gunmetal, matte black, glass, the fridge, vinyl, granite, the TV, painted walls, wood, plastic.'},
- {name: 'Toilet bowl cleaner (Harpic, Duck or Magiclean Toilet)', where: 'Supermarket', use: 'Inside the bowl only, with the toilet brush.', no: 'Not on the bidet seat or the gunmetal bidet spray. Never mix with bleach or mould spray (toxic gas).'},
- {name: 'Mould spray for grout + silicone (Kao Haiter Kabi Killer, Clorox)', where: 'Don Don Donki, supermarket, Shopee', use: 'Black spots on grout or silicone: spray, wait 5–10 min, rinse well, fan on, door open.', no: 'Keep off gunmetal, the vanity cabinets and fabric. Never mix with toilet cleaner or vinegar.'},
+ {name: 'Toilet bowl cleaner (have: Pink Stuff gel, Magiclean foam)', where: 'Bought 23 Dec, AEON', use: 'Inside the bowl only, with the toilet brush.', no: 'Not on the bidet seat or the gunmetal bidet spray. Never mix with bleach or mould spray (toxic gas).'},
+ {name: 'Mould spray for grout + silicone (have: Magiclean Stain & Mold + refill)', where: 'Bought 23 Dec, AEON', use: 'Black spots on grout or silicone: spray, wait 5–10 min, rinse well, fan on, door open.', no: 'Keep off gunmetal, the vanity cabinets and fabric. Never mix with toilet cleaner or vinegar.'},
+ {name: 'Floor cleaner for hand mopping (have: TLC Green, 2 L)', where: 'Bought 23 Dec, AEON', use: 'Hand mopping only, mixed with water as the label says. Wring the mop well on vinyl.', no: 'Not in the robot or its dock.'},
+ {name: 'Toilet drops (have: Clorox TruBlu)', where: 'Bought 23 Dec, AEON', use: 'Follow the label.', no: 'Check the label for bleach first: never with another toilet cleaner in the same bowl.'},
  {name: '70% isopropyl alcohol (IPA)', where: 'Guardian, Watsons', use: 'Sticky residue (old window gasket glue, labels), disinfect switches and handles (on the cloth, not sprayed).', no: 'Not on gunmetal, the bidet seat, the TV screen or painted walls.'},
  {name: 'Stone cleaner, pH-neutral (for the granite worktop)', where: 'Shopee or Lazada, e.g. Weiman Granite & Stone', use: 'Daily wipe of the granite. Mild soap water also works.', no: ''},
  {name: 'Granite sealer (once a year)', where: 'Shopee, hardware shops (e.g. StoneTech, Tenax, Fila)', use: 'Water test: drip water on the granite. If it darkens within 5 min, seal it.', no: ''},
@@ -113,6 +115,7 @@ export const AREAS = [
   {k: 'Drying rack', v: 'Steigen Halo Mini', m: 'Aluminium', d: ['Wipe the bars with a damp cloth now and then.'], x: [], n: ['Overloading it.']},
   {k: 'Towels + washcloth', v: 'IKEA LUDDVIAL × 2, VÅGSJÖN', m: 'Towel fabric', d: ['Wash before the first use, then weekly. Follow the care label.'], x: [], n: ['Fabric softener (towels soak up less).']},
   {k: 'Clothes rack', v: 'IKEA MULIG, white', m: 'Coated metal', d: ['Wipe with a damp cloth, then dry.'], x: [], n: ['Overloading it.']},
+  {k: 'Ironing board', v: 'HC mesh top (AEON)', m: 'Mesh top, padded cover', d: ['Let the cover dry and cool before folding it away.'], x: ['Cover: follow its care label.'], n: ['Leaving a hot iron face down on it.']},
  ]},
 ];
 

@@ -35,6 +35,7 @@ export const SPECS = [
   {k: 'Clothes rack', v: 'IKEA MULIG, white', n: 'Item 801.794.33; IKEA Tampines, 22 Dec'},
   {k: 'Towels', v: 'IKEA LUDDVIAL bath towel, grey × 2; VÅGSJÖN washcloth 30 × 30 cm', n: 'Items 905.798.69 + 606.091.70; IKEA Tampines, 22 Dec'},
   {k: 'Toilet brushes', v: 'IKEA BOLMEN, white × 2', n: 'Item 205.744.36; IKEA Tampines, 22 Dec'},
+  {k: 'Cleaning supplies', v: 'TLC Green floor cleaner 2 L; Pink Stuff toilet gel; Magiclean toilet foam; Clorox TruBlu drops; Magiclean Stain & Mold + refill; Mr Muscle glass cleaner; Lonkey dish soap', n: 'AEON Taman Maluri (KL), 23 Dec; how to use each one is on Home care'},
   {k: 'Windows', v: 'Casement rubber seals replaced (about 15 panels)', n: 'Mr Yap, 15 Dec; clean gasket residue with IPA'},
  ]},
  {id: 'living', name: 'Living room', rows: [
@@ -59,9 +60,11 @@ export const SPECS = [
   {k: 'Water dispenser', v: 'LG PuriCare WD518AN (rental)', n: 'About 17 W × 49 D cm'},
   {k: 'Gas water heater', v: 'Rinnai REU-2008W-RS', n: 'Serial 26.03-100129; installed 15 Dec by CRC (invoice C263041)'},
   {k: 'Small kitchen items', v: 'IKEA FINMAT soup ladle, stainless steel, 31 cm; OSTBIT bamboo plate holder × 2', n: 'Items 605.551.91 + 003.133.22; IKEA Tampines, 22 Dec'},
+  {k: 'Chopsticks', v: 'HC plastic, 24.5 cm', n: 'Item 9551016895667; AEON Taman Maluri (KL), 23 Dec'},
  ]},
  {id: 'yard', name: 'Yard', rows: [
   {k: 'Washer', v: 'Panasonic NA-24VDW1BSG, 12 kg front-load', n: '59.6 W × 58.5 D × 84.5 H cm; delivery Mon 21 Dec'},
+  {k: 'Ironing board', v: 'HC mesh top', n: 'Item 2000136198556; AEON Taman Maluri (KL), 23 Dec'},
   {k: 'Robot vacuum', v: 'Dreame X50 Ultra + water kit', n: 'Dock 34 W × 45.7 D × 59 H cm; install Wed 23 Dec'},
   {k: 'Stick vacuum', v: 'Dreame R10 (2025), DM-R102025-GL, white', n: '1.64 kg, up to 60 min, 0.6 L bin; bought 23 Dec (COURTS online); delivery date and serial to confirm'},
   {k: 'Robot water point', v: 'Angle valve → Dreame 3-way diverter → 1/2" end cap', n: 'Parts supplied and fitted by the plumber (LCL), no charge'},
