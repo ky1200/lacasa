@@ -116,6 +116,7 @@ export const AREAS = [
   {k: 'Towels + washcloth', v: 'IKEA LUDDVIAL × 2, VÅGSJÖN', m: 'Towel fabric', d: ['Wash before the first use, then weekly. Follow the care label.'], x: [], n: ['Fabric softener (towels soak up less).']},
   {k: 'Clothes rack', v: 'IKEA MULIG, white', m: 'Coated metal', d: ['Wipe with a damp cloth, then dry.'], x: [], n: ['Overloading it.']},
   {k: 'Ironing board', v: 'HC mesh top (AEON)', m: 'Mesh top, padded cover', d: ['Let the cover dry and cool before folding it away.'], x: ['Cover: follow its care label.'], n: ['Leaving a hot iron face down on it.']},
+  {k: 'Iron', v: 'From AEON (model to confirm)', m: '', d: ['Empty the water tank after use and let it cool before storing.'], x: ['Descale the way the manual says.'], n: ['Leaving it on and unattended.']},
  ]},
 ];
 

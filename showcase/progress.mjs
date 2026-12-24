@@ -59,6 +59,7 @@ export const STAGES = [
   {t: 'V Haus order 03460 fully paid 17 Dec (RM7,188.62, Mum); all 3 pieces delivered Tue 22 Dec', date: '2026-12-17', done: true},
   {t: 'IKEA small items bought 22 Dec (rack, toilet brushes, ladle, towels, plate holders): S$43.10, paid by Mum', date: '2026-12-22', done: true},
   {t: 'AEON (KL) home supplies bought 23 Dec (ironing board, cleaners, toilet paper): RM323.05, paid by Mum', date: '2026-12-23', done: true},
+  {t: 'Iron bought at AEON: RM500 voucher used, the rest paid by Mum (model + amount to confirm)', date: '2026-12-23', todo: 'iron-receipt'},
   {t: 'Sofa model and delivery date from V Haus', todo: 'vhaus-visit'},
   {t: 'KS keeps the old wardrobe (decided)', date: '2026-12-05', todo: 'ks-wardrobe-pick'},
   {t: 'KS wardrobe handles bought 14 Dec: 6 matt black AVIO A362, RM30 cash (Ginmit, JB)', date: '2026-12-14', done: true},
