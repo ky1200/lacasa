@@ -12,7 +12,7 @@ export const SIZES = [
   {t: 'Washer: Panasonic NA-24VDW1 (12 kg)', room: 'Yard', size: '59.6 W × 58.5 D × 84.5 H cm', n: 'Audio House delivery Mon 21 Dec 11am–4pm. Add room behind for the hoses and in front for the door.'},
   {t: 'Sofa: V Haus 2233A, RU002 Almond + extra armrest', room: 'Living', size: '270 L × 130 D × 107 H cm (order sheet); drawn 268 × 135 on the plan', n: 'Delivery Tue 22 Dec (with the KX wardrobe). Report any defect to V Haus by Fri 25 Dec.'},
   {t: 'Beds: 3 × Dunlopillo queen mattress + storage frame', room: 'KY, KX, KS', size: 'Mattress 152 × 190 cm. Frame about 160 × 200 cm, 41 cm high (check with ANZ)', n: 'Delivery Tue 22 Dec. Mattress thickness: KY Carlton 30 cm, KX + KS Richmond 38 cm. Bed top about 71 cm (KY) / 79 cm (KX, KS).'},
-  {t: 'Robot vacuum dock: Dreame X50 Ultra', room: 'Yard', size: '34 W × 45.7 D × 59 H cm', n: 'Install Wed 23 Dec. Leave about 5 cm each side and a clear path in front.'},
+  {t: 'Robot vacuum dock: Dreame X50 Ultra', room: 'Yard', size: '34 W × 45.7 D × 59 H cm', n: 'Installed (K, 24 Dec). Keep about 5 cm each side and a clear path in front.'},
   {t: 'Wardrobe: V Haus ALTO L-shape (KX)', room: 'KX', size: '6 ft + 6 ft long (about 183 + 183 cm), 9 ft high (about 274 cm)', n: 'Delivery + install Tue 22 Dec (with the sofa). KX left wall about 163 cm.'},
   {t: 'Drying rack: Steigen Halo Mini', room: 'Yard ceiling', size: 'About 120 × 40 cm (estimate)', n: 'Install Thu 31 Dec 9am (confirmed). Holds 35 kg. Check the real size at the install.'},
   {t: 'Dining table: V Haus LINO T160', room: 'Dining', size: '160 × 90 cm', n: '6 chairs C9060. Delivery Tue 22 Dec (rushed). Pendant hangs 75–85 cm above the table.'},

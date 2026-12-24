@@ -70,6 +70,7 @@ export const STAGES = [
   {t: 'Robot (Dreame X50 Ultra) + drying rack (Steigen Halo Mini): bought 2 Dec', date: '2026-12-02', todo: 'black-friday'},
   {t: 'TV LG 75" QNED86, washer Panasonic 12 kg, fridge Panasonic 416 L: bought 2 Dec at Audio House', date: '2026-12-02', todo: 'tv-decide'},
   {t: 'Dreame R10 stick vacuum bought 23 Dec (COURTS online), S$239; delivery date to confirm', date: '2026-12-23', todo: 'r10-arrive'},
+  {t: 'Dreame X50 Ultra dock installed in the yard, robot running (K, 24 Dec)', date: '2026-12-23', done: true},
   {t: 'Apple TV 4K bought 22 Dec (Apple online), S$399, paid by KY; arrives 15–22 Jan', date: '2026-12-22', done: true},
   {t: 'Apple TV 4K arrives', date: '2027-01-15', todo: 'apple-tv-arrive'},
   {t: 'Aircon installed 11–14 Dec: Daikin System 3, all 3 cold (serials on Documents)', date: '2026-12-14', done: true},

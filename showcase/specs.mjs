@@ -66,7 +66,7 @@ export const SPECS = [
   {k: 'Washer', v: 'Panasonic NA-24VDW1BSG, 12 kg front-load', n: '59.6 W × 58.5 D × 84.5 H cm; delivery Mon 21 Dec'},
   {k: 'Ironing board', v: 'HC mesh top', n: 'Item 2000136198556; AEON Taman Maluri (KL), 23 Dec'},
   {k: 'Iron', v: 'Philips DST6120/20 steam iron, 300 ml tank', n: 'AEON (Malaysia), Dec 2026, RM299; serial to add'},
-  {k: 'Robot vacuum', v: 'Dreame X50 Ultra + water kit', n: 'Dock 34 W × 45.7 D × 59 H cm; install Wed 23 Dec'},
+  {k: 'Robot vacuum', v: 'Dreame X50 Ultra + water kit', n: 'Dock 34 W × 45.7 D × 59 H cm, in the yard on the water point + drain; installed (K, 24 Dec)'},
   {k: 'Stick vacuum', v: 'Dreame R10 (2025), DM-R102025-GL, white', n: '1.64 kg, up to 60 min, 0.6 L bin; bought 23 Dec (COURTS online); delivery date and serial to confirm'},
   {k: 'Robot water point', v: 'Angle valve → Dreame 3-way diverter → 1/2" end cap', n: 'Parts supplied and fitted by the plumber (LCL), no charge'},
   {k: 'Drying rack', v: 'Steigen Halo Mini', n: 'About 120 × 40 cm; install Thu 31 Dec 9am (confirmed)'},
