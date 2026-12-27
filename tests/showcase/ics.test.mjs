@@ -22,6 +22,6 @@ test('calendar feed is valid iCalendar with schedule and due payments', () => {
  assert.doesNotMatch(ics, /DTSTART[^\r]*:2026121[0-6]/); // nothing in the past
  const late = calendarICS({}, '2026-12-17', new Date('2026-12-17T10:00:00Z')); // 6pm SGT
  assert.doesNotMatch(late, /DTSTART[^\r]*:20261217/);
- assert.match(ics, /DTSTART;TZID=Asia\/Singapore:20261221T150000/); // Be Mitey 3pm
+ assert.match(ics, /DTSTART;TZID=Asia\/Singapore:20261221T090000/); // IKEA 9am
  for (const line of ics.split('\r\n')) assert.ok(new TextEncoder().encode(line).length <= 75, line);
 });
