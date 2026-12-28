@@ -76,7 +76,7 @@ export const STAGES = [
   {t: 'Aircon installed 11–14 Dec: Daikin System 3, all 3 cold (serials on Documents)', date: '2026-12-14', done: true},
   {t: 'Aircon paid 15 Dec: S$4,600 by bank transfer', date: '2026-12-15', done: true},
   {t: 'Gas water heater installed 15 Dec (Rinnai, by CRC): hot water + no gas leak OK, S$654 paid', date: '2026-12-15', done: true},
-  {t: 'Register the Daikin warranty', date: '2026-12-17', todo: 'aircon-warranty'},
+  {t: 'Daikin warranty registered 28 Dec (general to 13 Dec 2027, compressor to 2031)', date: '2026-12-28', todo: 'aircon-warranty'},
   {t: 'Pair the aircons in the Daikin app (after Wi-Fi)', date: '2026-12-16', todo: 'aircon-app'}]},
  {id: 'movein', n: 'Moving in', steps: [
   {t: 'Electricity and water on', date: '2026-12-05', todo: 'sp'},

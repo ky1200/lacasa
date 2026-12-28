@@ -18,7 +18,7 @@ const GROUT = {k: 'Grout', v: 'Mapei Keracolor SF 111 Silver Grey', n: '2 kg bag
 const VINYL = {k: 'Floor', v: 'Haro Floor H852 vinyl, 5 mm, light grey oak', n: 'Laid 16 Dec with matching skirting'};
 const ANTIMOULD = {k: 'Ceiling paint', v: 'Nippon Odour-less Anti-Mould Ceiling White', n: '20 L pail'};
 const DOWN = n => ({k: 'Downlights', v: `Philips Meson 59464 13W 3-colour${n ? ` × ${n}` : ''}`, n: 'Tampoi Lighting (JB), 9 Dec'});
-const AC = {k: 'Aircon (indoor)', v: 'Daikin CTKM25ZVMG, 9,000 BTU (iSmile Eco+ System 3)', n: 'Indoor serials (one per room): E027248, E027259, E027426'};
+const AC = {k: 'Aircon (indoor)', v: 'Daikin CTKM25ZVMG, 9,000 BTU (iSmile Eco+ System 3)', n: 'Indoor serials (one per room): E0272489, E027259B, E0274267'};
 const BED = (frame, mat) => [{k: 'Bed frame', v: `Dunlopillo storage frame, queen, ${frame}`, n: 'About 160 × 200 cm, 41 cm high; ANZ sales order 155571; delivery Tue 22 Dec'}, {k: 'Mattress', v: `Dunlopillo ${mat}`, n: 'Queen 152 × 190 cm'}];
 
 export const SPECS = [
@@ -29,7 +29,8 @@ export const SPECS = [
   GROUT,
   {k: 'Switches + sockets', v: 'Legrand Mallia Senses, champagne', n: 'Yako Lighting (JB), receipt CS-46642; surface boxes champagne (TML, Shopee)'},
   {k: 'Door handles', v: 'Armor ATL-8200 lever set × 3 (bedrooms); ST Guchi SGCD-3610 privacy lock × 2 (bathrooms)', n: 'Zhin Heng Hardware (Kulai), 7 Dec'},
-  {k: 'Aircon (outdoor)', v: 'Daikin MKM75ZVMG, iSmile Eco+ System 3', n: 'Serial E010340; installed 11–14 Dec by Extralect (William); invoice 2026-1073'},
+  {k: 'Aircon (outdoor)', v: 'Daikin MKM75ZVMG, iSmile Eco+ System 3', n: 'Serial E0103402; installed 11–14 Dec by Extralect (William); invoice 2026-1073'},
+  {k: 'Aircon warranty', v: 'Daikin e-warranty 2026122810494211AC', n: 'Registered 28 Dec. General to 13 Dec 2027 (all 4 units); compressor to 13 Dec 2031. Show the certificate at each service; Daikin 6583 8888'},
   {k: 'Internet', v: 'StarHub UltraSpeed 5Gbps; Nokia XS-140X-A ONT', n: 'ONT S/N ALCLFE5236CA, P/N 3TN00916CB, MAC B41D62F4D8E0 (StarHub owns it); work order 1-1433982809062A (16 Dec); contract to Dec 2028'},
   {k: 'Wi-Fi mesh', v: 'TP-Link HB615 (BE11000 Wi-Fi 7) × 2', n: 'HB615(SG), P/N 0400000139. S/N 22690SK001871 + 2266364005037 (MAC D4-D6-DF-E3-07-A0); main unit HB615_07A0 at the TV wall, 2nd HB615_8360 in KY, linked by Cat6 cable (wired backhaul since 22 Dec). Wi-Fi names WONG0731 (2.4 GHz), WONG0731_5G, StarHub_07A0_6G. Box photos in Drive folder 6'},
   {k: 'Clothes rack', v: 'IKEA MULIG, white', n: 'Item 801.794.33; IKEA Tampines, 22 Dec'},
