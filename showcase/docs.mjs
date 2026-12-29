@@ -102,7 +102,7 @@ export const VENDORS = [
   ['Extralect Electrical & Plumbing (Uncle William, Lim Cheng Chuan)', 'Daikin iSmile Eco+ System 3 aircon, 11–14 Dec, S$4,600 (invoice 2026-1073). Also does electrical + plumbing.'],
   ['Mr Yap', 'Window rubber seals, about 15 casement panels, 14–16 Dec, S$2,500. Care tip (K): clean any melted gasket residue with IPA (isopropyl alcohol).'],
   ['Electrician (through John)', 'Lights, sockets, LED strips (Starworld strip + drivers, see Lighting below), Thu 17 Dec.'],
-  ['StarHub', '5Gbps fibre + Mesh Wi-Fi (2 × TP-Link HB615 BE11000 Wi-Fi 7), installed Wed 16 Dec. Main unit at the TV wall; 2nd unit to KY on Cat6 once the point is ready. Work order 1-1433982809062A, engineer W30040; line test 4707/4880 Mbps. 24-month contract, S$35.55/month. Faults: StarHub support.'],
+  ['StarHub', '5Gbps fibre + Mesh Wi-Fi (2 × TP-Link HB615 BE11000 Wi-Fi 7), installed Wed 16 Dec. Main unit at the TV wall; 2nd unit to KY on Cat6 once the point is ready. Work order 1-1433982809062A, engineer W30040; line test 4707/4880 Mbps. 24-month contract, S$35.55/month, ends about 15 Dec 2028 (give 30 days’ notice by about 15 Nov 2028). First bill S$45.03 paid; GIRO approved by the bank 29 Dec, StarHub activation to confirm. Faults: StarHub support.'],
   ['Be Mitey Clean', 'Post-renovation cleaning, whole flat, Mon 21 Dec 3pm, S$416.93.'],
   ['Dreame Singapore', 'X50 Ultra robot + water kit install in the yard, Wed 23 Dec.'],
   ['Steigen', 'Halo Mini ceiling drying rack, installed after painting.'],

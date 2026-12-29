@@ -7,7 +7,7 @@ import {sgToday, dayLabel} from './buy.mjs';
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 export const PAY_KEY = 'pay:log';
 export const PAY_WHO = ['KY', 'KX', 'KS', 'Mum', 'Family'];
-export const PAY_HOW = ['Cash', 'Card', 'Bank transfer', 'PayNow', 'GrabPayLater', 'SPayLater', 'Other'];
+export const PAY_HOW = ['Cash', 'Card', 'Bank transfer', 'PayNow', 'GIRO', 'GrabPayLater', 'SPayLater', 'Other'];
 
 // Starting list (24 Nov), used until the family saves their own list.
 export const PAY_SEED = [
@@ -48,6 +48,8 @@ export const PAY_SEED = [
  {id: 'ug1', date: '2026-12-29', status: 'paid', to: 'TikTok Shop (UGREEN)', what: '3 chargers: 160W wall, 65W wall, 65W desktop (shared: KY, KS, living)', amt: 121.58, cur: 'SGD', by: 'KY', how: '', back: false, note: 'Arrives 30 Dec. Seen in the TikTok order list 29 Dec. KS gave KY S$80 towards the S$171.40 for all 3 orders, so KY paid S$91.40. To confirm: order number, order date, how.'},
  {id: 'ug2', date: '2026-12-29', status: 'paid', to: 'TikTok Shop (UGREEN)', what: '100W 6-port desktop charger (shared: KY, KS, living)', amt: 49.42, cur: 'SGD', by: 'KY', how: '', back: false, note: 'Arrives 3–10 Jan. Seen in the TikTok order list 29 Dec. KS gave KY S$80 towards the S$171.40 for all 3 orders, so KY paid S$91.40. To confirm: order number, order date, how.'},
  {id: 'ug3', date: '2026-12-29', status: 'paid', to: 'TikTok Shop (UGREEN)', what: 'Free gift: Socket & Docking Station 65182', amt: 0.4, cur: 'SGD', by: 'KY', how: '', back: false, note: 'Gift for spending over S$150; only S$0.40 charged. Arrives 30 Dec – 2 Jan. Seen in the TikTok order list 29 Dec. KS gave KY S$80 towards the S$171.40 for all 3 orders, so KY paid S$91.40. To confirm: order number, order date, how.'},
+ {id: 'sb1', date: '2026-12-29', status: 'paid', to: 'StarHub (home broadband)', what: 'First bill, Dec 2026: 16 Dec – 23 Jan', amt: 45.03, cur: 'SGD', by: 'KY', how: '', back: false, note: 'Bill dated 26 Dec, paid in full (K, 29 Dec; exact pay date and method not said). S$9.48 for 16–23 Dec + S$35.55 for 24 Dec – 23 Jan, incl. GST. Delivery, install and activation fees waived.'},
+ {id: 'sb2', date: '2027-02-09', status: 'due', to: 'StarHub (home broadband)', what: 'Jan 2027 bill, by GIRO (S$35.55 a month from now on)', amt: 35.55, cur: 'SGD', by: 'KY', how: 'GIRO', back: false, note: 'Expected date, about 2 weeks after the bill of about 26 Jan. GIRO: bank approved 29 Dec, StarHub activation to confirm. If the bill does not show GIRO, pay this one by hand.'},
 ];
 // Known order totals, where the list only holds part of the money (e.g. the contractor's 10% before signing).
 export const ORDER_TOTALS = [{to: 'I-Niche Design', total: 20000, cur: 'SGD', note: 'Final S$20,000 (quote S$20,487, S$487 discount); S$10,000 paid 6 Dec'}];
@@ -108,6 +110,7 @@ export const PAY_GROUPS = [
  ['Appliances', /Audio House|OCBC|Dreame|Steigen|City Energy|HomeSmart|\bLG\b|iStudio|Apple|COURTS|UGREEN/i],
  ['Bathroom, lights, switches', /Heritage|Tampoi|Yako|Zhin Heng|Sorento|Lighting|Hardware|Shopee|Ginmit/i],
  ['Management (MCST)', /MCST|management/i],
+ ['Monthly bills', /StarHub/i],
 ];
 export function payBreakdown(orders, rate = BUY.rate) {
  const S = (x, c) => c === 'MYR' ? x / rate : x;
@@ -124,6 +127,7 @@ export function payBreakdown(orders, rate = BUY.rate) {
 // 10 Dec (K): itemised lines from receipts/quotes for orders that are not on the to-buy list. Amounts in the order currency;
 // amt null = included in the price above (no separate price on the receipt). extra: true = added after the to-buy items.
 export const PAY_MANUAL = [
+ [/StarHub/i, false, [['Dec bill: 16–23 Dec, part month', 'S$8.70 + GST', 9.48], ['Dec bill: 24 Dec – 23 Jan', 'S$32.61 + GST', 35.55], ['Jan bill: UltraSpeed 5Gbps, 1 month', 'Expected; by GIRO', 35.55]]],
  [/UGREEN/i, false, [['160W 5-port wall charger', 'S$121.58 order; its total less the other two', 57.7], ['65W 4-port wall charger', 'S$121.58 order; 28 Dec basket price', 34.53], ['65W 5-port desktop charger', 'S$121.58 order; 28 Dec basket price', 29.35], ['100W 6-port desktop charger', 'Separate order', 49.42], ['Socket & Docking Station 65182', 'Free gift for spending over S$150', 0.4]]],
  [/IKEA/i, false, [['MULIG clothes rack, white', '801.794.33', 9.9], ['BOLMEN toilet brush + holder, white', '2 × S$1.90 (205.744.36)', 3.8], ['FINMAT soup ladle, 31 cm', '605.551.91', 12.9], ['LUDDVIAL bath towel, grey', '2 × S$2.90 (905.798.69)', 5.8], ['VÅGSJÖN washcloth, 30 × 30 cm', '606.091.70', 2.9], ['OSTBIT plate holder, bamboo', '2 × S$3.90 (003.133.22)', 7.8]]],
  [/AEON/i, false, [['Philips DST6120/20 steam iron', 'AEON member price; RM500 voucher used, Mum’s part to confirm', 299], ['Sojo accessories 8113 (small item, as printed on the receipt)', '2311629004903', 4.9], ['TLC Green floor cleaner, 2 L', '9555428408347', 16.5], ['The Pink Stuff toilet gel, 750 ml', '5060033820681', 17.5], ['Lonkey dish soap, aloe', '6901121302629', 8.9], ['Mr Muscle Kiwi Kleen glass cleaner', '8888153206201', 9.45], ['Vinda Deluxe soft pack tissues, 3-ply, pack of 4', '6901236331538', 12.9], ['Diane body wash', '4580632126508', 20.9], ['Clorox TruBlu drops for the toilet, value pack', '9556376010163', 16.5], ['Magiclean toilet foam, citrus', '4901301424952', 13.9], ['HC plastic chopsticks, 24.5 cm', '9551016895667', 7.9], ['Vinda Deluxe toilet paper', '3 × RM28.90 (6901236385906)', 86.7], ['HC mesh top ironing board', '2000136198556', 89], ['Magiclean Stain & Mold spray + refill (mould spray)', '4901301506771 + 4901301506788', 18]]],
