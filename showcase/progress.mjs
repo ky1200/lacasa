@@ -69,7 +69,7 @@ export const STAGES = [
  {id: 'appliances', n: 'Appliances', steps: [
   {t: 'Robot (Dreame X50 Ultra) + drying rack (Steigen Halo Mini): bought 2 Dec', date: '2026-12-02', todo: 'black-friday'},
   {t: 'TV LG 75" QNED86, washer Panasonic 12 kg, fridge Panasonic 416 L: bought 2 Dec at Audio House', date: '2026-12-02', todo: 'tv-decide'},
-  {t: 'Dreame R10 stick vacuum (COURTS, S$239) and Dreame N20 fabric spot cleaner delivered (K, 27 Dec); N20 price to confirm', date: '2026-12-27', todo: 'r10-arrive'},
+  {t: 'Dreame R10 stick vacuum (COURTS, S$239) and Dreame N20 fabric spot cleaner (Shopee, S$344) delivered (K, 27 Dec); serials to add', date: '2026-12-27', todo: 'r10-arrive'},
   {t: 'Dreame X50 Ultra dock installed in the yard, robot running (K, 24 Dec)', date: '2026-12-23', done: true},
   {t: 'Apple TV 4K bought 22 Dec (Apple online), S$399, paid by KY; arrives 15–22 Jan', date: '2026-12-22', done: true},
   {t: 'UGREEN chargers ordered on TikTok Shop for KY, KS + living, with a free gift: S$171.40 (KS S$80, KY S$91.40); first 3 arrive 30 Dec', date: '2026-12-29', todo: 'ugreen-arrive'},

@@ -70,6 +70,9 @@ export const DOCS = [
  {g: 'Vacuum (COURTS)', items: [
   {date: '2026-12-23', t: 'Dreame R10 stick vacuum: COURTS checkout, S$239', s: 'COURTS online, 23 Dec 9:59pm. Dreame R10 Handstick Vacuum Cleaner (2025), DM-R102025-GL × 1. S$219.27 + 9% GST S$19.73 = S$239.00, shipping S$0. This is the page before Place Order: add the COURTS order confirmation or invoice here when it comes.', href: '/files/courts-dreame-r10-checkout-2026-12-23.webp', kind: 'Screenshot'},
  ]},
+ {g: 'Fabric spot cleaner (Shopee)', items: [
+  {date: '2026-12-25', t: 'Dreame N20 Steam spot cleaner: Shopee order receipt, S$344', s: 'Dreame Official Store on Shopee, ordered and charged 25 Dec 4:05am. Dreame N20 Steam Spot Cleaner, black × 1. S$799 less S$430 shop voucher and S$25 Shopee voucher = S$344, by SPayLater. Bought by KY. Name, address and order number hidden (full receipt kept in Drive).', href: '/files/shopee-dreame-n20-receipt-2026-12-25.webp', kind: 'Receipt'},
+ ]},
  {g: 'Chargers (TikTok Shop)', items: [
   {date: '2026-12-29', t: 'UGREEN chargers: 3 TikTok Shop orders, S$171.40', s: 'UgreenOfficialShop, seen 29 Dec. S$121.58: 160W wall, 65W wall, 65W desktop, arrives 30 Dec. S$49.42: 100W desktop, arrives 3–10 Jan. S$0.40: Socket & Docking Station 65182, free gift for spending over S$150, UK plug, arrives 30 Dec – 2 Jan. All shared between KY, KS and the living room. KS paid S$80, KY S$91.40. Order numbers and invoice to add.', href: '/files/ugreen-tiktok-orders-2026-12-29.webp', kind: 'Screenshot'},
  ]},
@@ -114,6 +117,7 @@ export const VENDORS = [
   ['ANZ Home Furniture (JB)', '3 Dunlopillo queen beds + storage frames (order 155571).'],
   ['Apple online store', 'Apple TV 4K, 22 Dec (S$399, paid by KY).'],
   ['TikTok Shop: UgreenOfficialShop', '4 UGREEN chargers + a free gift, Dec 2026 (S$171.40).'],
+  ['Shopee: Dreame Official Store', 'Dreame N20 Steam spot cleaner, 25 Dec (S$344, SPayLater).'],
   ['COURTS online', 'Dreame R10 stick vacuum, 23 Dec (S$239).'],
   ['Audio House', 'LG 75" TV, Panasonic washer + fridge.'],
   ['Plus Beauty Curtain (JB)', 'Curtains (living + KY) + queen bedsheets.'],
@@ -140,6 +144,7 @@ export const WARRANTIES = [
  {t: 'Dunlopillo beds + mattresses (ANZ, JB)', len: 'Mattress up to 15 years, pro-rated; bed frames: ask ANZ', from: 'Delivery Tue 22 Dec 2–5pm', how: 'Keep the 3 warranty cards + sales order 155571. Claims go via ANZ Home Furniture first (photos + order number). Dents up to 3.8 cm count as normal. Rotate mattresses; frames need centre support.', due: '2026-12-22', reg: 'Tue 22 Dec: collect + photo the warranty cards', s: 'deliv'},
  {t: 'Dreame X50 Ultra robot + water kit', len: 'Up to 2 years from delivery or install', from: 'Install Wed 23 Dec', how: 'Add the robot in the Dreame app and keep the order number. Claims via the warranty form on dreame.sg.', due: '2026-12-23', reg: 'Wed 23 Dec, after install', s: 'deliv'},
  {t: 'Dreame R10 stick vacuum (COURTS online)', len: '2 years (COURTS product page)', from: 'Bought 23 Dec; delivered by 27 Dec', how: 'Keep the COURTS invoice and photo the serial label.', due: '2026-12-28', reg: 'Photo the serial label', s: 'deliv'},
+ {t: 'Dreame N20 Steam spot cleaner (Shopee: Dreame Official Store)', len: 'Up to 2 years from delivery (dreame.sg warranty page)', from: 'Bought 25 Dec; delivered by 27 Dec', how: 'Keep the Shopee receipt (on this page) and photo the serial label. Claims via the warranty form on dreame.sg.', due: '2026-12-28', reg: 'Photo the serial label', s: 'deliv'},
  {t: 'UGREEN chargers × 4 + socket station (TikTok Shop)', len: 'To confirm with UgreenOfficialShop', from: 'Ordered Dec 2026; arrive 30 Dec – 10 Jan', how: 'Keep the TikTok order pages and photo each label. Claims go to the shop via the TikTok order chat.', due: '2026-12-30', reg: 'On delivery', s: 'deliv'},
  {t: 'Steigen Halo Mini drying rack', len: 'Parts 2 years; lifting mechanism 5 years', from: 'Install Thu 31 Dec 9am (confirmed)', how: 'Keep the Steigen invoice and any warranty card from the installer; claims to Steigen.', due: '2027-01-02', reg: 'Sat 2 Jan, after install', s: 'deliv'},
  {t: 'Aqara U400 smart lock (HomeSmart)', len: '2 years on-site (bought with install); battery 6 months', from: 'Install Thu 17 Dec', how: 'Bought direct from HomeSmart, so the warranty is enrolled automatically. Claims: contact PFE Technologies (HomeSmart) with the PayNow receipt.', reg: 'None', s: 'ok'},

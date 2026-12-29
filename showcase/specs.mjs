@@ -72,7 +72,7 @@ export const SPECS = [
   {k: 'Iron', v: 'Philips DST6120/20 steam iron, 300 ml tank', n: 'AEON (Malaysia), Dec 2026, RM299; serial to add'},
   {k: 'Robot vacuum', v: 'Dreame X50 Ultra + water kit', n: 'Dock 34 W × 45.7 D × 59 H cm, in the yard on the water point + drain; installed (K, 24 Dec)'},
   {k: 'Stick vacuum', v: 'Dreame R10 (2025), DM-R102025-GL, white', n: '1.64 kg, up to 60 min, 0.6 L bin; bought 23 Dec (COURTS online), delivered by 27 Dec; serial to confirm'},
-  {k: 'Fabric spot cleaner', v: 'Dreame N20', n: 'For the sofa, mattresses and headboards (warm water, not steam on the sofa). Delivered by 27 Dec; shop, price and serial to confirm'},
+  {k: 'Fabric spot cleaner', v: 'Dreame N20 Steam, black', n: 'For the sofa, mattresses and headboards. Bought 25 Dec (Shopee, Dreame Official Store), delivered by 27 Dec; serial to confirm'},
   {k: 'Robot water point', v: 'Angle valve → Dreame 3-way diverter → 1/2" end cap', n: 'Parts supplied and fitted by the plumber (LCL), no charge'},
   {k: 'Drying rack', v: 'Steigen Halo Mini', n: 'About 120 × 40 cm; install Thu 31 Dec 9am (confirmed)'},
  ]},
