@@ -72,6 +72,7 @@ export const STAGES = [
   {t: 'Dreame R10 stick vacuum (COURTS, S$239) and Dreame N20 fabric spot cleaner delivered (K, 27 Dec); N20 price to confirm', date: '2026-12-27', todo: 'r10-arrive'},
   {t: 'Dreame X50 Ultra dock installed in the yard, robot running (K, 24 Dec)', date: '2026-12-23', done: true},
   {t: 'Apple TV 4K bought 22 Dec (Apple online), S$399, paid by KY; arrives 15–22 Jan', date: '2026-12-22', done: true},
+  {t: 'UGREEN chargers ordered on TikTok Shop for KY, KS + living, with a free gift: S$171.40 (KS S$80, KY S$91.40); first 3 arrive 30 Dec', date: '2026-12-29', todo: 'ugreen-arrive'},
   {t: 'Apple TV 4K arrives', date: '2027-01-15', todo: 'apple-tv-arrive'},
   {t: 'Aircon installed 11–14 Dec: Daikin System 3, all 3 cold (serials on Documents)', date: '2026-12-14', done: true},
   {t: 'Aircon paid 15 Dec: S$4,600 by bank transfer', date: '2026-12-15', done: true},

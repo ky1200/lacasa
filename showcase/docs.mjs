@@ -70,6 +70,9 @@ export const DOCS = [
  {g: 'Vacuum (COURTS)', items: [
   {date: '2026-12-23', t: 'Dreame R10 stick vacuum: COURTS checkout, S$239', s: 'COURTS online, 23 Dec 9:59pm. Dreame R10 Handstick Vacuum Cleaner (2025), DM-R102025-GL × 1. S$219.27 + 9% GST S$19.73 = S$239.00, shipping S$0. This is the page before Place Order: add the COURTS order confirmation or invoice here when it comes.', href: '/files/courts-dreame-r10-checkout-2026-12-23.webp', kind: 'Screenshot'},
  ]},
+ {g: 'Chargers (TikTok Shop)', items: [
+  {date: '2026-12-29', t: 'UGREEN chargers: 3 TikTok Shop orders, S$171.40', s: 'UgreenOfficialShop, seen 29 Dec. S$121.58: 160W wall, 65W wall, 65W desktop, arrives 30 Dec. S$49.42: 100W desktop, arrives 3–10 Jan. S$0.40: Socket & Docking Station 65182, free gift for spending over S$150, UK plug, arrives 30 Dec – 2 Jan. All shared between KY, KS and the living room. KS paid S$80, KY S$91.40. Order numbers and invoice to add.', href: '/files/ugreen-tiktok-orders-2026-12-29.webp', kind: 'Screenshot'},
+ ]},
  {g: 'Apple (home hub)', items: [
   {date: '2026-12-22', t: 'Apple TV 4K order: paid in full by KY, arrives 15–22 Jan 2027', s: 'Apple online store, 22 Dec (order ending 2355; full number hidden). Apple list price S$399. The invoice was not ready yet: add it here when Apple sends it.', href: '/files/apple-tv-order-2026-12-22.webp', kind: 'Screenshot'},
   {date: '2026-12-17', t: 'HomePod mini 2 payment: S$184 GrabPayLater, iStudio Causeway Point', s: 'Paid 17 Dec 1:37pm: S$199 less S$15 offer, 4 months 0% instalments, paid by KY. HomePod mini 2 white MGHK4ZP/A (A3374), S/N G2RXW0W2GL. Apple home hub for the Aqara U400 hands-free (UWB) unlock.', href: '/files/homepod-mini-grabpaylater-2026-12-17.webp', kind: 'Screenshot'},
@@ -110,6 +113,7 @@ export const VENDORS = [
   ['V Haus Living (JB)', 'Sofa, dining set, KX L-shape wardrobe (order 03460).'],
   ['ANZ Home Furniture (JB)', '3 Dunlopillo queen beds + storage frames (order 155571).'],
   ['Apple online store', 'Apple TV 4K, 22 Dec (S$399, paid by KY).'],
+  ['TikTok Shop: UgreenOfficialShop', '4 UGREEN chargers + a free gift, Dec 2026 (S$171.40).'],
   ['COURTS online', 'Dreame R10 stick vacuum, 23 Dec (S$239).'],
   ['Audio House', 'LG 75" TV, Panasonic washer + fridge.'],
   ['Plus Beauty Curtain (JB)', 'Curtains (living + KY) + queen bedsheets.'],
@@ -136,6 +140,7 @@ export const WARRANTIES = [
  {t: 'Dunlopillo beds + mattresses (ANZ, JB)', len: 'Mattress up to 15 years, pro-rated; bed frames: ask ANZ', from: 'Delivery Tue 22 Dec 2–5pm', how: 'Keep the 3 warranty cards + sales order 155571. Claims go via ANZ Home Furniture first (photos + order number). Dents up to 3.8 cm count as normal. Rotate mattresses; frames need centre support.', due: '2026-12-22', reg: 'Tue 22 Dec: collect + photo the warranty cards', s: 'deliv'},
  {t: 'Dreame X50 Ultra robot + water kit', len: 'Up to 2 years from delivery or install', from: 'Install Wed 23 Dec', how: 'Add the robot in the Dreame app and keep the order number. Claims via the warranty form on dreame.sg.', due: '2026-12-23', reg: 'Wed 23 Dec, after install', s: 'deliv'},
  {t: 'Dreame R10 stick vacuum (COURTS online)', len: '2 years (COURTS product page)', from: 'Bought 23 Dec; delivered by 27 Dec', how: 'Keep the COURTS invoice and photo the serial label.', due: '2026-12-28', reg: 'Photo the serial label', s: 'deliv'},
+ {t: 'UGREEN chargers × 4 + socket station (TikTok Shop)', len: 'To confirm with UgreenOfficialShop', from: 'Ordered Dec 2026; arrive 30 Dec – 10 Jan', how: 'Keep the TikTok order pages and photo each label. Claims go to the shop via the TikTok order chat.', due: '2026-12-30', reg: 'On delivery', s: 'deliv'},
  {t: 'Steigen Halo Mini drying rack', len: 'Parts 2 years; lifting mechanism 5 years', from: 'Install Thu 31 Dec 9am (confirmed)', how: 'Keep the Steigen invoice and any warranty card from the installer; claims to Steigen.', due: '2027-01-02', reg: 'Sat 2 Jan, after install', s: 'deliv'},
  {t: 'Aqara U400 smart lock (HomeSmart)', len: '2 years on-site (bought with install); battery 6 months', from: 'Install Thu 17 Dec', how: 'Bought direct from HomeSmart, so the warranty is enrolled automatically. Claims: contact PFE Technologies (HomeSmart) with the PayNow receipt.', reg: 'None', s: 'ok'},
  {t: 'HomePod mini 2 (iStudio Causeway Point)', len: '1 year Apple limited warranty (AppleCare+ can be added within 60 days)', from: 'Bought 17 Dec', how: 'Apple keeps the record by serial G2RXW0W2GL; check coverage at checkcoverage.apple.com. Keep the iStudio tax invoice CWPS016076 (on this page).', reg: 'None', s: 'ok'},
